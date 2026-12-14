@@ -17,7 +17,7 @@ const HoverVideo = ({ src, poster, alt, className, autoPlay = false }: HoverVide
   const containerRef = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLVideoElement>(null);
   const wantPlay = useRef(false);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(autoPlay);
   const [playing, setPlaying] = useState(false);
 
   // Preload the video file when the card approaches the viewport.
@@ -78,6 +78,10 @@ const HoverVideo = ({ src, poster, alt, className, autoPlay = false }: HoverVide
         className={className}
         muted
         loop
+        autoPlay={autoPlay}
+        onCanPlay={() => {
+          if (autoPlay || wantPlay.current) void ref.current?.play().catch(() => undefined);
+        }}
         playsInline
         preload={loaded ? "auto" : "none"}
         onPlaying={() => setPlaying(true)}
