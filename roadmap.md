@@ -32,3 +32,4 @@
 - [x] French Cut Chocolate: try a desktop side-by-side gallery with thumbnails below; phones keep the swipe gallery.
 - [x] French Cut Chocolate: phone view uses the same side-by-side gallery as tablet.
 - [x] Homepage French Cut Chocolate hover video: the whole model fits the card frame with her head visible; the empty sides carry the backdrop's own shading.
+- [x] Homepage French Cut Chocolate: the video plays on its own on phone and tablet; desktop still plays it on hover.
