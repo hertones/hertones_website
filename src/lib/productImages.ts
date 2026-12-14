@@ -175,9 +175,9 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
   if (tone === "chocolate") {
     return [
       { url: frenchChocolateFullbody.url, alt: "hertones French Cut in Chocolate — Full Body", fit: "cover" },
-      { url: frenchChocolateFront.url, alt: "hertones French Cut in Chocolate — Model Front" },
       { url: frenchChocolatePose.url, alt: "hertones French Cut in Chocolate — Model Pose" },
       { url: frenchChocolateDetail.url, alt: "hertones French Cut in Chocolate — Detail" },
+      { url: frenchChocolateFront.url, alt: "hertones French Cut in Chocolate — Model Front" },
     ];
   }
   if (tone === "mocha" && french) {
