@@ -1,3 +1,8 @@
+import frenchChocolateFullbody from "@/assets/french-cut-chocolate-fullbody.webp.asset.json";
+import frenchChocolateFront from "@/assets/french-cut-chocolate-front.webp.asset.json";
+import frenchChocolatePose from "@/assets/french-cut-chocolate-pose.webp.asset.json";
+import frenchChocolateDetail from "@/assets/french-cut-chocolate-detail.webp.asset.json";
+
 // Local product images organized by tone for the French Cut
 // Order: hero front → side/angle → front alt → detail → full model
 const caramel1 = "/images/products/caramel-1.webp";
@@ -166,6 +171,14 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
   }
   if (cutKey && cutKey !== "high-rise-french-cut") return null;
   const french = getFrenchCutImage(tone);
+  if (tone === "chocolate") {
+    return [
+      { url: frenchChocolateFullbody.url, alt: "hertones French Cut in Chocolate — Full Body" },
+      { url: frenchChocolateFront.url, alt: "hertones French Cut in Chocolate — Model Front" },
+      { url: frenchChocolatePose.url, alt: "hertones French Cut in Chocolate — Model Pose" },
+      { url: frenchChocolateDetail.url, alt: "hertones French Cut in Chocolate — Detail" },
+    ];
+  }
   if (tone === "mocha" && french) {
     return [
       french,

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import HoverVideo from "@/components/HoverVideo";
+import frenchChocolateFullbody from "@/assets/french-cut-chocolate-fullbody.webp.asset.json";
 const bikiniEspressoModel = { url: "/images/models/bikini-espresso-model.webp" };
 const bikiniEspressoTurn = { url: "/videos/bikini-espresso-turn-v4-muted.mp4" };
 const boyShortCaramelModel = { url: "/images/models/boy-short-caramel-asian-rear-straight-ahead-v3.webp" };
@@ -18,7 +19,7 @@ interface ModelLook {
 
 const MODEL_LOOKS: ModelLook[] = [
   { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url, video: bikiniEspressoTurn.url, poster: "/images/video-posters/bikini-espresso-turn.jpg" },
-  { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: "/images/models/french-cut-chocolate-model.webp" },
+  { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url },
   { shape: "Boy Short", cutKey: "boy-short", tone: "Caramel", toneKey: "caramel", image: boyShortCaramelModel.url, video: "/videos/boy-short-caramel-turn-v2-muted.mp4", poster: "/images/video-posters/boy-short-caramel-turn-v2.jpg" },
 ];
 
@@ -43,7 +44,7 @@ const ProductShowcase = () => {
               <Link
                 key={look.shape}
                 to="/product/$handle"
-                params={{ handle: mapToneHandle(look.toneKey, look.cutKey) }}
+                params={{ handle: look.cutKey === "high-rise-french-cut" && look.toneKey === "chocolate" ? "chocolate-high-waisted" : mapToneHandle(look.toneKey, look.cutKey) }}
                 className="group block w-[240px] shrink-0 md:w-auto"
               >
                 <div className="aspect-[3/4] bg-sand/40 overflow-hidden relative">
