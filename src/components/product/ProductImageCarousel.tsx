@@ -5,12 +5,13 @@ interface Slide {
   url: string;
   alt: string;
   type?: "image" | "video";
+  fit?: "cover";
 }
 
 interface ProductImageCarouselProps {
   images: Array<{ node: { url: string; altText: string | null } }>;
   productTitle: string;
-  localImages?: Array<{ url: string; alt: string; type?: "image" | "video" }> | null;
+  localImages?: Array<{ url: string; alt: string; type?: "image" | "video"; fit?: "cover" }> | null;
   placeholderImage?: { url: string; alt: string } | null;
 }
 
@@ -23,7 +24,7 @@ const ProductImageCarousel = ({ images, productTitle, localImages, placeholderIm
   // Use local images if available, otherwise fall back to Shopify images
   const shopifySlides: Slide[] = images.map((img) => ({ url: img.node.url, alt: img.node.altText || productTitle, type: "image" }));
   const slides: Slide[] = localImages && localImages.length > 0
-    ? localImages.map((img) => ({ url: img.url, alt: img.alt, type: img.type || "image" }))
+    ? localImages.map((img) => ({ url: img.url, alt: img.alt, type: img.type || "image", ...(img.fit ? { fit: img.fit } : {}) }))
     : shopifySlides.length > 0
       ? shopifySlides
       : placeholderImage
@@ -109,7 +110,7 @@ const ProductImageCarousel = ({ images, productTitle, localImages, placeholderIm
                 <img
                   src={slide.url}
                   alt={slide.alt}
-                  className="w-full h-full object-contain"
+                  className={`h-full ${slide.fit === "cover" ? "w-[74.42%] mx-auto object-cover" : "w-full object-contain"}`}
                   loading={i === 0 ? "eager" : "lazy"}
                 />
               )}
@@ -172,7 +173,7 @@ const ProductImageCarousel = ({ images, productTitle, localImages, placeholderIm
             <img
               src={slides[activeIndex]?.url}
               alt={slides[activeIndex]?.alt}
-              className="w-full h-full object-contain"
+              className={`h-full ${slides[activeIndex]?.fit === "cover" ? "w-[74.42%] mx-auto object-cover" : "w-full object-contain"}`}
             />
           )}
 

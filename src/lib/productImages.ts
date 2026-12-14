@@ -53,6 +53,7 @@ export interface LocalImage {
   url: string;
   alt: string;
   type?: "image" | "video";
+  fit?: "cover";
 }
 
 // Map of tone → ordered image array
@@ -173,7 +174,7 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
   const french = getFrenchCutImage(tone);
   if (tone === "chocolate") {
     return [
-      { url: frenchChocolateFullbody.url, alt: "hertones French Cut in Chocolate — Full Body" },
+      { url: frenchChocolateFullbody.url, alt: "hertones French Cut in Chocolate — Full Body", fit: "cover" },
       { url: frenchChocolateFront.url, alt: "hertones French Cut in Chocolate — Model Front" },
       { url: frenchChocolatePose.url, alt: "hertones French Cut in Chocolate — Model Pose" },
       { url: frenchChocolateDetail.url, alt: "hertones French Cut in Chocolate — Detail" },
