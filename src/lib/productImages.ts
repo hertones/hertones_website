@@ -172,7 +172,7 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
         { url: boyShortNudeModelPose.url, alt: "hertones Boy Short in Nude — On Model Pose" },
         { url: boyShortNudeModelFront.url, alt: "hertones Boy Short in Nude — On Model Front" },
         { url: boyShortNudeModelRear.url, alt: "hertones Boy Short in Nude — On Model Rear" },
-        { url: boyShortNudeProductStudio.url, alt: "hertones Boy Short in Nude — Studio Product" },
+        { url: boyShortNudeProductStudio.url, alt: "hertones Boy Short in Nude — Studio Product Front" },
       ];
     }
     if (tone === "mocha") {
