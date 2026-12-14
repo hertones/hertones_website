@@ -43,6 +43,20 @@ const HoverVideo = ({ src, poster, alt, className, autoPlay = false }: HoverVide
     if (autoPlay || wantPlay.current) void ref.current?.play().catch(() => undefined);
   }, [loaded, autoPlay]);
 
+  // Autoplaying videos resume when the tab comes back into view.
+  useEffect(() => {
+    if (!autoPlay) return;
+    const resume = () => {
+      if (document.visibilityState === "visible") void ref.current?.play().catch(() => undefined);
+    };
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pageshow", resume);
+    return () => {
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("pageshow", resume);
+    };
+  }, [autoPlay]);
+
   const play = () => {
     wantPlay.current = true;
     setLoaded(true);
@@ -63,8 +77,8 @@ const HoverVideo = ({ src, poster, alt, className, autoPlay = false }: HoverVide
     <div
       ref={containerRef}
       className="relative w-full h-full"
-      onPointerEnter={(e) => e.pointerType === "mouse" && play()}
-      onPointerLeave={(e) => e.pointerType === "mouse" && stop()}
+      onPointerEnter={(e) => !autoPlay && e.pointerType === "mouse" && play()}
+      onPointerLeave={(e) => !autoPlay && e.pointerType === "mouse" && stop()}
       onClick={() => {
         if (autoPlay) return;
         if (window.matchMedia("(hover: hover)").matches) return;
@@ -85,7 +99,11 @@ const HoverVideo = ({ src, poster, alt, className, autoPlay = false }: HoverVide
         playsInline
         preload={loaded ? "auto" : "none"}
         onPlaying={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+        onPause={() => {
+          // An autoplaying video must never sit still: resume whenever it pauses.
+          if (autoPlay) void ref.current?.play().catch(() => undefined);
+          else setPlaying(false);
+        }}
         aria-label={alt}
       />
       <img
