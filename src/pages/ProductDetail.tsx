@@ -1,3 +1,4 @@
+import { OrganicCottonFeature } from "@/components/product/OrganicCottonFeature";
 import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate, Link } from "@tanstack/react-router";
 import { fetchProductByHandle } from "@/lib/shopify";
@@ -378,6 +379,8 @@ const ProductDetail = () => {
           </div>
         </div>
       </section>
+
+      {useSideBySide && <OrganicCottonFeature />}
 
       {/* Featured Products */}
       <FeaturedProducts currentHandle={handle || ""} />
