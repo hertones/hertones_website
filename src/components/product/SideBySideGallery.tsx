@@ -56,7 +56,7 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
             ref={(el) => {
               slideRefs.current[i] = el;
             }}
-            className="h-full shrink-0 snap-start aspect-[9/16] bg-sand/30 overflow-hidden"
+            className="w-[62%] lg:w-auto lg:h-full shrink-0 snap-start aspect-[9/16] bg-sand/30 overflow-hidden"
           >
             <img
               src={image.url}
