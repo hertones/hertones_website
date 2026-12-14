@@ -44,11 +44,11 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
   };
 
   return (
-    <div className="relative group">
+    <div className="relative group h-full flex flex-col">
       <div
         ref={stripRef}
         onScroll={handleScroll}
-        className="flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+        className="flex-1 min-h-0 flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide"
       >
         {images.map((image, i) => (
           <div
@@ -56,7 +56,7 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
             ref={(el) => {
               slideRefs.current[i] = el;
             }}
-            className="w-[37.5%] shrink-0 snap-start aspect-[9/16] bg-sand/30 overflow-hidden"
+            className="h-full shrink-0 snap-start aspect-[9/16] bg-sand/30 overflow-hidden"
           >
             <img
               src={image.url}
@@ -90,7 +90,7 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
         </button>
       )}
 
-      <div className="flex justify-center gap-3 mt-5">
+      <div className="shrink-0 flex justify-center gap-3 mt-4">
         {images.map((image, i) => (
           <button
             key={`thumb-${image.url}-${i}`}

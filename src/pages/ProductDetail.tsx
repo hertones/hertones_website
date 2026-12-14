@@ -237,9 +237,9 @@ const ProductDetail = () => {
       <AnnouncementBar />
       <Navigation />
 
-      <section className="pt-4 pb-12 lg:pt-8 lg:pb-16">
+      <section className={`pt-4 pb-12 lg:pb-16 ${useSideBySide ? "lg:pt-4" : "lg:pt-8"}`}>
         {/* Breadcrumb - mobile compact */}
-        <div className="px-4 lg:px-6 mb-4 lg:mb-6 max-w-6xl mx-auto">
+        <div className={`px-4 lg:px-6 mb-4 lg:mb-6 max-w-6xl mx-auto ${useSideBySide ? "lg:hidden" : ""}`}>
           <Link
             to="/collections"
             className="inline-flex items-center gap-0.5 font-body text-[10px] font-light text-muted-foreground/60 hover:text-foreground transition-colors"
@@ -259,9 +259,9 @@ const ProductDetail = () => {
           <p className="font-display text-lg text-espresso">${price}</p>
         </div>
 
-        <div className={`mx-auto lg:grid ${useSideBySide ? "lg:w-full lg:pr-6 lg:grid-cols-[minmax(0,2.7fr)_minmax(300px,1fr)] lg:gap-8" : "max-w-6xl lg:px-6 lg:grid-cols-2 lg:gap-12"}`}>
+        <div className={`mx-auto lg:grid ${useSideBySide ? "lg:w-full lg:pr-6 lg:h-[calc(100vh-8rem)] lg:grid-cols-[minmax(0,2.7fr)_minmax(300px,1fr)] lg:gap-8" : "max-w-6xl lg:px-6 lg:grid-cols-2 lg:gap-12"}`}>
           {/* Images */}
-          <div ref={imageSectionRef} className="lg:sticky lg:top-24 lg:self-start relative scroll-mt-24">
+          <div ref={imageSectionRef} className={useSideBySide ? "lg:h-full lg:min-h-0 relative scroll-mt-24" : "lg:sticky lg:top-24 lg:self-start relative scroll-mt-24"}>
             <div className={useSideBySide ? "lg:hidden" : undefined}>
               <ProductImageCarousel
                 images={images}
@@ -271,7 +271,7 @@ const ProductDetail = () => {
               />
             </div>
             {useSideBySide && localImages && (
-              <div className="hidden lg:block">
+              <div className="hidden lg:block lg:h-full">
                 <SideBySideGallery images={localImages} />
               </div>
             )}
@@ -279,7 +279,7 @@ const ProductDetail = () => {
           </div>
 
           {/* Product info */}
-          <div className={`px-4 lg:px-0 mt-4 lg:mt-0 ${useSideBySide ? "lg:h-0 lg:min-h-full lg:overflow-y-auto lg:pr-2 scrollbar-hide" : ""}`}>
+          <div className={`px-4 lg:px-0 mt-4 lg:mt-0 ${useSideBySide ? "lg:h-full lg:overflow-y-auto lg:pr-2 scrollbar-hide" : ""}`}>
 
             {/* Desktop: title + price (hidden on mobile) */}
             <h1
