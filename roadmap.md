@@ -40,3 +40,5 @@
 - [ ] Deploy the updated site to hertones.com and verify the model there; awaiting the external Cloudflare deployment.
 - [x] Nude Boy Short: replace the 5th gallery photo with the uploaded rear view (1080x1920, fits the frame).
 - [x] Nude Boy Short: replace the last gallery photo with the uploaded studio product shot (1080x1920, fills the frame).
+
+- [x] French Cut Chocolate gallery: add the chocolate panty studio photo as the last picture (extended to the 9:16 frame); homepage unchanged.

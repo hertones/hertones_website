@@ -1,4 +1,4 @@
-import { frenchChocolateFullbody, frenchChocolateFront, frenchChocolatePose, frenchChocolateDetail } from "@/lib/frenchCutChocolateMedia";
+import { frenchChocolateFullbody, frenchChocolateFront, frenchChocolatePose, frenchChocolateDetail, frenchChocolateProductStudio } from "@/lib/frenchCutChocolateMedia";
 
 // Local product images organized by tone for the French Cut
 // Order: hero front → side/angle → front alt → detail → full model
@@ -192,6 +192,7 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
       { url: frenchChocolatePose.url, alt: "hertones French Cut in Chocolate — Model Pose" },
       { url: frenchChocolateDetail.url, alt: "hertones French Cut in Chocolate — Detail" },
       { url: frenchChocolateFront.url, alt: "hertones French Cut in Chocolate — Model Front" },
+      { url: frenchChocolateProductStudio.url, alt: "hertones French Cut in Chocolate — Studio Product Front" },
     ];
   }
   if (tone === "mocha" && french) {
