@@ -1,5 +1,5 @@
 import { Leaf, Wind, Sprout, Heart } from "lucide-react";
-import cottonTexture from "@/assets/organic-cotton-texture.webp.asset.json";
+const cottonTexture = { url: "/images/organic-cotton-texture.webp" };
 
 const BENEFITS = [
   {

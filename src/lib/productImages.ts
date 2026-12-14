@@ -1,7 +1,4 @@
-import frenchChocolateFullbody from "@/assets/french-cut-chocolate-fullbody.webp.asset.json";
-import frenchChocolateFront from "@/assets/french-cut-chocolate-front.webp.asset.json";
-import frenchChocolatePose from "@/assets/french-cut-chocolate-pose.webp.asset.json";
-import frenchChocolateDetail from "@/assets/french-cut-chocolate-detail.webp.asset.json";
+import { frenchChocolateFullbody, frenchChocolateFront, frenchChocolatePose, frenchChocolateDetail } from "@/lib/frenchCutChocolateMedia";
 
 // Local product images organized by tone for the French Cut
 // Order: hero front → side/angle → front alt → detail → full model

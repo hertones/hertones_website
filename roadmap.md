@@ -33,3 +33,6 @@
 - [x] French Cut Chocolate: phone view uses the same side-by-side gallery as tablet.
 - [x] Homepage French Cut Chocolate hover video: the whole model fits the card frame with her head visible; the empty sides carry the backdrop's own shading.
 - [x] Homepage French Cut Chocolate: the video plays on its own on phone, tablet, and desktop; no hover needed.
+
+- [x] Fix French Cut Chocolate media links for external hosting; add actual media to public/images and public/videos; verify homepage playback and gallery photos in preview.
+- [ ] Deploy the updated site to hertones.com and verify the model there; awaiting the external Cloudflare deployment.
