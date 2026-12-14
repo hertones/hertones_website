@@ -262,7 +262,7 @@ const ProductDetail = () => {
         <div className={`mx-auto lg:grid ${useSideBySide ? "lg:w-full lg:pr-6 lg:h-[calc(100vh-8rem)] lg:grid-cols-[minmax(0,2.7fr)_minmax(300px,1fr)] lg:gap-8" : "max-w-6xl lg:px-6 lg:grid-cols-2 lg:gap-12"}`}>
           {/* Images */}
           <div ref={imageSectionRef} className={useSideBySide ? "lg:h-full lg:min-h-0 relative scroll-mt-24" : "lg:sticky lg:top-24 lg:self-start relative scroll-mt-24"}>
-            <div className={useSideBySide ? "md:hidden" : undefined}>
+            <div className={useSideBySide ? "hidden" : undefined}>
               <ProductImageCarousel
                 images={images}
                 productTitle={product.title}
@@ -271,7 +271,7 @@ const ProductDetail = () => {
               />
             </div>
             {useSideBySide && localImages && (
-              <div className="hidden md:block lg:h-full">
+              <div className="lg:h-full">
                 <SideBySideGallery images={localImages} />
               </div>
             )}

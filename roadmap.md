@@ -30,3 +30,4 @@
 - [x] Foundation collection: Bikini card restored to the previous model and turn video.
 - [x] French Cut Chocolate: replace the product gallery with the three uploaded photos and the shared homepage photo; retain Chocolate when opening from the homepage.
 - [x] French Cut Chocolate: try a desktop side-by-side gallery with thumbnails below; phones keep the swipe gallery.
+- [x] French Cut Chocolate: phone view uses the same side-by-side gallery as tablet.
