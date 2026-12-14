@@ -22,6 +22,7 @@ export type Database = {
           preference: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -46,6 +47,7 @@ export type Database = {
           phone: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -69,6 +71,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
