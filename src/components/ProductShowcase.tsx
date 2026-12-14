@@ -17,12 +17,14 @@ interface ModelLook {
   rearImage?: string;
   /** Play the video on its own as soon as the card is in view, on every screen. */
   autoPlay?: boolean;
+  /** Explicit product page to open; defaults to the tone/cut mapping. */
+  handle?: string;
 }
 
 const MODEL_LOOKS: ModelLook[] = [
   { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url, video: bikiniEspressoTurn.url, poster: "/images/video-posters/bikini-espresso-turn.jpg" },
   { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlay: true },
-  { shape: "Boy Short", cutKey: "boy-short", tone: "Nude", toneKey: "nude", image: "/images/video-posters/boy-short-nude-turn-poster.jpg", video: "/videos/boy-short-nude-turn.mp4", poster: "/images/video-posters/boy-short-nude-turn-poster.jpg" },
+  { shape: "Boy Short", cutKey: "boy-short", tone: "Nude", toneKey: "nude", image: "/images/models/boy-short-nude-model-pose.webp", handle: "nude-boy-short" },
 ];
 
 const ProductShowcase = () => {
@@ -46,7 +48,7 @@ const ProductShowcase = () => {
               <Link
                 key={look.shape}
                 to="/product/$handle"
-                params={{ handle: look.cutKey === "high-rise-french-cut" && look.toneKey === "chocolate" ? "chocolate-high-waisted" : mapToneHandle(look.toneKey, look.cutKey) }}
+                params={{ handle: look.handle ?? (look.cutKey === "high-rise-french-cut" && look.toneKey === "chocolate" ? "chocolate-high-waisted" : mapToneHandle(look.toneKey, look.cutKey)) }}
                 className="group block w-[240px] shrink-0 md:w-auto"
               >
                 <div className="aspect-[3/4] bg-sand/40 overflow-hidden relative">
