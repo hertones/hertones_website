@@ -14,6 +14,7 @@ interface SideBySideGalleryProps {
 const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [visibleIndex, setVisibleIndex] = useState(0);
+  const [canGoNext, setCanGoNext] = useState(images.length > 2);
   const stripRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -28,6 +29,7 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
   const handleScroll = () => {
     const strip = stripRef.current;
     if (!strip) return;
+    setCanGoNext(strip.scrollLeft < strip.scrollWidth - strip.clientWidth - 2);
     let closest = 0;
     let best = Infinity;
     slideRefs.current.forEach((slide, i) => {
@@ -54,14 +56,14 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
             ref={(el) => {
               slideRefs.current[i] = el;
             }}
-            className="w-[calc(50%-3px)] shrink-0 snap-start aspect-[9/16] bg-sand/30 overflow-hidden"
+            className="w-[37.5%] shrink-0 snap-start aspect-[9/16] bg-sand/30 overflow-hidden"
           >
             <img
               src={image.url}
               alt={image.alt}
               width={1072}
               height={1920}
-              loading={i < 2 ? "eager" : "lazy"}
+              loading={i < 3 ? "eager" : "lazy"}
               {...(i === 0 ? { fetchPriority: "high" as const } : {})}
               className="w-full h-full object-cover"
             />
@@ -78,7 +80,7 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
           <ChevronLeft className="h-4 w-4 text-espresso" />
         </button>
       )}
-      {visibleIndex < images.length - 2 && (
+      {canGoNext && (
         <button
           onClick={() => goTo(visibleIndex + 1)}
           aria-label="Next photo"
