@@ -259,7 +259,7 @@ const ProductDetail = () => {
           <p className="font-display text-lg text-espresso">${price}</p>
         </div>
 
-        <div className={`mx-auto lg:grid lg:px-6 ${useSideBySide ? "max-w-7xl lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-10" : "max-w-6xl lg:grid-cols-2 lg:gap-12"}`}>
+        <div className={`mx-auto lg:grid ${useSideBySide ? "lg:w-full lg:pr-6 lg:grid-cols-[minmax(0,2.7fr)_minmax(300px,1fr)] lg:gap-8" : "max-w-6xl lg:px-6 lg:grid-cols-2 lg:gap-12"}`}>
           {/* Images */}
           <div ref={imageSectionRef} className="lg:sticky lg:top-24 lg:self-start relative scroll-mt-24">
             <div className={useSideBySide ? "lg:hidden" : undefined}>
