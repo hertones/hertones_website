@@ -38,3 +38,4 @@
 
 - [x] Fix French Cut Chocolate media links for external hosting; add actual media to public/images and public/videos; verify homepage playback and gallery photos in preview.
 - [ ] Deploy the updated site to hertones.com and verify the model there; awaiting the external Cloudflare deployment.
+- [x] Nude Boy Short: replace the 5th gallery photo with the uploaded rear view (1080x1920, fits the frame).

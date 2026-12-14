@@ -32,7 +32,7 @@ const boyShortNudeModelFullbody = { url: "/images/models/boy-short-nude-model-fu
 const boyShortNudeModelFront = { url: "/images/models/boy-short-nude-model-front.webp" };
 const boyShortNudeModelPose = { url: "/images/models/boy-short-nude-model-pose.webp" };
 const boyShortNudeModelDetail = { url: "/images/models/boy-short-nude-model-detail.webp" };
-const boyShortNudeModelRearDetail = { url: "/images/models/boy-short-nude-model-rear-detail.webp" };
+const boyShortNudeModelRear = { url: "/images/models/boy-short-nude-model-rear.webp" };
 const boyShortNudeProductStudio = { url: "/images/models/boy-short-nude-product-studio.webp" };
 const bikiniEspressoTurn = { url: "/videos/bikini-espresso-turn-v4-muted.mp4" };
 const boyShortCaramelTurnV3 = { url: "/videos/boy-short-caramel-turn-v3-muted.mp4" };
@@ -171,8 +171,8 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
         { url: boyShortNudeModelDetail.url, alt: "hertones Boy Short in Nude — Front Detail" },
         { url: boyShortNudeModelPose.url, alt: "hertones Boy Short in Nude — On Model Pose" },
         { url: boyShortNudeModelFront.url, alt: "hertones Boy Short in Nude — On Model Front" },
-        { url: boyShortNudeModelRearDetail.url, alt: "hertones Boy Short in Nude — Rear Detail", framing: "full" },
-        { url: boyShortNudeProductStudio.url, alt: "hertones Boy Short in Nude — Studio Product", framing: "full" },
+        { url: boyShortNudeModelRear.url, alt: "hertones Boy Short in Nude — On Model Rear" },
+        { url: boyShortNudeProductStudio.url, alt: "hertones Boy Short in Nude — Studio Product" },
       ];
     }
     if (tone === "mocha") {
