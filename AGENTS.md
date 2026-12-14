@@ -13,4 +13,5 @@
 - Keep Shop by Tone shade images mounted and preload/decode them before the section enters view so hover changes visibility without replacing image sources.
 - Product size charts use one shared dialog and measurement module so unit conversion stays consistent across product pages.
 - Share French Cut Chocolate media through src/lib/frenchCutChocolateMedia.ts so its homepage and gallery stay consistent; serve its files from public/images and public/videos because the external Cloudflare site cannot resolve Lovable-relative asset URLs.
-- Scope SideBySideGallery to French Cut Chocolate on every screen (phone, tablet, desktop); leave other product galleries unchanged for this trial.
+- Share SideBySideGallery between French Cut Chocolate and Nude Boy Short on every screen; keep other galleries unchanged to limit this layout to the requested products.
+- Serve Nude Boy Short model photos from public/images/models for compatibility with external Cloudflare hosting.
