@@ -31,6 +31,7 @@ const boyShortCaramelStraight = { url: "/images/models/boy-short-caramel-asian-r
 const boyShortNudeModelFullbody = { url: "/images/models/boy-short-nude-model-fullbody.webp" };
 const boyShortNudeModelFront = { url: "/images/models/boy-short-nude-model-front.webp" };
 const boyShortNudeModelPose = { url: "/images/models/boy-short-nude-model-pose.webp" };
+const boyShortNudeModelDetail = { url: "/images/models/boy-short-nude-model-detail.webp" };
 const bikiniEspressoTurn = { url: "/videos/bikini-espresso-turn-v4-muted.mp4" };
 const boyShortCaramelTurnV3 = { url: "/videos/boy-short-caramel-turn-v3-muted.mp4" };
 const frenchEspresso = { url: "/images/french-cut/espresso.webp" };
@@ -166,6 +167,7 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
         { url: boyShortNudeModelFullbody.url, alt: "hertones Boy Short in Nude — On Model Full Body" },
         { url: boyShortNudeModelFront.url, alt: "hertones Boy Short in Nude — On Model Front" },
         { url: boyShortNudeModelPose.url, alt: "hertones Boy Short in Nude — On Model Pose" },
+        { url: boyShortNudeModelDetail.url, alt: "hertones Boy Short in Nude — Front Detail" },
         img,
       ];
     }
