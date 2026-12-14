@@ -24,7 +24,7 @@ export function OrganicCottonFeature() {
     <section className="hidden lg:block px-6 py-16">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-sm">
         <img src={cottonTexture.url} alt="" aria-hidden="true" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-espresso/25" />
+        <div className="absolute inset-0 bg-espresso/15" />
         <div className="relative px-24 py-20 text-white">
           <Leaf className="h-8 w-8" strokeWidth={1.25} />
           <h2 className="mt-6 font-serif text-5xl">100% Organic Cotton</h2>
