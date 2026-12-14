@@ -69,7 +69,7 @@ const ProductShowcase = () => {
                     <img
                       src={look.image}
                       alt={`hertones ${look.shape} in ${look.tone} on model`}
-                      className="w-full h-full object-cover animate-ken-burns"
+                      className="w-full h-full object-cover"
                       loading="lazy"
                       decoding="async"
                       width={928}
