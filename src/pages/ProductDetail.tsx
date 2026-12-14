@@ -279,7 +279,7 @@ const ProductDetail = () => {
           </div>
 
           {/* Product info */}
-          <div className="px-4 lg:px-0 mt-4 lg:mt-0">
+          <div className={`px-4 lg:px-0 mt-4 lg:mt-0 ${useSideBySide ? "lg:h-0 lg:min-h-full lg:overflow-y-auto lg:pr-2 scrollbar-hide" : ""}`}>
 
             {/* Desktop: title + price (hidden on mobile) */}
             <h1
