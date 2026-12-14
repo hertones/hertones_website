@@ -17,13 +17,13 @@ interface ModelLook {
   video?: string;
   poster?: string;
   rearImage?: string;
-  /** Play the video on its own on phones and tablets; desktop still plays it on hover. */
-  autoPlayOnSmallScreens?: boolean;
+  /** Play the video on its own as soon as the card is in view, on every screen. */
+  autoPlay?: boolean;
 }
 
 const MODEL_LOOKS: ModelLook[] = [
   { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url, video: bikiniEspressoTurn.url, poster: "/images/video-posters/bikini-espresso-turn.jpg" },
-  { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlayOnSmallScreens: true },
+  { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlay: true },
   { shape: "Boy Short", cutKey: "boy-short", tone: "Caramel", toneKey: "caramel", image: boyShortCaramelModel.url, video: "/videos/boy-short-caramel-turn-v2-muted.mp4", poster: "/images/video-posters/boy-short-caramel-turn-v2.jpg" },
 ];
 
@@ -57,7 +57,7 @@ const ProductShowcase = () => {
                       src={look.video}
                       poster={look.poster}
                       alt={`hertones ${look.shape} in ${look.tone} on model`}
-                      autoPlayOnSmallScreens={look.autoPlayOnSmallScreens}
+                      autoPlay={look.autoPlay}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                   ) : look.rearImage ? (
