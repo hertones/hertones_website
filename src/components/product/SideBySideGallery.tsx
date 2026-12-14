@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 interface GalleryImage {
   url: string;
   alt: string;
+  framing?: "full";
 }
 
 interface SideBySideGalleryProps {
@@ -65,7 +66,7 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
               height={1920}
               loading={i < 3 ? "eager" : "lazy"}
               {...(i === 0 ? { fetchPriority: "high" as const } : {})}
-              className="w-full h-full object-cover"
+              className={`w-full h-full ${image.framing === "full" ? "object-contain" : "object-cover"}`}
             />
           </div>
         ))}
@@ -101,7 +102,7 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
               i === activeIndex ? "border-espresso ring-1 ring-espresso" : "border-border opacity-60 hover:opacity-100"
             }`}
           >
-            <img src={image.url} alt="" loading="lazy" className="w-full h-full object-cover" />
+            <img src={image.url} alt="" loading="lazy" className={`w-full h-full ${image.framing === "full" ? "object-contain" : "object-cover"}`} />
           </button>
         ))}
       </div>

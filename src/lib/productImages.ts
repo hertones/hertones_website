@@ -57,6 +57,7 @@ export interface LocalImage {
   alt: string;
   type?: "image" | "video";
   fit?: "cover";
+  framing?: "full";
 }
 
 // Map of tone → ordered image array
@@ -170,8 +171,8 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
         { url: boyShortNudeModelDetail.url, alt: "hertones Boy Short in Nude — Front Detail" },
         { url: boyShortNudeModelPose.url, alt: "hertones Boy Short in Nude — On Model Pose" },
         { url: boyShortNudeModelFront.url, alt: "hertones Boy Short in Nude — On Model Front" },
-        { url: boyShortNudeModelRearDetail.url, alt: "hertones Boy Short in Nude — Rear Detail" },
-        { url: boyShortNudeProductStudio.url, alt: "hertones Boy Short in Nude — Studio Product" },
+        { url: boyShortNudeModelRearDetail.url, alt: "hertones Boy Short in Nude — Rear Detail", framing: "full" },
+        { url: boyShortNudeProductStudio.url, alt: "hertones Boy Short in Nude — Studio Product", framing: "full" },
       ];
     }
     if (tone === "mocha") {

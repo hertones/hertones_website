@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Nude Boy Short: show the full width of the last two gallery photos without changing other photos; checked desktop and phone.
+
 - [x] Product pages: add an Intimissimi-style size chart popup (photo, waist/hip table, cm/in switch).
 - [ ] Confirm Hertones waist/hip measurements, including XS and slip dress sizing; awaiting the user's measurements.
 

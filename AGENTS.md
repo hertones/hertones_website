@@ -15,3 +15,4 @@
 - Share French Cut Chocolate media through src/lib/frenchCutChocolateMedia.ts so its homepage and gallery stay consistent; serve its files from public/images and public/videos because the external Cloudflare site cannot resolve Lovable-relative asset URLs.
 - Share SideBySideGallery between French Cut Chocolate and Nude Boy Short on every screen; keep other galleries unchanged to limit this layout to the requested products.
 - Serve Nude Boy Short model photos from public/images/models for compatibility with external Cloudflare hosting.
+- Use per-photo framing metadata in SideBySideGallery for uncropped photos so other gallery images retain their existing crop.
