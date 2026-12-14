@@ -28,7 +28,7 @@ const boyShortMochaModelFront = { url: "/images/models/boyshort-mocha-model-fron
 const boyShortMochaModelRear = { url: "/images/models/boyshort-mocha-model-rear.webp" };
 const boyShortCaramelTurn = { url: "/videos/boy-short-caramel-turn-v2-muted.mp4" };
 const boyShortCaramelStraight = { url: "/images/models/boy-short-caramel-asian-rear-straight-ahead-v3.webp" };
-const boyShortCaramelModelFullbody = { url: "/images/models/boy-short-caramel-model-fullbody.webp" };
+const boyShortNudeModelFullbody = { url: "/images/models/boy-short-nude-model-fullbody.webp" };
 const bikiniEspressoTurn = { url: "/videos/bikini-espresso-turn-v4-muted.mp4" };
 const boyShortCaramelTurnV3 = { url: "/videos/boy-short-caramel-turn-v3-muted.mp4" };
 const frenchEspresso = { url: "/images/french-cut/espresso.webp" };
@@ -157,7 +157,12 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
         { url: boyShortCaramelModelFront.url, alt: "hertones Boy Short in Caramel — On Model Front" },
         { url: boyShortCaramelModelRear.url, alt: "hertones Boy Short in Caramel — On Model Back" },
         { url: boyShortCaramelStraight.url, alt: "hertones Boy Short in Caramel — On Model Back Straight" },
-        { url: boyShortCaramelModelFullbody.url, alt: "hertones Boy Short in Caramel — On Model Full Body" },
+      ];
+    }
+    if (tone === "nude") {
+      return [
+        img,
+        { url: boyShortNudeModelFullbody.url, alt: "hertones Boy Short in Nude — On Model Full Body" },
       ];
     }
     if (tone === "mocha") {
