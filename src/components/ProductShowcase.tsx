@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import HoverVideo from "@/components/HoverVideo";
-const bikiniEspressoModel = { url: "/images/models/bikini-espresso-model-v2.webp" };
+const bikiniEspressoModel = { url: "/images/models/bikini-espresso-model.webp" };
+const bikiniEspressoTurn = { url: "/videos/bikini-espresso-turn-v4-muted.mp4" };
 const boyShortCaramelModel = { url: "/images/models/boy-short-caramel-asian-rear-straight-ahead-v3.webp" };
 import { mapToneHandle } from "@/lib/productCatalog";
 
@@ -16,8 +17,8 @@ interface ModelLook {
 }
 
 const MODEL_LOOKS: ModelLook[] = [
-  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url },
-  { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Mocha", toneKey: "mocha", image: "/images/models/french-cut-mocha-model-front.webp", rearImage: "/images/models/french-cut-mocha-model-rear.webp" },
+  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url, video: bikiniEspressoTurn.url, poster: "/images/video-posters/bikini-espresso-turn.jpg" },
+  { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Espresso", toneKey: "espresso", image: "/images/models/french-cut-espresso-model.webp" },
   { shape: "Boy Short", cutKey: "boy-short", tone: "Caramel", toneKey: "caramel", image: boyShortCaramelModel.url, video: "/videos/boy-short-caramel-turn-v2-muted.mp4", poster: "/images/video-posters/boy-short-caramel-turn-v2.jpg" },
 ];
 
