@@ -26,6 +26,5 @@
 - [x] Why It Feels Different section: remove the excess white space between the heading and the Thoughtful Construction text.
 - [x] Packs page (/packs) + pack product pages (/pack/$handle) with required cut selection, cut-swapped gallery, and Shopify cart handoff
 
-- [x] Foundation collection: French Cut card shows the new model photo on its own tan backdrop, tone Espresso.
+- [x] Foundation collection: French Cut card shows the new model photo on its own tan backdrop, tone Chocolate.
 - [x] Foundation collection: Bikini card restored to the previous model and turn video.
-- [ ] Confirm whether the French Cut card's fabric should be darkened to match the espresso product photo; the uploaded photo's fabric reads lighter than the espresso flat-lay.
