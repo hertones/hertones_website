@@ -7,6 +7,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import FAQSection from "@/components/FAQSection";
 import ProductImageCarousel from "@/components/product/ProductImageCarousel";
+import SideBySideGallery from "@/components/product/SideBySideGallery";
 import ProductOptions from "@/components/product/ProductOptions";
 import SizeChartDialog from "@/components/product/SizeChartDialog";
 import ProductAccordion from "@/components/product/ProductAccordion";
@@ -182,6 +183,9 @@ const ProductDetail = () => {
   ).toFixed(2);
 
   const images = product?.images?.edges || [];
+  const cutKey = product ? getCutKeyFromTitle(product.title, product.handle) : null;
+  const localImages = getLocalImages(activeTone, cutKey);
+  const useSideBySide = cutKey === "high-rise-french-cut" && activeTone === "chocolate" && !!localImages?.length;
 
   const handleAddToCart = async () => {
     if (!selectedVariant || !product) return;
@@ -255,15 +259,22 @@ const ProductDetail = () => {
           <p className="font-display text-lg text-espresso">${price}</p>
         </div>
 
-        <div className="max-w-6xl mx-auto lg:grid lg:grid-cols-2 lg:gap-12 lg:px-6">
+        <div className={`mx-auto lg:grid lg:px-6 ${useSideBySide ? "max-w-7xl lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-10" : "max-w-6xl lg:grid-cols-2 lg:gap-12"}`}>
           {/* Images */}
           <div ref={imageSectionRef} className="lg:sticky lg:top-24 lg:self-start relative scroll-mt-24">
-            <ProductImageCarousel
-              images={images}
-              productTitle={product.title}
-              localImages={getLocalImages(activeTone, getCutKeyFromTitle(product.title, product.handle))}
-              placeholderImage={getPlaceholderFromProduct(product.title, product.handle)}
-            />
+            <div className={useSideBySide ? "lg:hidden" : undefined}>
+              <ProductImageCarousel
+                images={images}
+                productTitle={product.title}
+                localImages={localImages}
+                placeholderImage={getPlaceholderFromProduct(product.title, product.handle)}
+              />
+            </div>
+            {useSideBySide && localImages && (
+              <div className="hidden lg:block">
+                <SideBySideGallery images={localImages} />
+              </div>
+            )}
 
           </div>
 

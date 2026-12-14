@@ -13,3 +13,4 @@
 - Keep Shop by Tone shade images mounted and preload/decode them before the section enters view so hover changes visibility without replacing image sources.
 - Product size charts use one shared dialog and measurement module so unit conversion stays consistent across product pages.
 - Share the French Cut Chocolate full-body asset pointer between its homepage card and product gallery so both display the same photo.
+- Scope SideBySideGallery to French Cut Chocolate on desktop; leave other product galleries unchanged for this trial.

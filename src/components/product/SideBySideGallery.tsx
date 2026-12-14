@@ -1,0 +1,110 @@
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+interface GalleryImage {
+  url: string;
+  alt: string;
+}
+
+interface SideBySideGalleryProps {
+  images: GalleryImage[];
+}
+
+// Desktop gallery: large photos side by side in a scrolling strip, thumbnails below.
+const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [visibleIndex, setVisibleIndex] = useState(0);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  const goTo = (index: number) => {
+    const clamped = Math.max(0, Math.min(images.length - 1, index));
+    const strip = stripRef.current;
+    const slide = slideRefs.current[clamped];
+    if (strip && slide) strip.scrollTo({ left: slide.offsetLeft - strip.offsetLeft, behavior: "smooth" });
+    setActiveIndex(clamped);
+  };
+
+  const handleScroll = () => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    let closest = 0;
+    let best = Infinity;
+    slideRefs.current.forEach((slide, i) => {
+      if (!slide) return;
+      const distance = Math.abs(slide.offsetLeft - strip.offsetLeft - strip.scrollLeft);
+      if (distance < best) {
+        best = distance;
+        closest = i;
+      }
+    });
+    setVisibleIndex(closest);
+  };
+
+  return (
+    <div className="relative group">
+      <div
+        ref={stripRef}
+        onScroll={handleScroll}
+        className="flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+      >
+        {images.map((image, i) => (
+          <div
+            key={`${image.url}-${i}`}
+            ref={(el) => {
+              slideRefs.current[i] = el;
+            }}
+            className="w-[calc(50%-3px)] shrink-0 snap-start aspect-[9/16] bg-sand/30 overflow-hidden"
+          >
+            <img
+              src={image.url}
+              alt={image.alt}
+              width={1072}
+              height={1920}
+              loading={i < 2 ? "eager" : "lazy"}
+              {...(i === 0 ? { fetchPriority: "high" as const } : {})}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))}
+      </div>
+
+      {visibleIndex > 0 && (
+        <button
+          onClick={() => goTo(visibleIndex - 1)}
+          aria-label="Previous photo"
+          className="absolute left-3 top-[calc(50%-48px)] w-10 h-10 rounded-full bg-primary-foreground/85 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+        >
+          <ChevronLeft className="h-4 w-4 text-espresso" />
+        </button>
+      )}
+      {visibleIndex < images.length - 2 && (
+        <button
+          onClick={() => goTo(visibleIndex + 1)}
+          aria-label="Next photo"
+          className="absolute right-3 top-[calc(50%-48px)] w-10 h-10 rounded-full bg-primary-foreground/85 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+        >
+          <ChevronRight className="h-4 w-4 text-espresso" />
+        </button>
+      )}
+
+      <div className="flex justify-center gap-3 mt-5">
+        {images.map((image, i) => (
+          <button
+            key={`thumb-${image.url}-${i}`}
+            onClick={() => goTo(i)}
+            aria-label={`View photo ${i + 1}`}
+            aria-current={i === activeIndex}
+            className={`w-14 aspect-[2/3] overflow-hidden rounded-sm border transition-all ${
+              i === activeIndex ? "border-espresso ring-1 ring-espresso" : "border-border opacity-60 hover:opacity-100"
+            }`}
+          >
+            <img src={image.url} alt="" loading="lazy" className="w-full h-full object-cover" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default SideBySideGallery;
