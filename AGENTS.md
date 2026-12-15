@@ -16,4 +16,4 @@
 - Share SideBySideGallery between French Cut Chocolate, Nude Boy Short and Espresso Bikini on every screen; keep other galleries unchanged to limit this layout to the requested products.
 - Serve Nude Boy Short model photos from public/images/models for compatibility with external Cloudflare hosting.
 - Use per-photo framing metadata in SideBySideGallery for uncropped photos so other gallery images retain their existing crop.
-- Keep the construction section's scroll animation on one fitted product photograph with reduced-motion support; avoid large frame sequences to keep loading lightweight.
+- Drive the construction section's 3D-style animation by seeking one compressed video from scroll progress, with a fitted poster and reduced-motion fallback; avoid large frame sequences to keep loading lightweight.

@@ -29,8 +29,24 @@ const RecoveryPhases = () => {
   const { ref: revealRef, isVisible } = useScrollReveal(0.1);
   const [isMobile, setIsMobile] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const productRef = useRef<HTMLImageElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [activePhase, setActivePhase] = useState(0);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        setShouldLoadVideo(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "600px 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -39,7 +55,7 @@ const RecoveryPhases = () => {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  // A single photographic image avoids fetching and swapping hundreds of frames.
+  // Seek a compact, keyframe-rich video instead of downloading hundreds of images.
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -51,12 +67,12 @@ const RecoveryPhases = () => {
       const stickyHeight = (section.firstElementChild as HTMLElement | null)?.offsetHeight ?? window.innerHeight;
       const distance = Math.max(1, section.offsetHeight - stickyHeight);
       const progress = Math.min(1, Math.max(0, -rect.top / distance));
+      setScrollProgress(progress);
       setActivePhase(progress < 112 / 215 ? 0 : progress < 188 / 215 ? 1 : 2);
-      if (productRef.current) {
-        const ease = Math.sin(progress * Math.PI);
-        productRef.current.style.transform = motion.matches
-          ? "none"
-          : `translate3d(0, ${-12 * ease}px, 0) rotate(${-3 + progress * 6}deg) scale(${1 + ease * 0.08})`;
+      const video = videoRef.current;
+      if (video && Number.isFinite(video.duration) && video.readyState >= 2 && !video.seeking) {
+        const target = motion.matches ? 0 : progress * Math.max(0, video.duration - 0.05);
+        if (Math.abs(video.currentTime - target) > 0.025) video.currentTime = target;
       }
     };
     const schedule = () => {
@@ -66,10 +82,15 @@ const RecoveryPhases = () => {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     motion.addEventListener("change", schedule);
+    const video = videoRef.current;
+    video?.addEventListener("loadeddata", schedule);
+    video?.addEventListener("seeked", schedule);
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       motion.removeEventListener("change", schedule);
+      video?.removeEventListener("loadeddata", schedule);
+      video?.removeEventListener("seeked", schedule);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -120,18 +141,34 @@ const RecoveryPhases = () => {
               ))}
             </div>
 
-            {/* Scroll-driven photography keeps the complete garment in view. */}
+            {/* Scroll-controlled dimensional turn and cotton macro detail. */}
             <div className="relative h-full min-h-0 overflow-hidden flex items-center justify-center bg-background p-5 md:p-8 lg:p-12">
               <img
-                ref={productRef}
                 src={CONSTRUCTION_IMAGE}
                 alt="Caramel Bikini — realistic cotton texture and stitched construction"
                 width={1536}
                 height={1024}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-contain will-change-transform motion-reduce:will-change-auto"
+                className={`w-full h-full object-contain ${videoReady ? "invisible" : ""}`}
               />
+              <video
+                ref={videoRef}
+                src={shouldLoadVideo ? "/videos/caramel-bikini-cotton-3d.mp4" : undefined}
+                poster={CONSTRUCTION_IMAGE}
+                muted
+                playsInline
+                preload={shouldLoadVideo ? "auto" : "none"}
+                onLoadedData={() => setVideoReady(true)}
+                onError={() => setVideoReady(false)}
+                aria-label="Caramel Bikini 3D cotton construction animation"
+                className={`absolute inset-0 w-full h-full object-contain p-5 md:p-8 lg:p-12 ${videoReady ? "opacity-100" : "opacity-0"}`}
+              />
+              {scrollProgress > 0.68 && (
+                <p className="absolute bottom-3 left-4 right-4 text-center font-body text-[10px] text-muted-foreground">
+                  Illustrative gusset construction
+                </p>
+              )}
             </div>
           </div>
         </div>

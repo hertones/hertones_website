@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Construction animation: scrolling controls the 3D-style Caramel Bikini turn, inside view, and organic-cotton gusset close-up; forward/reverse seeking verified on desktop and phone.
+- [x] Construction animation: add a creative illustrative inside-gusset view, authorized by the user without a production reference; labeled as illustrative.
+
 - [x] Why It Feels Different: replace the old animation with a Caramel Bikini studio image and verify scroll movement on desktop and phone.
 - [x] Caramel Bikini construction image: generate a 100% organic cotton knit-texture version; visual texture fidelity still needs user review.
 
