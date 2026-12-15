@@ -12,7 +12,7 @@ const AllTonesPromo = () => {
         <div className="text-center">
           <p className="font-body text-xs tracking-[0.25em] uppercase text-accent mb-4 md:mb-6">Limited Time:</p>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-espresso leading-tight mb-5 md:mb-7">
-            All Shapes Pack
+            6-Pack All Colors
           </h2>
           <p className="font-body text-base lg:text-lg text-foreground max-w-md mx-auto mb-7 md:mb-9">
             Boy Short, Bikini &amp; Classic Brief — one tone, three silhouettes.
