@@ -17,3 +17,4 @@
 - Use completeProductGallery to preserve real media and append clearly labeled local placeholders until a gallery has four photographs.
 - Serve Nude Boy Short model photos from public/images/models for compatibility with external Cloudflare hosting.
 - Use per-photo framing metadata in SideBySideGallery for uncropped photos so other gallery images retain their existing crop.
+- Resolve Espresso Bikini shopping imagery through productImages.ts; its gallery leads with the same studio photo, while ProductShowcase keeps independent model/video media for the Foundation Collection exception.

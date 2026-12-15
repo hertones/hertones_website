@@ -10,7 +10,8 @@ const caramel5 = "/images/products/caramel-5.webp";const espresso1 = "/images/pr
 const espresso2 = "/images/products/espresso-2.webp";
 const espresso3 = "/images/products/espresso-3.webp";
 const espresso4 = "/images/products/espresso-4.webp";
-const espresso5 = "/images/products/espresso-5.webp";const bikiniEspresso = { url: "/images/bikini/espresso.webp" };
+const espresso5 = "/images/products/espresso-5.webp";
+const bikiniEspresso = { url: "/images/models/bikini-espresso-product-studio.webp" };
 const bikiniChocolate = { url: "/images/bikini/chocolate.webp" };
 const bikiniMocha = { url: "/images/bikini/mocha.webp" };
 const bikiniAlmond = { url: "/images/bikini/almond.webp" };
@@ -132,11 +133,11 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
     if (!img) return null;
     if (tone === "espresso") {
       return [
+        { url: bikiniEspresso.url, alt: "hertones Bikini in Espresso — Studio Product Front" },
         { url: "/images/models/bikini-espresso-braids-portrait.webp", alt: "hertones Bikini in Espresso — Model Front" },
         { url: "/images/models/bikini-espresso-braids-detail.webp", alt: "hertones Bikini in Espresso — Detail" },
         { url: "/images/models/bikini-espresso-braids-fullbody.webp", alt: "hertones Bikini in Espresso — Full Body" },
         { url: "/images/models/bikini-espresso-braids-rear.webp", alt: "hertones Bikini in Espresso — Model Rear" },
-        { url: "/images/models/bikini-espresso-product-studio.webp", alt: "hertones Bikini in Espresso — Studio Product Front" },
       ];
     }
     if (tone === "nude") {
@@ -216,6 +217,9 @@ export function getModelImageForProduct(
   const cutKey = getCutKeyFromTitle(title, handle);
   const tone = getToneFromText(title, handle);
   if (!cutKey || !tone) return null;
+  // Espresso Bikini uses its selected studio photo on shopping cards too.
+  // The Foundation Collection has its own explicit model/video media.
+  if (cutKey === "brazilian-bikini" && tone === "espresso") return getBikiniImage(tone);
 
   const images = getLocalImages(tone, cutKey);
   if (!images || images.length < 2) return null;
