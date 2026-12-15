@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Espresso Bikini: append the uploaded studio product photo in the matching gallery frame and verify it loads.
+- [x] Espresso Bikini: swap the first and third gallery photos and verify the new order.
+
 - [x] Homepage model photos: add gentle hover zoom and verify it returns to normal when the pointer leaves.
 
 - [x] Nude Boy Short: show the full width of the last two gallery photos without changing other photos; checked desktop and phone.
