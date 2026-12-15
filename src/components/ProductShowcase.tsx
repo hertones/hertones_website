@@ -17,15 +17,13 @@ interface ModelLook {
   rearImage?: string;
   /** Play the video on its own as soon as the card is in view, on every screen. */
   autoPlay?: boolean;
-  /** Enlarge the photo slightly while the pointer is over the card. Defaults to true. */
-  hoverZoom?: boolean;
   /** Explicit product page to open; defaults to the tone/cut mapping. */
   handle?: string;
 }
 
 const MODEL_LOOKS: ModelLook[] = [
   { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url, video: bikiniEspressoTurn.url, poster: "/images/video-posters/bikini-espresso-turn.jpg" },
-  { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlay: true, hoverZoom: false },
+  { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlay: true },
   { shape: "Boy Short", cutKey: "boy-short", tone: "Nude", toneKey: "nude", image: "/images/models/boy-short-nude-model-pose.webp", handle: "nude-boy-short" },
 ];
 
@@ -60,7 +58,7 @@ const ProductShowcase = () => {
                       poster={look.poster}
                       alt={`hertones ${look.shape} in ${look.tone} on model`}
                       autoPlay={look.autoPlay}
-                      className={`w-full h-full object-cover${look.hoverZoom === false ? "" : " group-hover:scale-105 transition-transform duration-700"}`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                   ) : look.rearImage ? (
                     <div className="w-full h-full relative group-hover:scale-105 transition-transform duration-[1500ms] ease-out">
