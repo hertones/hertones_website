@@ -200,9 +200,9 @@ const PackDetail = () => {
                 selectedSize={selectedSize}
                 onToneChange={setActiveTone}
                 onSizeChange={setSelectedSize}
-                toneLabel="Included tones · Preview"
+                showTones={false}
               />
-              <p className="font-body text-xs text-muted-foreground mt-2">All six tones are included. Preview a tone; choose one size for every pair.</p>
+              <p className="font-body text-xs text-muted-foreground mt-2">All six tones are included. Choose one size for every pair.</p>
             </>}
 
             {/* Pre-Order CTA */}
