@@ -21,8 +21,8 @@ interface ModelLook {
 }
 
 const MODEL_LOOKS: ModelLook[] = [
-  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url },
   { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlay: true },
+  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url },
   { shape: "Boy Short", cutKey: "boy-short", tone: "Nude", toneKey: "nude", image: "/images/models/boy-short-nude-model-pose.webp", handle: "nude-boy-short" },
 ];
 
