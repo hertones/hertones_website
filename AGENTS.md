@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Render All Shapes Pack with one shared layout across breakpoints to keep its photo, copy, and shopping link consistent.
+- Render All Shapes Pack from one shared block (a single photo and copy, reflowed by a responsive grid) to keep its photo, copy, and shopping link consistent across breakpoints.
 - Keep Shop by Tone shade images mounted and preload/decode them before the section enters view so hover changes visibility without replacing image sources.
 - Product size charts use one shared dialog and measurement module so unit conversion stays consistent across product pages.
 - Share French Cut Chocolate media through src/lib/frenchCutChocolateMedia.ts so its homepage and gallery stay consistent; serve its files from public/images and public/videos because the external Cloudflare site cannot resolve Lovable-relative asset URLs.

@@ -4,44 +4,37 @@ const AllTonesPromo = () => {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section ref={ref} className="pt-4 pb-16 md:py-16 px-3 md:px-6 bg-ivory">
-      <div className="max-w-6xl md:max-w-xl lg:max-w-3xl mx-auto">
-        <div
-          className={`rounded-xl border border-border overflow-hidden bg-sand/20 transition-all duration-800 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-        >
-          {/* Shared layout: landscape image above centered copy on every screen. */}
-          <div className="flex flex-col">
-            <div className="aspect-[16/9] overflow-hidden">
-              <img
-                src={allShapesFan}
-                alt="hertones Cotton underwear fanned out across body-tone shades"
-                className="w-full h-full object-cover"
-                loading="lazy"
-                width={1024}
-                height={576}
-              />
-            </div>
-            <div className="p-6 text-center">
-              <span className="inline-block bg-accent/20 text-accent font-body text-xs tracking-[0.15em] uppercase px-5 py-2 rounded-full mb-4 font-medium">
-                Limited Time
-              </span>
-              <h2 className="font-display text-2xl font-medium text-espresso mb-2">
-                All Shapes Pack
-              </h2>
-              <p className="font-body text-sm text-muted-foreground max-w-xs mx-auto mb-5">
-                Boy Short, Bikini &amp; Classic Brief — one tone, three silhouettes.
-              </p>
-              <a
-                href="https://hertones.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full md:max-w-sm h-11 bg-accent text-ivory font-body text-sm tracking-wide rounded-sm hover:bg-accent/90 transition-colors font-medium"
-              >
-                Shop the All Shapes Pack
-              </a>
-            </div>
-          </div>
-
+    <section ref={ref} className="py-12 md:py-20 px-5 md:px-10 bg-ivory">
+      {/* One shared block: photo above the copy on phones, copy left and photo right from tablet up. */}
+      <div
+        className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12 lg:gap-20 transition-all duration-800 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+      >
+        <div className="order-2 md:order-1 text-center">
+          <p className="font-body text-sm text-foreground mb-4 md:mb-6">Limited Time:</p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-espresso leading-tight mb-5 md:mb-7">
+            All Shapes Pack
+          </h2>
+          <p className="font-body text-base lg:text-lg text-foreground max-w-md mx-auto mb-7 md:mb-9">
+            Boy Short, Bikini &amp; Classic Brief — one tone, three silhouettes.
+          </p>
+          <a
+            href="https://hertones.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block font-body text-base text-foreground underline underline-offset-4 hover:text-accent transition-colors"
+          >
+            Shop Now
+          </a>
+        </div>
+        <div className="order-1 md:order-2 aspect-square w-full max-w-md md:max-w-none mx-auto overflow-hidden rounded-sm">
+          <img
+            src={allShapesFan}
+            alt="hertones Cotton underwear fanned out across body-tone shades"
+            className="w-full h-full object-cover"
+            loading="lazy"
+            width={1024}
+            height={1024}
+          />
         </div>
       </div>
     </section>
