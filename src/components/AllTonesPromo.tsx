@@ -1,5 +1,5 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-const allShapesFan = "/images/all-shapes-fan.jpg";
+const packSixImage = "/images/pack-6.webp";
 const AllTonesPromo = () => {
   const { ref, isVisible } = useScrollReveal();
 
@@ -28,12 +28,12 @@ const AllTonesPromo = () => {
         </div>
         <div className="aspect-square w-full overflow-hidden rounded-sm">
           <img
-            src={allShapesFan}
-            alt="hertones Cotton underwear fanned out across body-tone shades"
+            src={packSixImage}
+            alt="Six pairs of hertones cotton underwear in body-tone shades, stacked from darkest to lightest"
             className="w-full h-full object-cover"
             loading="lazy"
-            width={1532}
-            height={1532}
+            width={1080}
+            height={1350}
           />
         </div>
       </div>
