@@ -38,7 +38,7 @@ const boyShortNudeProductStudio = { url: "/images/models/boy-short-nude-product-
 const bikiniEspressoTurn = { url: "/videos/bikini-espresso-turn-v4-muted.mp4" };
 const boyShortCaramelTurnV3 = { url: "/videos/boy-short-caramel-turn-v3-muted.mp4" };
 const frenchEspresso = { url: "/images/french-cut/espresso.webp" };
-const frenchChocolate = { url: "/images/french-cut/chocolate.webp" };
+const frenchChocolate = frenchChocolateProductStudio;
 const frenchMocha = { url: "/images/french-cut/mocha.webp" };
 const frenchAlmond = { url: "/images/french-cut/almond.webp" };
 const frenchCaramel = { url: "/images/french-cut/caramel.webp" };
@@ -220,6 +220,7 @@ export function getModelImageForProduct(
   // Espresso Bikini uses its selected studio photo on shopping cards too.
   // The Foundation Collection has its own explicit model/video media.
   if (cutKey === "brazilian-bikini" && tone === "espresso") return getBikiniImage(tone);
+  if (cutKey === "high-rise-french-cut" && tone === "chocolate") return getFrenchCutImage(tone);
 
   const images = getLocalImages(tone, cutKey);
   if (!images || images.length < 2) return null;
