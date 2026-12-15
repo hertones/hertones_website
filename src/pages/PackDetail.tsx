@@ -143,10 +143,10 @@ const PackDetail = () => {
 
             {/* Cut selection */}
             <div className={isAllColors ? "mb-5" : undefined}>
-              <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-foreground mb-3">
+              <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">
                 Choose Your Cut
               </h2>
-              <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label="Choose your cut">
+              <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Choose your cut">
                 {PACK_CUTS.map((cut) => {
                   const selected = selectedCut?.label === cut.label;
                   return (
@@ -158,13 +158,13 @@ const PackDetail = () => {
                         setSelectedCut(cut);
                         setCutError(false);
                       }}
-                      className={`rounded-lg border overflow-hidden flex flex-col transition-all ${
+                      className={isAllColors ? `min-h-11 px-2 rounded-sm border font-body text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground bg-foreground text-background" : "border-border text-foreground hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
                         selected
                           ? "border-accent ring-2 ring-accent/40"
                           : "border-border hover:border-accent/40"
                       }`}
                     >
-                      <div className="aspect-square overflow-hidden bg-oat">
+                      {!isAllColors && <div className="aspect-square overflow-hidden bg-oat">
                         <img
                           src={cut.thumbnail.url}
                           alt={cut.thumbnail.alt}
@@ -172,9 +172,9 @@ const PackDetail = () => {
                           loading="lazy"
                           decoding="async"
                         />
-                      </div>
+                      </div>}
                       <span
-                        className={`py-2 font-body text-xs tracking-wide text-center ${
+                        className={isAllColors ? undefined : `py-2 font-body text-xs tracking-wide text-center ${
                           selected ? "text-accent font-medium" : "text-foreground/80"
                         }`}
                       >
@@ -184,7 +184,7 @@ const PackDetail = () => {
                   );
                 })}
               </div>
-              <p className="font-body text-xs text-muted-foreground mt-2">
+              <p className="font-body text-xs font-light leading-relaxed text-muted-foreground mt-3">
                 All pieces in your pack come in your chosen cut.
               </p>
               {cutError && !selectedCut && (
