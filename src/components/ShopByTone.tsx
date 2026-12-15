@@ -59,7 +59,8 @@ const ShopByTone = () => {
   // Build display cards: use local imagery where we have it, else Shopify
   const localImages = LOCAL_TONE_IMAGES[activeTone.key];
   const cards = ACTIVE_CUTS.map((cut, i) => {
-    const handle = mapToneHandle(activeTone.key, cut.key);
+    // Chocolate Bikini opens its own Chocolate product page.
+    const handle = activeTone.key === "chocolate" && cut.key === "brazilian-bikini" ? "chocolate-brazilian-bikini" : mapToneHandle(activeTone.key, cut.key);
     let image = "";
     if (cut.key === "brazilian-bikini") {
       image = getBikiniImage(activeTone.key)?.url || "";
