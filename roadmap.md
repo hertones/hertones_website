@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Show the generated six-color bikini photo in the 6-Pack gallery; verified uncropped loading on desktop and phone.
+- [x] Remove “All pieces in your pack come in your chosen cut.” from the 6-Pack page.
+
 - [x] Match all product detail pages to French Cut Chocolate and fill galleries to four photos with labeled placeholders; verified all 18 underwear pages, slip dress, and three packs on desktop, tablet, and phone.
 
 - [x] Construction animation: scrolling controls the 3D-style Caramel Bikini turn, inside view, and organic-cotton gusset close-up; forward/reverse seeking verified on desktop and phone.

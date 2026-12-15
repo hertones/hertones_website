@@ -19,6 +19,7 @@ import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
 import { toast } from "sonner";
+import sixBikiniColors from "@/assets/six-bikini-colors.webp.asset.json";
 
 const PackDetail = () => {
   const { handle } = useParams({ strict: false }) as { handle?: string };
@@ -52,8 +53,9 @@ const PackDetail = () => {
 
   const gallery = isAllColors
     ? [{
-        url: "/images/products/empty-pack-placeholder.svg",
-        alt: `${pack.title} — Empty photo placeholder`,
+        url: sixBikiniColors.url,
+        alt: "Six cotton bikinis side by side in Espresso, Chocolate, Mocha, Almond, Caramel and Nude",
+        framing: "full" as const,
       }]
     : selectedCut ? getCutGallery(selectedCut) : [{ url: pack.image, alt: pack.title }];
 
@@ -184,9 +186,9 @@ const PackDetail = () => {
                   );
                 })}
               </div>
-              <p className="font-body text-xs font-light leading-relaxed text-muted-foreground mt-3">
+              {!isAllColors && <p className="font-body text-xs font-light leading-relaxed text-muted-foreground mt-3">
                 All pieces in your pack come in your chosen cut.
-              </p>
+              </p>}
               {cutError && !selectedCut && (
                 <p className="font-body text-xs text-destructive mt-2">
                   Please choose a cut to continue.
