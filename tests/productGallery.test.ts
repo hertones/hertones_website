@@ -1,18 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { completeProductGallery } from "../src/lib/productGallery";
 import { ACTIVE_CUTS, ACTIVE_TONE_KEYS } from "../src/lib/productCatalog";
-import { getLocalImages, getBikiniImage, getModelImageForProduct, resolveProductImage } from "../src/lib/productImages";
+import { getLocalImages } from "../src/lib/productImages";
 
 describe("product gallery photographs", () => {
-  test("Espresso Bikini references all lead with the selected studio photo", () => {
-    const selected = "/images/models/bikini-espresso-product-studio.webp";
-    expect(getBikiniImage("espresso")?.url).toBe(selected);
-    expect(getLocalImages("espresso", "brazilian-bikini")?.[0]?.url).toBe(selected);
-    expect(getLocalImages("espresso", "brazilian-bikini")).toHaveLength(5);
-    expect(getModelImageForProduct("Espresso Bikini", "espresso-brazilian-bikini")?.url).toBe(selected);
-    expect(resolveProductImage("Espresso Bikini", "espresso-brazilian-bikini", "/old-photo.jpg").url).toBe(selected);
-    expect(getBikiniImage("caramel")?.url).toBe("/images/bikini/caramel.webp");
-  });
   test("an empty gallery gets four labeled local placeholders", () => {
     const gallery = completeProductGallery([], "Test product");
     expect(gallery).toHaveLength(4);
