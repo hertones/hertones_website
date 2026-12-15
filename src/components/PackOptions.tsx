@@ -18,9 +18,9 @@ const packs = [
     image: pack6Img,
   },
   {
-    name: "12-Pack",
+    name: "10-Pack",
     badge: "Best Value",
-    description: "12 Pack The Full Kit",
+    description: "10 Pack The Full Kit",
     price: "$168",
     image: packAllImg,
   },
