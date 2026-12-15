@@ -80,6 +80,9 @@ const RecoveryPhases = () => {
     const sx = (cw - sw) / 2;
     const sy = (ch - sh) / 2;
 
+    // Frames are scaled to the canvas, so ask the browser for its best resampling.
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     ctx.clearRect(0, 0, cw, ch);
     ctx.drawImage(img, sx, sy, sw, sh);
   }, []);

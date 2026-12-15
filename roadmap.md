@@ -61,3 +61,5 @@
 - [x] Homepage: rebuild the soft pictures (hero slides, all-shapes fan, reviews, signup popup) at full screen resolution.
 - [x] Espresso Bikini: add the uploaded rear-view photo to the product gallery; sharpen the organic cotton texture image.
 - [ ] Espresso Bikini: the new rear photo is 4:5 while the gallery frame is 9:16 — it cannot fill the frame without cutting the sides. Needs a taller version of the shot.
+
+- [ ] Why It Feels Different animation: swap in the 216 rebuilt, sharper frames (1242x1662) once the background job in /tmp/frames/out finishes — copy them to public/images/why-it-feels-different, point RecoveryPhases at them, check in the browser on desktop and phone.
