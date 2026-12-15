@@ -13,7 +13,6 @@ import ProductOptions from "@/components/product/ProductOptions";
 import SizeChartDialog from "@/components/product/SizeChartDialog";
 import { OrganicCottonFeature } from "@/components/product/OrganicCottonFeature";
 import FeaturedProducts from "@/components/product/FeaturedProducts";
-import { getLocalImages } from "@/lib/productImages";
 import { getTone } from "@/lib/productCatalog";
 import { matchesAllColorsSelection } from "@/lib/packSelection";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
@@ -51,9 +50,12 @@ const PackDetail = () => {
     );
   }
 
-  const gallery = selectedCut
-    ? (isAllColors ? getLocalImages(activeTone, selectedCut.cutKey) || [selectedCut.thumbnail] : getCutGallery(selectedCut))
-    : [{ url: pack.image, alt: pack.title }];
+  const gallery = isAllColors
+    ? Array.from({ length: 4 }, (_, index) => ({
+        url: "/images/products/empty-pack-placeholder.svg",
+        alt: `${pack.title} — Empty photo placeholder ${index + 1}`,
+      }))
+    : selectedCut ? getCutGallery(selectedCut) : [{ url: pack.image, alt: pack.title }];
 
   const handleAddToCart = async () => {
     if (!selectedCut) {
