@@ -132,10 +132,9 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
     if (!img) return null;
     if (tone === "espresso") {
       return [
-        img,
-        { url: bikiniEspressoModelFront.url, alt: "hertones Bikini in Espresso — On Model Front" },
-        { url: bikiniEspressoModelRear.url, alt: "hertones Bikini in Espresso — On Model Back" },
-        { url: bikiniEspressoTurn.url, alt: "hertones Bikini in Espresso — On Model Turn", type: "video" },
+        { url: "/images/models/bikini-espresso-braids-fullbody.webp", alt: "hertones Bikini in Espresso — Full Body" },
+        { url: "/images/models/bikini-espresso-braids-detail.webp", alt: "hertones Bikini in Espresso — Detail" },
+        { url: "/images/models/bikini-espresso-braids-portrait.webp", alt: "hertones Bikini in Espresso — Model Front" },
       ];
     }
     if (tone === "nude") {

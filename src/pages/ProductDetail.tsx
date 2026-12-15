@@ -186,7 +186,7 @@ const ProductDetail = () => {
   const images = product?.images?.edges || [];
   const cutKey = product ? getCutKeyFromTitle(product.title, product.handle) : null;
   const localImages = getLocalImages(activeTone, cutKey);
-  const useSideBySide = ((cutKey === "high-rise-french-cut" && activeTone === "chocolate") || (cutKey === "boy-short" && activeTone === "nude")) && !!localImages?.length;
+  const useSideBySide = ((cutKey === "high-rise-french-cut" && activeTone === "chocolate") || (cutKey === "boy-short" && activeTone === "nude") || (cutKey === "brazilian-bikini" && activeTone === "espresso")) && !!localImages?.length;
 
   const handleAddToCart = async () => {
     if (!selectedVariant || !product) return;
