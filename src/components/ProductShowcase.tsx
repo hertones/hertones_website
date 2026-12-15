@@ -22,7 +22,7 @@ interface ModelLook {
 
 const MODEL_LOOKS: ModelLook[] = [
   { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlay: true },
-  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url },
+  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url, video: "/videos/bikini-espresso-braids-closeup.mp4", poster: "/images/video-posters/bikini-espresso-braids-closeup.jpg", autoPlay: true },
   { shape: "Boy Short", cutKey: "boy-short", tone: "Nude", toneKey: "nude", image: "/images/models/boy-short-nude-homepage-raised-arms.webp", handle: "nude-boy-short" },
 ];
 
