@@ -10,7 +10,7 @@ const AllTonesPromo = () => {
         className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[2fr_3fr] items-center gap-8 md:gap-12 lg:gap-20 transition-all duration-800 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
       >
         <div className="text-center">
-          <p className="font-body text-sm text-accent mb-4 md:mb-6">Limited Time:</p>
+          <p className="font-body text-xs tracking-[0.25em] uppercase text-accent mb-4 md:mb-6">Limited Time:</p>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-espresso leading-tight mb-5 md:mb-7">
             All Shapes Pack
           </h2>
