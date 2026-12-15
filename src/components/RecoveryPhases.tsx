@@ -1,15 +1,8 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Layers, Ruler, Leaf } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-const BASE_URL = "https://lomolmgpwfzxbtmfjgpb.supabase.co/storage/v1/object/public/hertones-video-images/";
-const TOTAL_FRAMES = 216;
-const PRELOAD_FIRST = 20;
-const CHUNK_SIZE = 20;
-
-const frameUrls = Array.from({ length: TOTAL_FRAMES }, (_, i) =>
-  `${BASE_URL}frame_${String(i).padStart(3, "0")}_delay-0.042s.webp`
-);
+const CONSTRUCTION_IMAGE = "/images/products/caramel-bikini-construction.webp";
 
 const phases = [
   {
@@ -22,13 +15,13 @@ const phases = [
     icon: Layers,
     eyebrow: "Material Transparency",
     title: "Cotton Without the Fine Print",
-    description: "Many underwear brands lead with cotton while relying heavily on polyester and synthetic materials. hertones takes a more considered, Cotton-focused approach to what you wear closest to your skin.",
+    description: "Made from 100% organic cotton, with a naturally soft knit and carefully finished seams. Honest materials for what you wear closest to your skin.",
   },
   {
     icon: Leaf,
-    eyebrow: "Cotton",
+    eyebrow: "100% Organic Cotton",
     title: "The Foundation of Softness",
-    description: "Soft, breathable Cotton creates a naturally comfortable foundation designed for everyday wear, movement, and life in your own skin.",
+    description: "Soft, breathable organic cotton creates a naturally comfortable foundation designed for everyday wear, movement, and life in your own skin.",
   },
 ];
 
@@ -36,76 +29,9 @@ const RecoveryPhases = () => {
   const { ref: revealRef, isVisible } = useScrollReveal(0.1);
   const [isMobile, setIsMobile] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const canvasContainerRef = useRef<HTMLDivElement>(null);
-  const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
-  const rafRef = useRef<number>(0);
-  const currentFrameRef = useRef(0);
-  const [shouldLoadFrames, setShouldLoadFrames] = useState(false);
-
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [textOpacity, setTextOpacity] = useState(1);
+  const productRef = useRef<HTMLImageElement>(null);
   const [activePhase, setActivePhase] = useState(0);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setShouldLoadFrames(true);
-        observer.disconnect();
-      },
-      { rootMargin: "500px 0px" },
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  const drawFrame = useCallback((index: number) => {
-    const canvas = canvasRef.current;
-    const img = imagesRef.current[index];
-    if (!canvas || !img) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const iw = img.naturalWidth;
-    const ih = img.naturalHeight;
-
-    const scale = Math.max(cw / iw, ch / ih);
-    const sw = iw * scale;
-    const sh = ih * scale;
-    const sx = (cw - sw) / 2;
-    const sy = (ch - sh) / 2;
-
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.drawImage(img, sx, sy, sw, sh);
-  }, []);
-
-  // Resize canvas to container using ResizeObserver
-  useEffect(() => {
-    const container = canvasContainerRef.current;
-    const canvas = canvasRef.current;
-    if (!container || !canvas) return;
-
-    const resize = () => {
-      const rect = container.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      drawFrame(currentFrameRef.current);
-    };
-
-    const observer = new ResizeObserver(resize);
-    observer.observe(container);
-    resize();
-
-    return () => observer.disconnect();
-  }, [drawFrame]);
-
-  // Detect mobile
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
     check();
@@ -113,87 +39,40 @@ const RecoveryPhases = () => {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  // Preload frames — show frame 0 ASAP
+  // A single photographic image avoids fetching and swapping hundreds of frames.
   useEffect(() => {
-    if (!shouldLoadFrames) return;
-    let cancelled = false;
-
-    const loadImage = (idx: number): Promise<void> =>
-      new Promise((resolve) => {
-        if (imagesRef.current[idx]) { resolve(); return; }
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          if (!cancelled) {
-            imagesRef.current[idx] = img;
-            // Draw frame 0 immediately when it loads
-            if (idx === 0 && !isLoaded) {
-              drawFrame(0);
-              setIsLoaded(true);
-            }
-          }
-          resolve();
-        };
-        img.onerror = () => resolve();
-        img.src = frameUrls[idx];
-      });
-
-    const preload = async () => {
-      // Load frame 0 first for instant display
-      await loadImage(0);
-      // Then load rest of first batch
-      await Promise.all(
-        Array.from({ length: PRELOAD_FIRST - 1 }, (_, i) => loadImage(i + 1))
-      );
-
-      for (let start = PRELOAD_FIRST; start < TOTAL_FRAMES; start += CHUNK_SIZE) {
-        if (cancelled) return;
-        const end = Math.min(start + CHUNK_SIZE, TOTAL_FRAMES);
-        await Promise.all(
-          Array.from({ length: end - start }, (_, i) => loadImage(start + i))
-        );
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const section = sectionRef.current;
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const stickyHeight = (section.firstElementChild as HTMLElement | null)?.offsetHeight ?? window.innerHeight;
+      const distance = Math.max(1, section.offsetHeight - stickyHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / distance));
+      setActivePhase(progress < 112 / 215 ? 0 : progress < 188 / 215 ? 1 : 2);
+      if (productRef.current) {
+        const ease = Math.sin(progress * Math.PI);
+        productRef.current.style.transform = motion.matches
+          ? "none"
+          : `translate3d(0, ${-12 * ease}px, 0) rotate(${-3 + progress * 6}deg) scale(${1 + ease * 0.08})`;
       }
     };
-
-    preload();
-    return () => { cancelled = true; };
-  }, [drawFrame, isLoaded, shouldLoadFrames]);
-
-  // Scroll handler
-  useEffect(() => {
-    const onScroll = () => {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        const section = sectionRef.current;
-        if (!section) return;
-
-        const rect = section.getBoundingClientRect();
-        const sectionHeight = section.offsetHeight;
-        const stickyHeight = (section.firstElementChild as HTMLElement | null)?.offsetHeight ?? window.innerHeight;
-        const scrollable = sectionHeight - stickyHeight;
-        if (scrollable <= 0) return;
-
-        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-        const frameIndex = Math.min(TOTAL_FRAMES - 1, Math.floor(progress * (TOTAL_FRAMES - 1)));
-
-        if (frameIndex !== currentFrameRef.current) {
-          currentFrameRef.current = frameIndex;
-          drawFrame(frameIndex);
-        }
-
-        const phase = frameIndex < 112 ? 0 : frameIndex < 188 ? 1 : 2;
-        setActivePhase(phase);
-
-        setTextOpacity(1);
-      });
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    motion.addEventListener("change", schedule);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(rafRef.current);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      motion.removeEventListener("change", schedule);
+      cancelAnimationFrame(frame);
     };
-  }, [drawFrame]);
+  }, []);
 
   return (
     <section
@@ -214,7 +93,6 @@ const RecoveryPhases = () => {
             {/* Left column — text */}
             <div
               className="relative flex flex-col items-start justify-start p-6 md:p-12 lg:p-16 min-h-[14rem] md:min-h-0 md:h-full overflow-hidden"
-              style={{ opacity: textOpacity, transition: "opacity 0.1s ease-out" }}
             >
               {phases.map((phase, i) => (
                 <div
@@ -242,16 +120,18 @@ const RecoveryPhases = () => {
               ))}
             </div>
 
-            {/* Right column — animation */}
-            <div
-              ref={canvasContainerRef}
-              className="relative h-full min-h-0"
-            >
-              <canvas
-                ref={canvasRef}
-                className="absolute inset-0 w-full h-full"
+            {/* Scroll-driven photography keeps the complete garment in view. */}
+            <div className="relative h-full min-h-0 overflow-hidden flex items-center justify-center bg-background p-5 md:p-8 lg:p-12">
+              <img
+                ref={productRef}
+                src={CONSTRUCTION_IMAGE}
+                alt="Caramel Bikini — realistic cotton texture and stitched construction"
+                width={1536}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-contain will-change-transform motion-reduce:will-change-auto"
               />
-
             </div>
           </div>
         </div>

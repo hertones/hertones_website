@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Why It Feels Different: replace the old animation with a Caramel Bikini studio image and verify scroll movement on desktop and phone.
+- [x] Caramel Bikini construction image: generate a 100% organic cotton knit-texture version; visual texture fidelity still needs user review.
+
 - [x] Espresso Bikini: append the uploaded studio product photo in the matching gallery frame and verify it loads.
 - [x] Espresso Bikini: swap the first and third gallery photos and verify the new order.
 
