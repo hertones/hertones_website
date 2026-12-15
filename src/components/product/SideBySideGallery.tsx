@@ -10,10 +10,11 @@ interface GalleryImage {
 
 interface SideBySideGalleryProps {
   images: GalleryImage[];
+  fillSingleImage?: boolean;
 }
 
 // Desktop gallery: large photos side by side in a scrolling strip, thumbnails below.
-const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
+const SideBySideGallery = ({ images, fillSingleImage = false }: SideBySideGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [visibleIndex, setVisibleIndex] = useState(0);
   const [canGoNext, setCanGoNext] = useState(images.length > 2);
@@ -44,6 +45,14 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
     });
     setVisibleIndex(closest);
   };
+
+  if (fillSingleImage && images.length === 1 && images[0]) {
+    return (
+      <div data-testid="full-gallery-placeholder" className="w-full aspect-square lg:aspect-auto lg:h-full overflow-hidden">
+        <img src={images[0].url} alt={images[0].alt} width={1080} height={1920} fetchPriority="high" className="w-full h-full object-cover" />
+      </div>
+    );
+  }
 
   return (
     <div className="relative group h-full flex flex-col">

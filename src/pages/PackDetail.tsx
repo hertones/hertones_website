@@ -125,7 +125,7 @@ const PackDetail = () => {
           <p className="font-display text-lg text-espresso">{pack.price}</p>
         </div>
 
-        <ProductGalleryLayout images={isAllColors ? gallery : completeProductGallery(gallery, pack.title)}>
+        <ProductGalleryLayout images={isAllColors ? gallery : completeProductGallery(gallery, pack.title)} fillSingleImage={isAllColors}>
             {/* Desktop: title + price */}
             <div className="hidden lg:flex items-center gap-3 mb-2">
               <h1 className="font-display text-3xl lg:text-4xl font-medium text-espresso">
