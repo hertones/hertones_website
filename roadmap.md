@@ -46,3 +46,7 @@
 - [x] French Cut Chocolate gallery: add the chocolate panty studio photo as the last picture (extended to the 9:16 frame); homepage unchanged.
 
 - [x] Product pages: stop the selected tone circle outline ring from being sliced off at the left edge of the scrolling info panel; checked Espresso, Chocolate, and Nude.
+
+- [x] Homepage: rebuild the soft pictures (hero slides, all-shapes fan, reviews, signup popup) at full screen resolution.
+- [x] Espresso Bikini: add the uploaded rear-view photo to the product gallery; sharpen the organic cotton texture image.
+- [ ] Espresso Bikini: the new rear photo is 4:5 while the gallery frame is 9:16 — it cannot fill the frame without cutting the sides. Needs a taller version of the shot.
