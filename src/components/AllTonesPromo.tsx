@@ -15,7 +15,7 @@ const AllTonesPromo = () => {
             6-Pack All Colors
           </h2>
           <p className="font-body text-base lg:text-lg text-foreground max-w-md mx-auto mb-7 md:mb-9">
-            Boy Short, Bikini &amp; French Cut — six tones, one considered fit. Bundle pricing + free shipping, for a limited time.
+            Boy Short, Bikini &amp; French Cut — six tones, one fit that disappears under everything. Bundle pricing + free shipping, while it lasts.
           </p>
           <a
             href="https://hertones.com"
