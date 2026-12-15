@@ -15,7 +15,7 @@ const AllTonesPromo = () => {
             6-Pack All Colors
           </h2>
           <p className="font-body text-base lg:text-lg text-foreground max-w-md mx-auto mb-7 md:mb-9">
-            Boy Short, Bikini &amp; Classic Brief — one tone, three silhouettes.
+            Boy Short, Bikini &amp; French Cut — six tones, one considered fit. Bundle pricing + free shipping, for a limited time.
           </p>
           <a
             href="https://hertones.com"
