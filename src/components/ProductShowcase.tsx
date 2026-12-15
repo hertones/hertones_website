@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import HoverVideo from "@/components/HoverVideo";
 import { frenchChocolateTurn, frenchChocolatePoster, frenchChocolateFullbody } from "@/lib/frenchCutChocolateMedia";
-const bikiniEspressoModel = { url: "/images/models/bikini-espresso-model.webp" };
-const bikiniEspressoTurn = { url: "/videos/bikini-espresso-turn-v4-muted.mp4" };
+const bikiniEspressoModel = { url: "/images/models/bikini-espresso-braided-model.webp" };
 const boyShortCaramelModel = { url: "/images/models/boy-short-caramel-asian-rear-straight-ahead-v3.webp" };
 import { mapToneHandle } from "@/lib/productCatalog";
 
@@ -22,7 +21,7 @@ interface ModelLook {
 }
 
 const MODEL_LOOKS: ModelLook[] = [
-  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url, video: bikiniEspressoTurn.url, poster: "/images/video-posters/bikini-espresso-turn.jpg" },
+  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url },
   { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlay: true },
   { shape: "Boy Short", cutKey: "boy-short", tone: "Nude", toneKey: "nude", image: "/images/models/boy-short-nude-model-pose.webp", handle: "nude-boy-short" },
 ];
