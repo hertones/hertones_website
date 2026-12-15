@@ -1,6 +1,6 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 const pack3Img = "/images/pack-3.webp";
-const pack6Img = "/images/all-shapes-fan.jpg";
+const pack7Img = "/images/pack-7.webp";
 const packAllImg = "/images/pack-all3.webp";
 const packs = [
   {
@@ -15,7 +15,7 @@ const packs = [
     badge: "25% Off",
     description: "7 Pack Foundation Set",
     price: "$76",
-    image: pack6Img,
+    image: pack7Img,
   },
   {
     name: "10-Pack",
