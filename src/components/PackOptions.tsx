@@ -11,9 +11,9 @@ const packs = [
     image: pack3Img,
   },
   {
-    name: "6-Pack",
+    name: "7-Pack",
     badge: "25% Off",
-    description: "6 Pack Foundation Set",
+    description: "7 Pack Foundation Set",
     price: "$76",
     image: pack6Img,
   },
