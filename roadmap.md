@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Homepage model photos: add gentle hover zoom and verify it returns to normal when the pointer leaves.
+
 - [x] Nude Boy Short: show the full width of the last two gallery photos without changing other photos; checked desktop and phone.
 
 - [x] Product pages: add an Intimissimi-style size chart popup (photo, waist/hip table, cm/in switch).
