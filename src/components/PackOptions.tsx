@@ -1,6 +1,6 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 const pack3Img = "/images/pack-3.webp";
-const pack6Img = "/images/pack-6.webp";
+const pack6Img = "/images/all-shapes-fan.jpg";
 const packAllImg = "/images/pack-all3.webp";
 const packs = [
   {
