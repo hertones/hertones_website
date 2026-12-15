@@ -9,6 +9,13 @@ import FAQSection from "@/components/FAQSection";
 import ProductGalleryLayout from "@/components/product/ProductGalleryLayout";
 import { completeProductGallery } from "@/lib/productGallery";
 import ProductAccordion from "@/components/product/ProductAccordion";
+import ProductOptions from "@/components/product/ProductOptions";
+import SizeChartDialog from "@/components/product/SizeChartDialog";
+import { OrganicCottonFeature } from "@/components/product/OrganicCottonFeature";
+import FeaturedProducts from "@/components/product/FeaturedProducts";
+import { getLocalImages } from "@/lib/productImages";
+import { getTone } from "@/lib/productCatalog";
+import { matchesAllColorsSelection } from "@/lib/packSelection";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
@@ -19,6 +26,10 @@ const PackDetail = () => {
   const pack = getPackByHandle(handle);
   const [selectedCut, setSelectedCut] = useState<PackCut | null>(null);
   const [cutError, setCutError] = useState(false);
+  const [activeTone, setActiveTone] = useState("chocolate");
+  const [selectedSize, setSelectedSize] = useState("");
+  const isAllColors = handle === "6-pack";
+  const tone = getTone(activeTone);
   const addItem = useCartStore((state) => state.addItem);
   const isCartLoading = useCartStore((state) => state.isLoading);
   const addToCartRef = useRef<HTMLButtonElement>(null);
@@ -41,7 +52,7 @@ const PackDetail = () => {
   }
 
   const gallery = selectedCut
-    ? getCutGallery(selectedCut)
+    ? (isAllColors ? getLocalImages(activeTone, selectedCut.cutKey) || [selectedCut.thumbnail] : getCutGallery(selectedCut))
     : [{ url: pack.image, alt: pack.title }];
 
   const handleAddToCart = async () => {
@@ -49,9 +60,12 @@ const PackDetail = () => {
       setCutError(true);
       return;
     }
+    if (isAllColors && !selectedSize) return;
     try {
       const product = await fetchProductByHandle(pack.shopifyHandle);
-      const variant = product?.variants?.edges?.find((v: any) =>
+      const variant = product?.variants?.edges?.find((v: any) => isAllColors
+        ? matchesAllColorsSelection(v.node, selectedCut.label, selectedSize)
+        :
         v.node.selectedOptions.some(
           (o: any) => o.name === "Cut" && o.value === selectedCut.label
         )
@@ -68,10 +82,7 @@ const PackDetail = () => {
         variantTitle: variant.title,
         price: variant.price,
         quantity: 1,
-        selectedOptions: [
-          ...(variant.selectedOptions || []),
-          { name: "Cut", value: selectedCut.label },
-        ],
+        selectedOptions: variant.selectedOptions || [],
       });
       toast.success("Pre-Order Added to Bag", {
         description: `${pack.title} — Cut: ${selectedCut.label}`,
@@ -84,7 +95,7 @@ const PackDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-ivory">
+    <div className="min-h-screen bg-ivory transition-colors duration-500" style={isAllColors ? { backgroundColor: tone?.bgTint } : undefined}>
       <AnnouncementBar />
       <Navigation />
 
@@ -105,9 +116,9 @@ const PackDetail = () => {
             <h1 className="font-display text-2xl font-medium text-espresso">
               {pack.title}
             </h1>
-            <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
+            {!isAllColors && <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
               {pack.badge}
-            </span>
+            </span>}
           </div>
           <p className="font-display text-lg text-espresso">{pack.price}</p>
         </div>
@@ -118,18 +129,18 @@ const PackDetail = () => {
               <h1 className="font-display text-3xl lg:text-4xl font-medium text-espresso">
                 {pack.title}
               </h1>
-              <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
+              {!isAllColors && <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
                 {pack.badge}
-              </span>
+              </span>}
             </div>
             <p className="hidden lg:block font-display text-xl text-espresso mb-5">{pack.price}</p>
 
-            <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">
+            {!isAllColors && <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">
               {pack.description}
-            </p>
+            </p>}
 
             {/* Cut selection */}
-            <div>
+            <div className={isAllColors ? "mb-5" : undefined}>
               <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-foreground mb-3">
                 Choose Your Cut
               </h2>
@@ -181,17 +192,31 @@ const PackDetail = () => {
               )}
             </div>
 
+            {isAllColors && <>
+              <ProductOptions
+                currentTone={activeTone}
+                selectedSize={selectedSize}
+                onToneChange={setActiveTone}
+                onSizeChange={setSelectedSize}
+                toneLabel="Included tones · Preview"
+              />
+              <p className="font-body text-xs text-muted-foreground mt-2">All six tones are included. Preview a tone; choose one size for every pair.</p>
+            </>}
+
             {/* Pre-Order CTA */}
             <button
               ref={addToCartRef}
               onClick={handleAddToCart}
-              disabled={isCartLoading || !selectedCut}
-              className="w-full h-11 mt-6 bg-accent/20 text-accent font-body text-sm tracking-wider rounded-sm transition-colors disabled:opacity-50 hover:bg-accent/30 flex items-center justify-center gap-2 font-medium"
+              disabled={isCartLoading || !selectedCut || (isAllColors && !selectedSize)}
+              className="w-full h-11 mt-6 bg-accent/20 text-accent font-body text-sm tracking-wider rounded-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              style={isAllColors ? { backgroundColor: tone?.hex, color: tone?.textColor } : undefined}
             >
               {isCartLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : !selectedCut ? (
                 "Choose Your Cut"
+              ) : isAllColors && !selectedSize ? (
+                "Pick a Size"
               ) : (
                 <>
                   <ShoppingBag className="h-4 w-4" />
@@ -199,6 +224,7 @@ const PackDetail = () => {
                 </>
               )}
             </button>
+            {isAllColors && <div className="mt-3 flex justify-start"><SizeChartDialog /></div>}
 
             {/* Trust badges */}
             <div className="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-border">
@@ -248,6 +274,8 @@ const PackDetail = () => {
         </ProductGalleryLayout>
       </section>
 
+      {isAllColors && <><OrganicCottonFeature /><FeaturedProducts currentHandle={pack.shopifyHandle} /></>}
+
       {/* FAQ */}
       <FAQSection />
 
@@ -260,9 +288,9 @@ const PackDetail = () => {
         onAddToCart={handleAddToCart}
         isLoading={isCartLoading}
         isAvailable={true}
-        hasSizeSelected={!!selectedCut}
+        hasSizeSelected={!!selectedCut && (!isAllColors || !!selectedSize)}
         triggerRef={addToCartRef as React.RefObject<HTMLButtonElement>}
-        selectPrompt="Choose Your Cut"
+        selectPrompt={!selectedCut ? "Choose Your Cut" : "Pick a Size"}
       />
     </div>
   );

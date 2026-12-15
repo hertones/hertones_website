@@ -11,6 +11,7 @@
 
 - Render All Shapes Pack from one shared block (a single photo and copy, reflowed by a responsive grid) to keep its photo, copy, and shopping link consistent across breakpoints.
 - Link pack promotions to the existing /pack/$handle route and resolve names from packs.ts so they use the shared product gallery and shopping controls.
+- All Colors packs reuse ProductOptions for tone previews and sizing; match orderable variants by exact Cut and Size without a first-variant fallback, so previews cannot order a different pack.
 - Keep Shop by Tone shade images mounted and preload/decode them before the section enters view so hover changes visibility without replacing image sources.
 - Product size charts use one shared dialog and measurement module so unit conversion stays consistent across product pages.
 - Share French Cut Chocolate media through src/lib/frenchCutChocolateMedia.ts so its homepage and gallery stay consistent; serve its files from public/images and public/videos because the external Cloudflare site cannot resolve Lovable-relative asset URLs.
