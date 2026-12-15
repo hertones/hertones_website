@@ -1,5 +1,5 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-const allShapesFan = "/images/all-shapes-fan.jpg";
+const allShapesModel = "/images/models/all-shapes-pack-model.webp";
 const AllTonesPromo = () => {
   const { ref, isVisible } = useScrollReveal();
 
@@ -7,7 +7,7 @@ const AllTonesPromo = () => {
     <section ref={ref} className="pt-2 pb-6 md:pt-4 md:pb-10 px-5 md:px-10 bg-ivory">
       {/* One shared block: copy above the photo on phones, copy left and photo right from tablet up. */}
       <div
-        className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12 lg:gap-20 transition-all duration-800 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+        className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[2fr_3fr] items-center gap-8 md:gap-12 lg:gap-20 transition-all duration-800 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
       >
         <div className="text-center">
           <p className="font-body text-sm text-foreground mb-4 md:mb-6">Limited Time:</p>
@@ -26,14 +26,14 @@ const AllTonesPromo = () => {
             Shop Now
           </a>
         </div>
-        <div className="aspect-square w-full max-w-md md:max-w-none mx-auto overflow-hidden rounded-sm">
+        <div className="aspect-[4/5] w-full overflow-hidden rounded-sm">
           <img
-            src={allShapesFan}
-            alt="hertones Cotton underwear fanned out across body-tone shades"
+            src={allShapesModel}
+            alt="Model wearing a hertones cotton bralette and bikini in deep brown tones"
             className="w-full h-full object-cover"
             loading="lazy"
-            width={1024}
-            height={1024}
+            width={1536}
+            height={1920}
           />
         </div>
       </div>
