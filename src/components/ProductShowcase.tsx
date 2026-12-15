@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import HoverVideo from "@/components/HoverVideo";
+import bikiniEspressoTurn from "@/assets/models/bikini-espresso-model-turn.mp4.asset.json";
+import bikiniEspressoPoster from "@/assets/models/bikini-espresso-model-turn-poster.webp.asset.json";
 import { frenchChocolateTurn, frenchChocolatePoster, frenchChocolateFullbody } from "@/lib/frenchCutChocolateMedia";
 const bikiniEspressoModel = { url: "/images/models/bikini-espresso-braided-model.webp" };
 const boyShortCaramelModel = { url: "/images/models/boy-short-caramel-asian-rear-straight-ahead-v3.webp" };
@@ -22,7 +24,7 @@ interface ModelLook {
 
 const MODEL_LOOKS: ModelLook[] = [
   { shape: "French Cut", cutKey: "high-rise-french-cut", tone: "Chocolate", toneKey: "chocolate", image: frenchChocolateFullbody.url, video: frenchChocolateTurn.url, poster: frenchChocolatePoster.url, autoPlay: true },
-  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url },
+  { shape: "Bikini", cutKey: "brazilian-bikini", tone: "Espresso", toneKey: "espresso", image: bikiniEspressoModel.url, video: bikiniEspressoTurn.url, poster: bikiniEspressoPoster.url },
   { shape: "Boy Short", cutKey: "boy-short", tone: "Nude", toneKey: "nude", image: "/images/models/boy-short-nude-homepage-raised-arms.webp", handle: "nude-boy-short" },
 ];
 
@@ -57,7 +59,7 @@ const ProductShowcase = () => {
                       poster={look.poster}
                       alt={`hertones ${look.shape} in ${look.tone} on model`}
                       autoPlay={look.autoPlay}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className={`w-full h-full ${look.shape === "Bikini" ? "object-contain" : "object-cover"} motion-safe:group-hover:scale-105 transition-transform duration-700`}
                     />
                   ) : look.rearImage ? (
                     <div className="w-full h-full relative group-hover:scale-105 transition-transform duration-[1500ms] ease-out">
