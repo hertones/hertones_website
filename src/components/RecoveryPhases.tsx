@@ -2,13 +2,13 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { Layers, Ruler, Leaf } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-const BASE_URL = "https://lomolmgpwfzxbtmfjgpb.supabase.co/storage/v1/object/public/hertones-video-images/";
+const BASE_URL = "/images/frames/";
 const TOTAL_FRAMES = 216;
 const PRELOAD_FIRST = 20;
 const CHUNK_SIZE = 20;
 
 const frameUrls = Array.from({ length: TOTAL_FRAMES }, (_, i) =>
-  `${BASE_URL}frame_${String(i).padStart(3, "0")}_delay-0.042s.webp`
+  `${BASE_URL}frame_${String(i).padStart(3, "0")}.webp`
 );
 
 const phases = [
