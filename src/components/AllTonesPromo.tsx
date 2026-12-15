@@ -5,11 +5,11 @@ const AllTonesPromo = () => {
 
   return (
     <section ref={ref} className="pt-2 pb-6 md:pt-4 md:pb-10 px-5 md:px-10 bg-ivory">
-      {/* One shared block: photo above the copy on phones, copy left and photo right from tablet up. */}
+      {/* One shared block: copy above the photo on phones, copy left and photo right from tablet up. */}
       <div
         className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12 lg:gap-20 transition-all duration-800 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
       >
-        <div className="order-2 md:order-1 text-center">
+        <div className="text-center">
           <p className="font-body text-sm text-foreground mb-4 md:mb-6">Limited Time:</p>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-espresso leading-tight mb-5 md:mb-7">
             All Shapes Pack
@@ -26,7 +26,7 @@ const AllTonesPromo = () => {
             Shop Now
           </a>
         </div>
-        <div className="order-1 md:order-2 aspect-square w-full max-w-md md:max-w-none mx-auto overflow-hidden rounded-sm">
+        <div className="aspect-square w-full max-w-md md:max-w-none mx-auto overflow-hidden rounded-sm">
           <img
             src={allShapesFan}
             alt="hertones Cotton underwear fanned out across body-tone shades"
