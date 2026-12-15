@@ -63,11 +63,11 @@ export const PACKS: Pack[] = [
     handle: "6-pack",
     name: "6-Pack",
     badge: "25% Off",
-    title: "6 Pack Foundation Set",
+    title: "6-Pack All Colors",
     price: "$76",
     image: "/images/pack-6.webp",
     description:
-      "Six pairs spanning the core tone spectrum, all in your chosen cut. A full week of soft, breathable cotton essentials in one set.",
+      "Six tones, one fit that disappears under everything. Six everyday pairs in your chosen cut — Bikini, French Cut, or Boy Short — with bundle pricing and free shipping, while it lasts.",
     shopifyHandle: "6-pack",
   },
   {

@@ -1,4 +1,5 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { Link } from "@tanstack/react-router";
 const packSixImage = "/images/pack-6.webp";
 const AllTonesPromo = () => {
   const { ref, isVisible } = useScrollReveal();
@@ -19,14 +20,13 @@ const AllTonesPromo = () => {
           <p className="font-body text-base lg:text-lg text-muted-foreground max-w-md mx-auto mb-7 md:mb-9">
             Boy Short, Bikini &amp; French Cut — six tones, one fit that disappears under everything. Bundle pricing + free shipping, while it lasts.
           </p>
-          <a
-            href="https://hertones.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/pack/$handle"
+            params={{ handle: "6-pack" }}
             className="inline-block font-body text-base text-foreground underline underline-offset-4 hover:text-accent transition-colors"
           >
             Shop Now
-          </a>
+          </Link>
         </div>
         <div className="aspect-square w-full md:h-full overflow-hidden">
           <img

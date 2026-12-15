@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 
 PACKS = [
     ('3-Pack', '17% Off', '3 Pack Cotton Essentials', '$42', '3-pack'),
-    ('6-Pack', '25% Off', '6 Pack Foundation Set', '$76', '6-pack'),
+    ('6-Pack', '25% Off', '6-Pack All Colors', '$76', '6-pack'),
     ('12-Pack', 'Best Value', '12 Pack The Full Kit', '$168', '12-pack'),
 ]
 CUTS = ['Bikini', 'French Cut', 'Boy Short']
