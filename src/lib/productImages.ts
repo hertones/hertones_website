@@ -116,7 +116,7 @@ export const BOY_SHORT_IMAGES: Record<string, LocalImage> = {
   mocha:     { url: boyMocha.url,     alt: "hertones Boy Short in Mocha" },
   almond:    { url: boyAlmond.url,    alt: "hertones Boy Short in Almond" },
   caramel:   { url: boyCaramel.url,   alt: "hertones Boy Short in Caramel" },
-  nude:      { url: boyNude.url,      alt: "hertones Boy Short in Nude" },
+  nude:      { url: boyShortNudeProductStudio.url, alt: "hertones Boy Short in Nude" },
 };
 
 export function getBoyShortImage(tone?: string | null): LocalImage | null {
@@ -221,6 +221,7 @@ export function getModelImageForProduct(
   // The Foundation Collection has its own explicit model/video media.
   if (cutKey === "brazilian-bikini" && tone === "espresso") return getBikiniImage(tone);
   if (cutKey === "high-rise-french-cut" && tone === "chocolate") return getFrenchCutImage(tone);
+  if (cutKey === "boy-short" && tone === "nude") return getBoyShortImage(tone);
 
   const images = getLocalImages(tone, cutKey);
   if (!images || images.length < 2) return null;

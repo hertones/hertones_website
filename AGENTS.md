@@ -19,3 +19,4 @@
 - Use per-photo framing metadata in SideBySideGallery for uncropped photos so other gallery images retain their existing crop.
 - Resolve Espresso Bikini shopping imagery through productImages.ts; its gallery ends with the same studio photo, while ProductShowcase keeps independent model/video media for the Foundation Collection exception.
 - Resolve French Cut Chocolate shopping imagery to frenchChocolateProductStudio through productImages.ts, preserving gallery order and independent Foundation Collection model/video media.
+- Resolve Nude Boy Short shopping imagery to its studio product photo through productImages.ts, preserving gallery order and independent Foundation Collection model/video media.
