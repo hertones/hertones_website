@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 const pack3Img = "/images/pack-3.webp";
 const pack6Img = "/images/pack-6.webp";
@@ -5,6 +6,7 @@ const packAllImg = "/images/pack-all3.webp";
 const packs = [
   {
     name: "3-Pack",
+    handle: "3-pack",
     badge: "17% Off",
     description: "3 Pack Cotton Essentials",
     price: "$42",
@@ -12,6 +14,7 @@ const packs = [
   },
   {
     name: "6-Pack",
+    handle: "6-pack",
     badge: "25% Off",
     description: "6 Pack Foundation Set",
     price: "$76",
@@ -19,6 +22,7 @@ const packs = [
   },
   {
     name: "12-Pack",
+    handle: "12-pack",
     badge: "Best Value",
     description: "12 Pack The Full Kit",
     price: "$168",
@@ -69,9 +73,13 @@ const PackOptions = () => {
                       {pack.price}
                     </p>
                   </div>
-                  <button className="w-full h-11 bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm hover:bg-accent/30 transition-colors font-medium">
+                  <Link
+                    to="/pack/$handle"
+                    params={{ handle: pack.handle }}
+                    className="block w-full h-11 leading-[2.75rem] text-center bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm hover:bg-accent/30 transition-colors font-medium"
+                  >
                     Pre-Order
-                  </button>
+                  </Link>
                 </div>
               </div>
             ))}
@@ -114,9 +122,13 @@ const PackOptions = () => {
                     {pack.price}
                   </p>
                 </div>
-                <button className="w-full h-11 bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm hover:bg-accent/30 transition-colors font-medium">
+                <Link
+                  to="/pack/$handle"
+                  params={{ handle: pack.handle }}
+                  className="block w-full h-11 leading-[2.75rem] text-center bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm hover:bg-accent/30 transition-colors font-medium"
+                >
                   Pre-Order
-                </button>
+                </Link>
               </div>
             </div>
           ))}

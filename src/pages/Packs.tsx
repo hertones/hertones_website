@@ -17,10 +17,10 @@ const Packs = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
             <h1 className="font-display text-3xl md:text-5xl font-semibold text-espresso tracking-tight mb-3">
-              Packs
+              All Shapes Pack
             </h1>
             <p className="font-body text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
-              Stock up and save. Every pack comes in the cut you choose, across a considered spectrum of body-tone shades.
+              Choose your 3, 6, or 12-pair set, then make it yours with Bikini, French Cut, or Boy Short in a considered spectrum of body-tone shades.
             </p>
           </div>
 

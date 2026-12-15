@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 const allShapesFan = "/images/all-shapes-fan.jpg";
 const AllTonesPromo = () => {
@@ -17,14 +18,12 @@ const AllTonesPromo = () => {
           <p className="font-body text-base lg:text-lg text-foreground max-w-md mx-auto mb-7 md:mb-9">
             Boy Short, Bikini &amp; Classic Brief — one tone, three silhouettes.
           </p>
-          <a
-            href="https://hertones.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/packs"
             className="inline-block font-body text-base text-foreground underline underline-offset-4 hover:text-accent transition-colors"
           >
             Shop Now
-          </a>
+          </Link>
         </div>
         <div className="aspect-square w-full overflow-hidden rounded-sm">
           <img
