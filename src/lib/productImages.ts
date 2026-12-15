@@ -10,7 +10,8 @@ const caramel5 = "/images/products/caramel-5.webp";const espresso1 = "/images/pr
 const espresso2 = "/images/products/espresso-2.webp";
 const espresso3 = "/images/products/espresso-3.webp";
 const espresso4 = "/images/products/espresso-4.webp";
-const espresso5 = "/images/products/espresso-5.webp";const bikiniEspresso = { url: "/images/bikini/espresso.webp" };
+const espresso5 = "/images/products/espresso-5.webp";
+export const bikiniEspressoStudio = { url: "/images/models/bikini-espresso-product-studio.webp", alt: "hertones Bikini in Espresso — Studio Product Front" };
 const bikiniChocolate = { url: "/images/bikini/chocolate.webp" };
 const bikiniMocha = { url: "/images/bikini/mocha.webp" };
 const bikiniAlmond = { url: "/images/bikini/almond.webp" };
@@ -80,7 +81,7 @@ export const LOCAL_PRODUCT_IMAGES: Record<string, LocalImage[]> = {
 
 // Bikini product photography — one flat-lay per tone.
 export const BIKINI_IMAGES: Record<string, LocalImage> = {
-  espresso:  { url: bikiniEspresso.url,  alt: "hertones Bikini in Espresso" },
+  espresso:  bikiniEspressoStudio,
   chocolate: { url: bikiniChocolate.url, alt: "hertones Bikini in Chocolate" },
   mocha:     { url: bikiniMocha.url,     alt: "hertones Bikini in Mocha" },
   almond:    { url: bikiniAlmond.url,    alt: "hertones Bikini in Almond" },
@@ -132,11 +133,11 @@ export function getLocalImages(tone: string, cutKey?: string | null): LocalImage
     if (!img) return null;
     if (tone === "espresso") {
       return [
+        bikiniEspressoStudio,
         { url: "/images/models/bikini-espresso-braids-portrait.webp", alt: "hertones Bikini in Espresso — Model Front" },
         { url: "/images/models/bikini-espresso-braids-detail.webp", alt: "hertones Bikini in Espresso — Detail" },
         { url: "/images/models/bikini-espresso-braids-fullbody.webp", alt: "hertones Bikini in Espresso — Full Body" },
         { url: "/images/models/bikini-espresso-braids-rear.webp", alt: "hertones Bikini in Espresso — Model Rear" },
-        { url: "/images/models/bikini-espresso-product-studio.webp", alt: "hertones Bikini in Espresso — Studio Product Front" },
       ];
     }
     if (tone === "nude") {
@@ -216,6 +217,7 @@ export function getModelImageForProduct(
   const cutKey = getCutKeyFromTitle(title, handle);
   const tone = getToneFromText(title, handle);
   if (!cutKey || !tone) return null;
+  if (cutKey === "brazilian-bikini" && tone === "espresso") return bikiniEspressoStudio;
 
   const images = getLocalImages(tone, cutKey);
   if (!images || images.length < 2) return null;

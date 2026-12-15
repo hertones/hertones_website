@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Show the selected studio photo on every Espresso Bikini reference; homepage, shade preview, and gallery verified in the browser, shared card resolvers covered by tests.
+
 - [x] Match all product detail pages to French Cut Chocolate and fill galleries to four photos with labeled placeholders; verified all 18 underwear pages, slip dress, and three packs on desktop, tablet, and phone.
 
 - [x] Construction animation: scrolling controls the 3D-style Caramel Bikini turn, inside view, and organic-cotton gusset close-up; forward/reverse seeking verified on desktop and phone.
