@@ -5,6 +5,7 @@ interface GalleryImage {
   url: string;
   alt: string;
   framing?: "full";
+  type?: "image" | "video";
 }
 
 interface SideBySideGalleryProps {
@@ -59,7 +60,9 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
             }}
             className="w-[62%] lg:w-auto lg:h-full shrink-0 snap-start aspect-[9/16] bg-sand/30 overflow-hidden"
           >
-            <img
+            {image.type === "video" ? (
+              <video src={image.url} poster={images.find((item) => item.type !== "video")?.url} aria-label={image.alt} controls muted loop playsInline preload="none" className="w-full h-full object-contain" />
+            ) : <img
               src={image.url}
               alt={image.alt}
               width={1072}
@@ -67,7 +70,7 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
               loading={i < 3 ? "eager" : "lazy"}
               {...(i === 0 ? { fetchPriority: "high" as const } : {})}
               className={`w-full h-full ${image.framing === "full" ? "object-contain" : "object-cover"}`}
-            />
+            />}
           </div>
         ))}
       </div>
@@ -91,18 +94,18 @@ const SideBySideGallery = ({ images }: SideBySideGalleryProps) => {
         </button>
       )}
 
-      <div className="shrink-0 flex justify-center gap-3 mt-4">
+      <div className="shrink-0 flex gap-3 mt-4 px-2 overflow-x-auto scrollbar-hide lg:justify-center">
         {images.map((image, i) => (
           <button
             key={`thumb-${image.url}-${i}`}
             onClick={() => goTo(i)}
             aria-label={`View photo ${i + 1}`}
             aria-current={i === activeIndex}
-            className={`w-14 aspect-[2/3] overflow-hidden rounded-sm border transition-all ${
+            className={`w-14 shrink-0 aspect-[2/3] overflow-hidden rounded-sm border transition-all ${
               i === activeIndex ? "border-espresso ring-1 ring-espresso" : "border-border opacity-60 hover:opacity-100"
             }`}
           >
-            <img src={image.url} alt="" loading="lazy" className={`w-full h-full ${image.framing === "full" ? "object-contain" : "object-cover"}`} />
+            {image.type === "video" ? <span className="flex h-full items-center justify-center font-body text-xs text-foreground">Video</span> : <img src={image.url} alt="" loading="lazy" className={`w-full h-full ${image.framing === "full" ? "object-contain" : "object-cover"}`} />}
           </button>
         ))}
       </div>

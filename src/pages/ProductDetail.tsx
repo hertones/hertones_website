@@ -7,8 +7,8 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import FAQSection from "@/components/FAQSection";
-import ProductImageCarousel from "@/components/product/ProductImageCarousel";
-import SideBySideGallery from "@/components/product/SideBySideGallery";
+import ProductGalleryLayout from "@/components/product/ProductGalleryLayout";
+import { completeProductGallery } from "@/lib/productGallery";
 import ProductOptions from "@/components/product/ProductOptions";
 import SizeChartDialog from "@/components/product/SizeChartDialog";
 import ProductAccordion from "@/components/product/ProductAccordion";
@@ -18,7 +18,7 @@ import ProductAccordion from "@/components/product/ProductAccordion";
 import FeaturedProducts from "@/components/product/FeaturedProducts";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
-import { getLocalImages, getPlaceholderFromProduct, getCutKeyFromTitle } from "@/lib/productImages";
+import { getLocalImages, getCutKeyFromTitle } from "@/lib/productImages";
 import { ACTIVE_TONES, ACTIVE_TONE_KEYS, SHOPIFY_TONE_ALIAS, getTone, renameCut } from "@/lib/productCatalog";
 import { toast } from "sonner";
 
@@ -186,7 +186,10 @@ const ProductDetail = () => {
   const images = product?.images?.edges || [];
   const cutKey = product ? getCutKeyFromTitle(product.title, product.handle) : null;
   const localImages = getLocalImages(activeTone, cutKey);
-  const useSideBySide = ((cutKey === "high-rise-french-cut" && activeTone === "chocolate") || (cutKey === "boy-short" && activeTone === "nude") || (cutKey === "brazilian-bikini" && activeTone === "espresso")) && !!localImages?.length;
+  const gallery = completeProductGallery(
+    localImages?.length ? localImages : images.map(({ node }: any) => ({ url: node.url, alt: node.altText || product?.title || "Product photo" })),
+    product?.title || "Product",
+  );
 
   const handleAddToCart = async () => {
     if (!selectedVariant || !product) return;
@@ -238,9 +241,9 @@ const ProductDetail = () => {
       <AnnouncementBar />
       <Navigation />
 
-      <section className={`pt-4 pb-12 lg:pb-16 ${useSideBySide ? "lg:pt-4" : "lg:pt-8"}`}>
+      <section className="pt-4 pb-12 lg:pb-16 lg:pt-4">
         {/* Breadcrumb - mobile compact */}
-        <div className={`px-4 lg:px-6 mb-4 lg:mb-6 max-w-6xl mx-auto ${useSideBySide ? "lg:hidden" : ""}`}>
+        <div className="px-4 mb-4 max-w-6xl mx-auto lg:hidden">
           <Link
             to="/collections"
             className="inline-flex items-center gap-0.5 font-body text-[10px] font-light text-muted-foreground/60 hover:text-foreground transition-colors"
@@ -260,28 +263,7 @@ const ProductDetail = () => {
           <p className="font-display text-lg text-espresso">${price}</p>
         </div>
 
-        <div className={`mx-auto lg:grid ${useSideBySide ? "lg:w-full lg:pr-6 lg:h-[calc(100vh-8rem)] lg:grid-cols-[minmax(0,2.7fr)_minmax(300px,1fr)] lg:gap-8" : "max-w-6xl lg:px-6 lg:grid-cols-2 lg:gap-12"}`}>
-          {/* Images */}
-          <div ref={imageSectionRef} className={useSideBySide ? "lg:h-full lg:min-h-0 relative scroll-mt-24" : "lg:sticky lg:top-24 lg:self-start relative scroll-mt-24"}>
-            <div className={useSideBySide ? "hidden" : undefined}>
-              <ProductImageCarousel
-                images={images}
-                productTitle={product.title}
-                localImages={localImages}
-                placeholderImage={getPlaceholderFromProduct(product.title, product.handle)}
-              />
-            </div>
-            {useSideBySide && localImages && (
-              <div className="lg:h-full">
-                <SideBySideGallery images={localImages} />
-              </div>
-            )}
-
-          </div>
-
-          {/* Product info */}
-          <div className={`px-4 mt-4 lg:mt-0 ${useSideBySide ? "lg:h-full lg:overflow-y-auto lg:pl-1.5 lg:pr-2 scrollbar-hide" : "lg:px-0"}`}>
-
+        <ProductGalleryLayout images={gallery} galleryRef={imageSectionRef}>
             {/* Desktop: title + price (hidden on mobile) */}
             <h1
               key={`desktop-${titleKey}`}
@@ -376,11 +358,10 @@ const ProductDetail = () => {
             <div className="mt-6 mb-2">
               <ProductAccordion description={(product.description || "Soft, breathable Cotton-focused underwear designed for everyday comfort in a considered spectrum of body-tone shades.").replace(/brazilian\s+bikini/gi, "Bikini")} />
             </div>
-          </div>
-        </div>
+        </ProductGalleryLayout>
       </section>
 
-      {useSideBySide && <OrganicCottonFeature />}
+      <OrganicCottonFeature />
 
       {/* Featured Products */}
       <FeaturedProducts currentHandle={handle || ""} />

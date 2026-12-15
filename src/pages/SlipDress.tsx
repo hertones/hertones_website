@@ -6,7 +6,8 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import FAQSection from "@/components/FAQSection";
-import ProductImageCarousel from "@/components/product/ProductImageCarousel";
+import ProductGalleryLayout from "@/components/product/ProductGalleryLayout";
+import { completeProductGallery } from "@/lib/productGallery";
 import ProductOptions from "@/components/product/ProductOptions";
 import SizeChartDialog from "@/components/product/SizeChartDialog";
 import ProductAccordion from "@/components/product/ProductAccordion";
@@ -69,8 +70,8 @@ const SlipDress = () => {
       <AnnouncementBar />
       <Navigation />
 
-      <section className="pt-4 pb-12 lg:pt-8 lg:pb-16">
-        <div className="px-4 lg:px-6 mb-4 lg:mb-6 max-w-6xl mx-auto">
+      <section className="pt-4 pb-12 lg:pt-4 lg:pb-16">
+        <div className="px-4 mb-4 max-w-6xl mx-auto lg:hidden">
           <Link
             to="/collections"
             className="inline-flex items-center gap-0.5 font-body text-[10px] font-light text-muted-foreground/60 hover:text-foreground transition-colors"
@@ -84,17 +85,7 @@ const SlipDress = () => {
           <p className="font-display text-lg text-espresso">{SLIP_DRESS.price}</p>
         </div>
 
-        <div className="max-w-6xl mx-auto lg:grid lg:grid-cols-2 lg:gap-12 lg:px-6">
-          {/* Image gallery */}
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <ProductImageCarousel
-              images={[]}
-              productTitle={SLIP_DRESS.name}
-              localImages={slipDressImages}
-            />
-          </div>
-
-          <div className="px-4 lg:px-0 mt-4 lg:mt-0">
+        <ProductGalleryLayout images={completeProductGallery(slipDressImages, SLIP_DRESS.name)}>
             <h1 className="hidden lg:block font-display text-3xl lg:text-4xl font-medium text-espresso mb-2">{SLIP_DRESS.name}</h1>
             <p className="hidden lg:block font-display text-xl text-espresso mb-5">{SLIP_DRESS.price}</p>
 
@@ -165,8 +156,7 @@ const SlipDress = () => {
             <div className="mt-6 mb-2">
               <ProductAccordion description={SLIP_DRESS.shortDescription} />
             </div>
-          </div>
-        </div>
+        </ProductGalleryLayout>
       </section>
 
       <FeaturedProducts currentHandle={SLIP_DRESS.handle} />

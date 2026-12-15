@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#EBE7DC"/>
+  <g fill="none" stroke="#A89988" stroke-width="4"><rect x="420" y="800" width="240" height="190" rx="8"/><circle cx="485" cy="850" r="18"/><path d="m425 970 70-75 50 50 45-65 65 90"/></g>
+  <text x="540" y="1060" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" letter-spacing="4" fill="#5A493B">PHOTO PLACEHOLDER</text>
+</svg>

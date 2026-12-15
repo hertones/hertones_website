@@ -6,7 +6,8 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import FAQSection from "@/components/FAQSection";
-import ProductImageCarousel from "@/components/product/ProductImageCarousel";
+import ProductGalleryLayout from "@/components/product/ProductGalleryLayout";
+import { completeProductGallery } from "@/lib/productGallery";
 import ProductAccordion from "@/components/product/ProductAccordion";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
@@ -87,9 +88,9 @@ const PackDetail = () => {
       <AnnouncementBar />
       <Navigation />
 
-      <section className="pt-4 pb-12 lg:pt-8 lg:pb-16">
+      <section className="pt-4 pb-12 lg:pt-4 lg:pb-16">
         {/* Breadcrumb */}
-        <div className="px-4 lg:px-6 mb-4 lg:mb-6 max-w-6xl mx-auto">
+        <div className="px-4 mb-4 max-w-6xl mx-auto lg:hidden">
           <Link
             to="/packs"
             className="inline-flex items-center gap-0.5 font-body text-[10px] font-light text-muted-foreground/60 hover:text-foreground transition-colors"
@@ -111,19 +112,7 @@ const PackDetail = () => {
           <p className="font-display text-lg text-espresso">{pack.price}</p>
         </div>
 
-        <div className="max-w-6xl mx-auto lg:grid lg:grid-cols-2 lg:gap-12 lg:px-6">
-          {/* Images */}
-          <div className="lg:sticky lg:top-24 lg:self-start relative scroll-mt-24">
-            <ProductImageCarousel
-              images={[]}
-              productTitle={pack.title}
-              localImages={gallery}
-              placeholderImage={{ url: pack.image, alt: pack.title }}
-            />
-          </div>
-
-          {/* Pack info */}
-          <div className="px-4 lg:px-0 mt-4 lg:mt-0">
+        <ProductGalleryLayout images={completeProductGallery(gallery, pack.title)}>
             {/* Desktop: title + price */}
             <div className="hidden lg:flex items-center gap-3 mb-2">
               <h1 className="font-display text-3xl lg:text-4xl font-medium text-espresso">
@@ -256,8 +245,7 @@ const PackDetail = () => {
             <div className="mt-6 mb-2">
               <ProductAccordion description={pack.description} />
             </div>
-          </div>
-        </div>
+        </ProductGalleryLayout>
       </section>
 
       {/* FAQ */}
