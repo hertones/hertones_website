@@ -4,7 +4,8 @@ import { getBikiniImage, getLocalImages, getModelImageForProduct, getPlaceholder
 test("Espresso Bikini references share the selected studio photograph", () => {
   const url = "/images/models/bikini-espresso-product-studio.webp";
   expect(getBikiniImage("espresso")?.url).toBe(url);
-  expect(getLocalImages("espresso", "brazilian-bikini")?.[0]?.url).toBe(url);
+  expect(getLocalImages("espresso", "brazilian-bikini")?.at(-1)?.url).toBe(url);
+  expect(getLocalImages("espresso", "brazilian-bikini")?.[0]?.url).toBe("/images/models/bikini-espresso-braids-portrait.webp");
   expect(getLocalImages("espresso", "brazilian-bikini")).toHaveLength(5);
   expect(getModelImageForProduct("Espresso Bikini", "espresso-brazilian-bikini")?.url).toBe(url);
   expect(getPlaceholderFromProduct("Espresso Bikini", "espresso-brazilian-bikini").url).toBe(url);
