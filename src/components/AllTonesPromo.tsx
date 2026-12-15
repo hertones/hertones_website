@@ -4,7 +4,7 @@ const AllTonesPromo = () => {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section ref={ref} className="pt-2 pb-6 md:pt-4 md:pb-10 px-5 md:px-10 bg-ivory">
+    <section ref={ref} className="pt-8 pb-6 md:pt-10 md:pb-10 px-5 md:px-10 bg-ivory">
       {/* One shared block: copy above the photo on phones, copy left and photo right from tablet up. */}
       <div
         className={`max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[2fr_3fr] items-center gap-8 md:gap-12 lg:gap-20 transition-all duration-800 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
