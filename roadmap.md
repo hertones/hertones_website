@@ -44,3 +44,5 @@
 - [x] Nude Boy Short: replace the last gallery photo with the uploaded studio product shot (1080x1920, fills the frame).
 
 - [x] French Cut Chocolate gallery: add the chocolate panty studio photo as the last picture (extended to the 9:16 frame); homepage unchanged.
+
+- [x] Product pages: stop the selected tone circle outline ring from being sliced off at the left edge of the scrolling info panel; checked Espresso, Chocolate, and Nude.
