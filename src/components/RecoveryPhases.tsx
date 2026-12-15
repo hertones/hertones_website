@@ -202,7 +202,7 @@ const RecoveryPhases = () => {
         (revealRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
       }}
       id="why-it-feels-different"
-      className="relative px-4 mb-24 scroll-mt-20"
+      className="relative px-4 mb-4 scroll-mt-20"
       style={{ height: isMobile ? "220vh" : "320vh" }}
     >
       <div className="sticky top-16 h-[calc(100dvh-4rem)] flex flex-col items-start justify-start md:justify-center pt-4 md:pt-8 pb-4 md:pb-8">
