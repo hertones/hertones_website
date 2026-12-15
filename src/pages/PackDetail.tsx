@@ -51,10 +51,10 @@ const PackDetail = () => {
   }
 
   const gallery = isAllColors
-    ? Array.from({ length: 4 }, (_, index) => ({
+    ? [{
         url: "/images/products/empty-pack-placeholder.svg",
-        alt: `${pack.title} — Empty photo placeholder ${index + 1}`,
-      }))
+        alt: `${pack.title} — Empty photo placeholder`,
+      }]
     : selectedCut ? getCutGallery(selectedCut) : [{ url: pack.image, alt: pack.title }];
 
   const handleAddToCart = async () => {
@@ -125,7 +125,7 @@ const PackDetail = () => {
           <p className="font-display text-lg text-espresso">{pack.price}</p>
         </div>
 
-        <ProductGalleryLayout images={completeProductGallery(gallery, pack.title)}>
+        <ProductGalleryLayout images={isAllColors ? gallery : completeProductGallery(gallery, pack.title)}>
             {/* Desktop: title + price */}
             <div className="hidden lg:flex items-center gap-3 mb-2">
               <h1 className="font-display text-3xl lg:text-4xl font-medium text-espresso">
