@@ -40,7 +40,6 @@
 - [x] Foundation collection: tapping a model photo on a phone opens that product page.
 - [x] Why It Feels Different section: remove the excess white space between the heading and the Thoughtful Construction text.
 - [x] Packs page (/packs) + pack product pages (/pack/$handle) with required cut selection, cut-swapped gallery, and Shopify cart handoff
-- [x] All Shapes Pack: name the dedicated packs page clearly, connect the homepage Shop Now link, and make all three homepage Pre-Order buttons open their matching pack pages; checked desktop and phone.
 
 - [x] Foundation collection: French Cut card shows the new model photo on its own tan backdrop, tone Chocolate.
 - [x] Foundation collection: Bikini card restored to the previous model and turn video.
@@ -63,4 +62,4 @@
 - [x] Espresso Bikini: add the uploaded rear-view photo to the product gallery; sharpen the organic cotton texture image.
 - [ ] Espresso Bikini: the new rear photo is 4:5 while the gallery frame is 9:16 — it cannot fill the frame without cutting the sides. Needs a taller version of the shot.
 
-- [x] Why It Feels Different animation: added all 216 rebuilt 1242x1662 frames to public/images/why-it-feels-different, switched RecoveryPhases to the local files, and verified loading and scroll changes on desktop and phone.
+- [ ] Why It Feels Different animation: swap in the 216 rebuilt, sharper frames (1242x1662) once the background job in /tmp/frames/out finishes — copy them to public/images/why-it-feels-different, point RecoveryPhases at them, check in the browser on desktop and phone.
