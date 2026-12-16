@@ -169,9 +169,9 @@ const PackDetail = () => {
             {/* Cut selection */}
             {!isMixedShapePack && <div className={usesAllColorsLayout ? "mb-5" : undefined}>
               <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">
-                {usesAllColorsLayout ? <>Cut — <span className="normal-case tracking-normal">{selectedCut?.label ?? "Bikini"}</span></> : "Choose Your Cut"}
+                {usesAllColorsLayout ? <>Cut — <span className="normal-case tracking-normal">{selectedCut?.label ?? "Bikini"}</span></> : "Cut"}
               </h2>
-              <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Choose your cut">
+              <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Cut">
                 {PACK_CUTS.map((cut) => {
                   const selected = selectedCut?.label === cut.label;
                   return (
@@ -248,7 +248,7 @@ const PackDetail = () => {
               {isCartLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : !selectedCut ? (
-                "Choose Your Cut"
+                "Select a Cut"
               ) : usesAllColorsLayout && !selectedSize ? (
                 "Pick a Size"
               ) : (
@@ -324,7 +324,7 @@ const PackDetail = () => {
         isAvailable={true}
         hasSizeSelected={!!selectedCut && (!usesAllColorsLayout || !!selectedSize)}
         triggerRef={addToCartRef as React.RefObject<HTMLButtonElement>}
-        selectPrompt={!selectedCut ? "Choose Your Cut" : "Pick a Size"}
+        selectPrompt={!selectedCut ? "Select a Cut" : "Pick a Size"}
       />
     </div>
   );

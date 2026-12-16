@@ -2,7 +2,7 @@
 
 Rules under test (from the packs brief):
 - /packs shows all three packs with name, badge, title, price, and a
-  "Choose Your Cut" button; clicking a card goes to /pack/<handle>.
+  "Shop Pack" link; clicking a card goes to /pack/<handle>.
 - /pack/<handle> requires exactly one cut before pre-order: the button is
   disabled until a cut is chosen, and clicking it anyway shows
   "Please choose a cut to continue."
@@ -33,7 +33,7 @@ async def check():
             for name, badge, title, price, handle in PACKS:
                 card = page.locator('a', has_text=title).nth(0 if width < 768 else 1)
                 text = await card.inner_text()
-                for expected in (name, badge.upper(), title.upper(), price, 'CHOOSE YOUR CUT'):
+                for expected in (name, badge.upper(), title.upper(), price, 'SHOP PACK'):
                     assert expected.upper() in text.upper(), (width, name, expected, text)
 
             # Card click navigates to the pack product page.
@@ -42,7 +42,7 @@ async def check():
             await page.wait_for_timeout(800)
 
             # Cut selector: three radio tiles, none selected by default.
-            group = page.get_by_role('radiogroup', name='Choose your cut')
+            group = page.get_by_role('radiogroup', name='Cut')
             radios = group.get_by_role('radio')
             assert await radios.count() == 3, (width, 'cut count')
             for i, cut in enumerate(CUTS):
@@ -50,7 +50,7 @@ async def check():
                 assert await radios.nth(i).get_attribute('aria-checked') == 'false', (width, cut)
 
             # Pre-order blocked until a cut is chosen.
-            cta = page.get_by_role('button', name='Choose Your Cut').last
+            cta = page.get_by_role('button', name='Select a Cut').last
             assert await cta.is_disabled(), (width, 'cta should start disabled')
 
             # Selecting a cut enables pre-order and swaps the gallery image.

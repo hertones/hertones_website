@@ -14,7 +14,7 @@ export const Route = createFileRoute("/pack/$handle")({
   head: ({ params }) => {
     const pack = getPackByHandle(params.handle);
     const title = pack ? `${pack.title} — hertones` : "Pack — hertones";
-    const description = pack?.description ?? "Choose your cut — Bikini, French Cut, or Boy Short — and every pair in your hertones pack comes in it.";
+    const description = pack?.description ?? "Soft cotton essentials in signature skin-tone shades, bundled for your everyday rotation.";
     return {
     meta: [
       { title },

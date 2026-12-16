@@ -119,3 +119,4 @@
 - [x] Packs cards sized like the reference: one bordered card with a square photo and details beneath
 - [x] Small space between each pack name and its price on the Packs cards
 - [x] Chocolate is the default selected color on the 3-, 9- and 12-Pack cards
+- [x] Remove all "Choose Your Cut" wording from the site
