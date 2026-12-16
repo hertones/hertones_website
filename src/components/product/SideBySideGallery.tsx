@@ -48,8 +48,8 @@ const SideBySideGallery = ({ images, fillSingleImage = false }: SideBySideGaller
 
   if (fillSingleImage && images.length === 1 && images[0]) {
     return (
-      <div data-testid="full-gallery-placeholder" className="w-full aspect-[225/248] lg:aspect-auto lg:h-[calc(100%_-_100px)] overflow-hidden">
-        <img src={images[0].url} alt={images[0].alt} width={1080} height={1920} fetchPriority="high" className={`w-full h-full object-left ${images[0].framing === "full" ? "object-contain" : "object-cover"}`} />
+      <div data-testid="full-gallery-placeholder" className="w-full aspect-[3/2] lg:aspect-auto lg:h-full overflow-hidden">
+        <img src={images[0].url} alt={images[0].alt} width={1080} height={1920} fetchPriority="high" className="w-full h-full object-cover object-left" />
       </div>
     );
   }

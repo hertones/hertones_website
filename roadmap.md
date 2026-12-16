@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Correct every pack photo to fill the entire gallery area, removing the rejected Bikini-strip height and empty side space; verified all four pages on desktop, tablet, and phone.
 - [x] Set the 3-Pack displayed price to $48; verified its homepage card and product page.
 - [x] Match all pack photo areas to the Bikini gallery dimensions on desktop, tablet, and phone; verified all four packs.
 - [x] Set the 12-Pack displayed price to $209 and the 9-Pack to $119 throughout the storefront; verified homepage and product pages.
