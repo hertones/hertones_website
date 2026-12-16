@@ -36,9 +36,9 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
       </Link>
       <div className="pt-4 flex flex-1 flex-col">
         <Link to="/pack/$handle" params={{ handle: pack.handle }} className="text-espresso hover:text-accent transition-colors">
-          <h2 className="font-display text-sm md:text-base font-medium leading-snug min-h-[2.75rem]">{title}</h2>
+          <h2 className="font-display text-sm md:text-base font-medium leading-snug">{title}</h2>
         </Link>
-        <p className="font-body text-sm text-muted-foreground mt-1">{pack.price}</p>
+        <p className="font-body text-sm text-muted-foreground">{pack.price}</p>
         {!allColors && (
           <div className="mt-4">
             <p className="font-body text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2.5">
