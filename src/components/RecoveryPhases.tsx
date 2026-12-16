@@ -41,9 +41,9 @@ const RecoveryPhases = () => {
   const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
   const rafRef = useRef<number>(0);
   const currentFrameRef = useRef(0);
+  const loadFrameRef = useRef<((index: number) => Promise<void>) | null>(null);
   const [shouldLoadFrames, setShouldLoadFrames] = useState(false);
 
-  const [isLoaded, setIsLoaded] = useState(false);
   const [textOpacity, setTextOpacity] = useState(1);
   const [activePhase, setActivePhase] = useState(0);
 
@@ -56,7 +56,7 @@ const RecoveryPhases = () => {
         setShouldLoadFrames(true);
         observer.disconnect();
       },
-      { rootMargin: "500px 0px" },
+      { rootMargin: "1600px 0px" },
     );
     observer.observe(section);
     return () => observer.disconnect();
@@ -126,14 +126,12 @@ const RecoveryPhases = () => {
         if (imagesRef.current[idx]) { resolve(); return; }
         const img = new Image();
         img.crossOrigin = "anonymous";
-        img.onload = () => {
+        img.onload = async () => {
+          try { await img.decode(); } catch { resolve(); return; }
           if (!cancelled) {
             imagesRef.current[idx] = img;
-            // Draw frame 0 immediately when it loads
-            if (idx === 0 && !isLoaded) {
-              drawFrame(0);
-              setIsLoaded(true);
-            }
+            // A late frame must repaint even if scrolling has already stopped.
+            if (idx === currentFrameRef.current) drawFrame(idx);
           }
           resolve();
         };
@@ -141,32 +139,43 @@ const RecoveryPhases = () => {
         img.src = frameUrls[idx];
       });
 
+    const pending = new Map<number, Promise<void>>();
+    const loadFrame = (index: number) => {
+      const existing = pending.get(index);
+      if (existing) return existing;
+      const promise = loadImage(index);
+      pending.set(index, promise);
+      return promise;
+    };
+    loadFrameRef.current = loadFrame;
+
     const preload = async () => {
       // Load frame 0 first for instant display
-      await loadImage(0);
+      await loadFrame(currentFrameRef.current);
       // Then load rest of first batch
       await Promise.all(
-        Array.from({ length: PRELOAD_FIRST - 1 }, (_, i) => loadImage(i + 1))
+        Array.from({ length: PRELOAD_FIRST }, (_, i) => loadFrame(i))
       );
 
       for (let start = PRELOAD_FIRST; start < TOTAL_FRAMES; start += CHUNK_SIZE) {
         if (cancelled) return;
         const end = Math.min(start + CHUNK_SIZE, TOTAL_FRAMES);
         await Promise.all(
-          Array.from({ length: end - start }, (_, i) => loadImage(start + i))
+          Array.from({ length: end - start }, (_, i) => loadFrame(start + i))
         );
       }
     };
 
     preload();
-    return () => { cancelled = true; };
-  }, [drawFrame, isLoaded, shouldLoadFrames]);
+    return () => { cancelled = true; loadFrameRef.current = null; };
+  }, [drawFrame, shouldLoadFrames]);
 
   // Scroll handler
   useEffect(() => {
     const onScroll = () => {
-      cancelAnimationFrame(rafRef.current);
+      if (rafRef.current) return;
       rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = 0;
         const section = sectionRef.current;
         if (!section) return;
 
@@ -182,6 +191,7 @@ const RecoveryPhases = () => {
         if (frameIndex !== currentFrameRef.current) {
           currentFrameRef.current = frameIndex;
           drawFrame(frameIndex);
+          if (!imagesRef.current[frameIndex]) void loadFrameRef.current?.(frameIndex);
         }
 
         const phase = frameIndex < 112 ? 0 : frameIndex < 188 ? 1 : 2;
@@ -192,6 +202,7 @@ const RecoveryPhases = () => {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(rafRef.current);

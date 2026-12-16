@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import GalleryPhotoViewer from "./GalleryPhotoViewer";
 
 interface GalleryImage {
   url: string;
@@ -20,6 +21,10 @@ const SideBySideGallery = ({ images, fillSingleImage = false }: SideBySideGaller
   const [canGoNext, setCanGoNext] = useState(images.length > 2);
   const stripRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const photos = images.filter((image) => image.type !== "video");
+  const openPhoto = (image: GalleryImage) => setViewerIndex(photos.indexOf(image));
+  const viewer = viewerIndex !== null ? <GalleryPhotoViewer photos={photos} initialIndex={viewerIndex} onClose={() => setViewerIndex(null)} /> : null;
 
   const goTo = (index: number) => {
     const clamped = Math.max(0, Math.min(images.length - 1, index));
@@ -48,9 +53,9 @@ const SideBySideGallery = ({ images, fillSingleImage = false }: SideBySideGaller
 
   if (fillSingleImage && images.length === 1 && images[0]) {
     return (
-      <div data-testid="full-gallery-placeholder" className="w-full aspect-[3/2] lg:aspect-auto lg:h-full overflow-hidden">
+      <><button type="button" aria-label="Enlarge photo 1" onClick={() => openPhoto(images[0]!)} data-testid="full-gallery-placeholder" className="block w-full aspect-[3/2] lg:aspect-auto lg:h-full overflow-hidden cursor-zoom-in">
         <img src={images[0].url} alt={images[0].alt} width={1080} height={1920} fetchPriority="high" className="w-full h-full object-cover object-left" />
-      </div>
+      </button>{viewer}</>
     );
   }
 
@@ -71,7 +76,7 @@ const SideBySideGallery = ({ images, fillSingleImage = false }: SideBySideGaller
           >
             {image.type === "video" ? (
               <video src={image.url} poster={images.find((item) => item.type !== "video")?.url} aria-label={image.alt} controls muted loop playsInline preload="none" className="w-full h-full object-contain" />
-            ) : <img
+            ) : <button type="button" aria-label={`Enlarge photo ${i + 1}`} onClick={() => openPhoto(image)} className="block w-full h-full cursor-zoom-in"><img
               src={image.url}
               alt={image.alt}
               width={1072}
@@ -79,7 +84,7 @@ const SideBySideGallery = ({ images, fillSingleImage = false }: SideBySideGaller
               loading={i < 3 ? "eager" : "lazy"}
               {...(i === 0 ? { fetchPriority: "high" as const } : {})}
               className={`w-full h-full ${image.framing === "full" ? "object-contain" : "object-cover"}`}
-            />}
+            /></button>}
           </div>
         ))}
       </div>
@@ -118,6 +123,7 @@ const SideBySideGallery = ({ images, fillSingleImage = false }: SideBySideGaller
           </button>
         ))}
       </div>
+      {viewer}
     </div>
   );
 };

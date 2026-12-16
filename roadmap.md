@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add magnifying-glass cursors and a fullscreen photo viewer with navigation, zoom controls, and drag panning to every product gallery; tested product and pack pages on desktop and phone.
+- [x] Make the original construction animation follow scroll changes promptly, including frames that finish loading after scrolling stops; tested forward/reverse scrolling on desktop and phone.
+- [x] Refresh reviews photos, videos, posters, and product thumbnails to the current Foundation Collection media, preserving quotes and layout; verified visible media and links.
 - [x] Correct every pack photo to fill the entire gallery area, removing the rejected Bikini-strip height and empty side space; verified all four pages on desktop, tablet, and phone.
 - [x] Set the 3-Pack displayed price to $48; verified its homepage card and product page.
 - [x] Match all pack photo areas to the Bikini gallery dimensions on desktop, tablet, and phone; verified all four packs.

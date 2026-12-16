@@ -34,3 +34,6 @@
 - Resolve the 3-Pack diagonal gallery through threePackGallery.ts using the selected tone, with local public/images/packs media, so all three shapes change together without altering other packs.
 - Resolve fixed 9- and 12-piece gallery arrangements through mixedPackGallery.ts by tone so exact garment counts and full-image framing remain consistent.
 - Fill single-image pack galleries with object-cover object-left and the full desktop column height; use a 3:2 mobile frame so photos occupy the entire area without altering other product strips.
+- Use GalleryPhotoViewer from SideBySideGallery for all product photo enlargement, with Radix focus trapping and shared bounded zoom; exclude videos so their native controls remain intact.
+- Prioritize the construction animation's requested frame and draw it after decode even when scrolling has stopped; keep one scheduled scroll render and do not restart preloading on the first frame.
+- Reuse frenchCutChocolateMedia for the reviews French Cut photo/video and current Foundation media for the other two cuts; use matching studio product thumbnails to avoid obsolete shade imagery.
