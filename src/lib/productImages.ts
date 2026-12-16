@@ -223,7 +223,8 @@ export function getModelImageForProduct(
   if (cutKey === "high-rise-french-cut" && tone === "chocolate") return getFrenchCutImage(tone);
   if (cutKey === "boy-short" && tone === "nude") return getBoyShortImage(tone);
 
-  const images = getLocalImages(tone, cutKey);
+  // Cards render a photo, so never hand back a video from the gallery.
+  const images = getLocalImages(tone, cutKey)?.filter((image) => image.type !== "video");
   if (!images || images.length < 2) return null;
   // French Cut cards on Shop by Cut lead with the rear on-model shot.
   if (cutKey === "high-rise-french-cut" && images.length > 2) {

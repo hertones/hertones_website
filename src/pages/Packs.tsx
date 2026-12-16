@@ -79,7 +79,7 @@ const Packs = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-10">
+          <div className="grid auto-rows-fr grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 gap-y-10">
             {PACKS.map((pack, index) => <PackListingCard key={pack.handle} pack={pack} index={index} />)}
           </div>
         </div>
