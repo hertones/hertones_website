@@ -22,6 +22,15 @@ import { toast } from "sonner";
 import sixBikiniColors from "@/assets/six-bikinis-overlapping.webp.asset.json";
 import sixFrenchCuts from "@/assets/six-french-cuts.webp.asset.json";
 import sixBoyShorts from "@/assets/six-boy-shorts.webp.asset.json";
+import chocolateBikiniPreview from "@/assets/chocolate-bikini-cut-preview.webp.asset.json";
+import chocolateFrenchPreview from "@/assets/chocolate-french-cut-preview.webp.asset.json";
+import chocolateBoyShortPreview from "@/assets/chocolate-boy-short-cut-preview.webp.asset.json";
+
+const ALL_COLORS_CUT_PREVIEWS: Record<string, string> = {
+  "brazilian-bikini": chocolateBikiniPreview.url,
+  "high-rise-french-cut": chocolateFrenchPreview.url,
+  "boy-short": chocolateBoyShortPreview.url,
+};
 
 const ALL_COLORS_PHOTOS = {
   "brazilian-bikini": { url: sixBikiniColors.url, name: "bikinis" },
@@ -157,7 +166,7 @@ const PackDetail = () => {
             {/* Cut selection */}
             <div className={isAllColors ? "mb-5" : undefined}>
               <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">
-                {isAllColors ? <>Cut: <span className="text-foreground">{selectedCut?.label ?? "Bikini"}</span></> : "Choose Your Cut"}
+                {isAllColors ? <>Cut — <span className="normal-case tracking-normal">{selectedCut?.label ?? "Bikini"}</span></> : "Choose Your Cut"}
               </h2>
               <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Choose your cut">
                 {PACK_CUTS.map((cut) => {
@@ -173,16 +182,17 @@ const PackDetail = () => {
                         setSelectedCut(cut);
                         setCutError(false);
                       }}
-                      className={isAllColors ? `aspect-[4/5] rounded-sm border-2 overflow-hidden bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground" : "border-transparent hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
+                      style={isAllColors ? { backgroundColor: "#eeeef0" } : undefined}
+                      className={isAllColors ? `aspect-[4/5] rounded-sm border-2 overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground" : "border-transparent hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
                         selected
                           ? "border-accent ring-2 ring-accent/40"
                           : "border-border hover:border-accent/40"
                       }`}
                     >
                       {isAllColors ? <img
-                        src={cut.thumbnail.url}
+                        src={ALL_COLORS_CUT_PREVIEWS[cut.cutKey]}
                         alt=""
-                        className="w-full h-full object-contain p-2 grayscale mix-blend-multiply"
+                        className="w-full h-full object-contain"
                         decoding="async"
                       /> : <div className="aspect-square overflow-hidden bg-oat">
                         <img

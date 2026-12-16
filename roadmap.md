@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Show all three All Colors cut previews in Chocolate on the reference's light-gray background; verified desktop and phone.
+- [x] Match the selected-cut heading to the other product pages: uppercase label, dash, and normally written selected name; verified desktop and phone.
+
 - [x] Match the All Colors cut choices to the reference with gray product tiles, selected name above, and Bikini selected by default; desktop/phone checks and six selection tests passed.
 
 - [x] Create matching six-color French Cut and Boy Short pack photos; verified all cut switches and return to Bikini on desktop and phone.
