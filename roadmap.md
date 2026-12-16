@@ -126,5 +126,4 @@
 - [x] Make page-to-page navigation feel instant (preload pages on hover/touch, cache product data)
 - [x] Re-check that every image and video is saved in public/images and public/videos with no broken links
 - [x] Packs cards are all exactly the same width and height
-- [x] Packs cards: Pre-Order Now adds the pack to the bag like the Shop page
-- [ ] Packs cannot be added to the bag until the 3-, 6-, 9- and 12-Pack exist as products in the Shopify store (store currently returns none)
+- [x] Packs cards: Pre-Order Now opens the pack page again (quick add to bag dropped)
