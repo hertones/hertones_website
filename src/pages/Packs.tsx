@@ -23,8 +23,8 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
   };
 
   return (
-    <article className="min-w-0 flex flex-col" aria-label={title}>
-      <Link to="/pack/$handle" params={{ handle: pack.handle }} aria-label={`Shop ${title}`} className="group relative block aspect-[3/4] overflow-hidden rounded-lg border border-border bg-sand/40 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4">
+    <article className="min-w-0 flex flex-col overflow-hidden rounded-xl border border-border bg-card" aria-label={title}>
+      <Link to="/pack/$handle" params={{ handle: pack.handle }} aria-label={`Shop ${title}`} className="group relative block aspect-square overflow-hidden bg-sand/40 focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2">
         <img src={pack.image} alt={title} width={640} height={800} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         {!allColors && ACTIVE_TONES.map((tone) => {
           const photo = previewPhoto(tone.key);
@@ -34,11 +34,11 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
           {allColors ? "Limited Time" : pack.badge}
         </span>
       </Link>
-      <div className="pt-4 flex flex-1 flex-col">
+      <div className="px-4 md:px-6 pt-4 pb-5 md:pb-6 flex flex-1 flex-col">
         <Link to="/pack/$handle" params={{ handle: pack.handle }} className="text-espresso hover:text-accent transition-colors">
           <h2 className="font-display text-sm md:text-base font-medium leading-snug">{title}</h2>
         </Link>
-        <p className="font-body text-sm text-muted-foreground">{pack.price}</p>
+        <p className="mt-1 font-body text-sm text-muted-foreground">{pack.price}</p>
         {!allColors && (
           <div className="mt-4">
             <p className="font-body text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2.5">
