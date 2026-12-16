@@ -52,7 +52,7 @@ export const PACKS: Pack[] = [
     handle: "3-pack",
     name: "3-Pack",
     badge: "17% Off",
-    title: "3 PACK ALL COTTON SHAPES",
+    title: "3 PACK COTTON ESSENTIALS",
     price: "$42",
     image: "/images/pack-3.webp",
     description:
