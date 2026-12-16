@@ -64,7 +64,7 @@ export const PACKS: Pack[] = [
     name: "6-Pack",
     badge: "25% Off",
     title: "6 PACK ALL COLORS",
-    price: "$76",
+    price: "$61",
     image: "/images/pack-6.webp",
     description:
       "Six tones, one fit that disappears under everything. Six everyday pairs in your chosen cut — Bikini, French Cut, or Boy Short — with bundle pricing and free shipping, while it lasts.",
