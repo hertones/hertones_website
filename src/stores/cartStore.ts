@@ -9,6 +9,7 @@ import {
   removeLineFromShopifyCart,
   fetchCart,
 } from '@/lib/shopify';
+import { isLocalBagItem } from '@/lib/localBag';
 
 export type { CartItem, ShopifyProduct };
 
@@ -22,6 +23,7 @@ interface CartStore {
   updateQuantity: (variantId: string, quantity: number) => Promise<void>;
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
+  dropStoreLines: () => void;
   syncCart: () => Promise<void>;
   getCheckoutUrl: () => string | null;
 }
@@ -36,8 +38,18 @@ export const useCartStore = create<CartStore>()(
       isSyncing: false,
 
       addItem: async (item) => {
-        const { items, cartId, clearCart } = get();
+        const { items, cartId, dropStoreLines } = get();
         const existingItem = items.find(i => i.variantId === item.variantId);
+
+        // Lines without a store listing stay in the browser's bag only.
+        if (isLocalBagItem(item.variantId)) {
+          set({
+            items: existingItem
+              ? items.map(i => i.variantId === item.variantId ? { ...i, quantity: i.quantity + item.quantity } : i)
+              : [...items, { ...item, lineId: null }],
+          });
+          return;
+        }
 
         set({ isLoading: true });
         try {
@@ -47,7 +59,7 @@ export const useCartStore = create<CartStore>()(
               set({
                 cartId: result.cartId,
                 checkoutUrl: result.checkoutUrl,
-                items: [{ ...item, lineId: result.lineId }],
+                items: [...get().items.filter(i => isLocalBagItem(i.variantId)), { ...item, lineId: result.lineId }],
               });
             }
           } else if (existingItem) {
@@ -57,14 +69,14 @@ export const useCartStore = create<CartStore>()(
             if (result.success) {
               set({ items: get().items.map(i => i.variantId === item.variantId ? { ...i, quantity: newQuantity } : i) });
             } else if (result.cartNotFound) {
-              clearCart();
+              dropStoreLines();
             }
           } else {
             const result = await addLineToShopifyCart(cartId, { ...item, lineId: null });
             if (result.success) {
               set({ items: [...get().items, { ...item, lineId: result.lineId ?? null }] });
             } else if (result.cartNotFound) {
-              clearCart();
+              dropStoreLines();
             }
           }
         } catch (error) {
@@ -79,8 +91,12 @@ export const useCartStore = create<CartStore>()(
           await get().removeItem(variantId);
           return;
         }
-        const { items, cartId, clearCart } = get();
+        const { items, cartId, dropStoreLines } = get();
         const item = items.find(i => i.variantId === variantId);
+        if (isLocalBagItem(variantId)) {
+          set({ items: items.map(i => i.variantId === variantId ? { ...i, quantity } : i) });
+          return;
+        }
         if (!item?.lineId || !cartId) return;
 
         set({ isLoading: true });
@@ -89,7 +105,7 @@ export const useCartStore = create<CartStore>()(
           if (result.success) {
             set({ items: get().items.map(i => i.variantId === variantId ? { ...i, quantity } : i) });
           } else if (result.cartNotFound) {
-            clearCart();
+            dropStoreLines();
           }
         } catch (error) {
           console.error('Failed to update quantity:', error);
@@ -99,8 +115,12 @@ export const useCartStore = create<CartStore>()(
       },
 
       removeItem: async (variantId) => {
-        const { items, cartId, clearCart } = get();
+        const { items, cartId, dropStoreLines } = get();
         const item = items.find(i => i.variantId === variantId);
+        if (isLocalBagItem(variantId)) {
+          set({ items: items.filter(i => i.variantId !== variantId) });
+          return;
+        }
         if (!item?.lineId || !cartId) return;
 
         set({ isLoading: true });
@@ -108,9 +128,9 @@ export const useCartStore = create<CartStore>()(
           const result = await removeLineFromShopifyCart(cartId, item.lineId);
           if (result.success) {
             const newItems = get().items.filter(i => i.variantId !== variantId);
-            newItems.length === 0 ? clearCart() : set({ items: newItems });
+            newItems.some(i => !isLocalBagItem(i.variantId)) ? set({ items: newItems }) : set({ items: newItems, cartId: null, checkoutUrl: null });
           } else if (result.cartNotFound) {
-            clearCart();
+            dropStoreLines();
           }
         } catch (error) {
           console.error('Failed to remove item:', error);
@@ -120,16 +140,18 @@ export const useCartStore = create<CartStore>()(
       },
 
       clearCart: () => set({ items: [], cartId: null, checkoutUrl: null }),
+      // The store bag is gone or empty: forget it but keep lines that never lived there.
+      dropStoreLines: () => set({ items: get().items.filter(i => isLocalBagItem(i.variantId)), cartId: null, checkoutUrl: null }),
       getCheckoutUrl: () => get().checkoutUrl,
 
       syncCart: async () => {
-        const { cartId, isSyncing, clearCart } = get();
+        const { cartId, isSyncing, dropStoreLines } = get();
         if (!cartId || isSyncing) return;
 
         set({ isSyncing: true });
         try {
           const cart = await fetchCart(cartId);
-          if (!cart || cart.totalQuantity === 0) clearCart();
+          if (!cart || cart.totalQuantity === 0) dropStoreLines();
         } catch (error) {
           console.error('Failed to sync cart:', error);
         } finally {

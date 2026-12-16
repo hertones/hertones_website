@@ -18,9 +18,10 @@ import ProductAccordion from "@/components/product/ProductAccordion";
 import FeaturedProducts from "@/components/product/FeaturedProducts";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
-import { getLocalImages, getCutKeyFromTitle } from "@/lib/productImages";
+import { getLocalImages, getCutKeyFromTitle, resolveProductImage } from "@/lib/productImages";
 import { ACTIVE_TONES, ACTIVE_TONE_KEYS, SHOPIFY_TONE_ALIAS, getTone, renameCut } from "@/lib/productCatalog";
 import { toast } from "sonner";
+import { buildLocalBagItem } from "@/lib/localBag";
 
 const TONE_COLORS: Record<string, string> = Object.fromEntries(
   ACTIVE_TONES.map((t) => [t.key, t.hex])
@@ -193,6 +194,21 @@ const ProductDetail = () => {
 
   const handleAddToCart = async () => {
     if (!selectedVariant || !product) return;
+    // This shade borrows another shade's store listing, so ordering through the
+    // store would add the wrong color. Keep the chosen shade in the bag instead.
+    if ((SHOPIFY_TONE_ALIAS[activeTone] || activeTone) !== activeTone) {
+      if (!selectedSize) return;
+      const title = `${getTone(activeTone)?.name ?? ""} ${renameCut(product.title)}`.trim();
+      await addItem(buildLocalBagItem({
+        handle: handle || product.handle,
+        title,
+        price: selectedVariant.price.amount,
+        image: resolveProductImage(title, handle || product.handle),
+        options: [{ name: "Size", value: selectedSize }],
+      }));
+      toast.success("Pre-Order Added to Bag", { description: title });
+      return;
+    }
     await addItem({
       product: { node: product },
       variantId: selectedVariant.id,

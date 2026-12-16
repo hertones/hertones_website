@@ -276,6 +276,8 @@ export interface CartItem {
   price: { amount: string; currencyCode: string };
   quantity: number;
   selectedOptions: Array<{ name: string; value: string }>;
+  /** Photo for a line that has no store listing yet (see localBag.ts). */
+  localImage?: { url: string; alt: string };
 }
 
 export async function createShopifyCart(item: CartItem) {

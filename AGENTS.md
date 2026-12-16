@@ -45,3 +45,5 @@
 - Packs listing photos all sit on the same flat backdrop (rgb 234,231,220, #EAE7DC), and the whole card uses that same color; the 6-Pack card uses public/images/packs/six-colors-card.webp so the shared pack-6 photo elsewhere stays untouched.
 - Preload routes on link intent and reuse Shopify catalog reads through the short browser cache in shopify.ts so page changes do not wait on repeat requests; never cache cart calls.
 - Card-level Pre-Order Now labels (Shop, Packs, Slip Dress) only navigate to the product page; ordering happens there after a size is chosen, never from a card.
+- Products without a store listing (packs, Slip Dress, shades aliased in SHOPIFY_TONE_ALIAS) add browser-only bag lines built by localBag.ts with the exact shown choices; the cart store never sends them to Shopify and checkout is blocked while any is in the bag, so a shopper cannot pay for a partial or wrong-shade order.
+- Your Bag renders names and choices through bagLineTitle/bagLineOptions so store lines use the site's shade and cut names.

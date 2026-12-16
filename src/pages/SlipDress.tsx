@@ -15,6 +15,7 @@ import FeaturedProducts from "@/components/product/FeaturedProducts";
 import { ChevronLeft, Heart, Layers, Sparkles, ShoppingBag, Loader2 } from "lucide-react";
 import { CHAMPAGNE_TONE, SLIP_DRESS } from "@/lib/productCatalog";
 import { toast } from "sonner";
+import { buildLocalBagItem } from "@/lib/localBag";
 
 const slipDressImages = [
   { url: "/images/models/tonya-slip-dress-fullbody-real.webp", alt: "Tonya Slip Dress — Full Body" },
@@ -46,9 +47,16 @@ const SlipDress = () => {
 
   const handleAddToCart = async () => {
     if (!product || !selectedVariant) {
-      toast("Pre-orders open soon", {
-        description: `${SLIP_DRESS.name} isn't available to pre-order just yet.`,
-      });
+      // No store listing yet: keep the exact choices in the bag.
+      if (!selectedSize) return;
+      await addItem(buildLocalBagItem({
+        handle: SLIP_DRESS.handle,
+        title: SLIP_DRESS.name,
+        price: SLIP_DRESS.price,
+        image: slipDressImages[0],
+        options: [{ name: "Color", value: tone.name }, { name: "Size", value: selectedSize }],
+      }));
+      toast.success("Pre-Order Added to Bag", { description: SLIP_DRESS.name });
       return;
     }
     await addItem({

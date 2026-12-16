@@ -21,6 +21,7 @@ import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
 import { toast } from "sonner";
+import { buildLocalBagItem } from "@/lib/localBag";
 
 const ALL_COLORS_CUT_PREVIEWS: Record<string, string> = {
   "brazilian-bikini": "/images/packs/chocolate-bikini-cut-preview.webp",
@@ -97,7 +98,23 @@ const PackDetail = () => {
           (o: any) => o.name === "Cut" && o.value === selectedCut.label
         )
       )?.node;
-      if (!product || !variant) {
+      if (!product) {
+        // No store listing for this pack yet: keep the exact choices in the bag.
+        await addItem(buildLocalBagItem({
+          handle: pack.handle,
+          title: pack.title,
+          price: pack.price,
+          image: { url: gallery[0].url, alt: gallery[0].alt },
+          options: [
+            { name: "Cut", value: isMixedShapePack ? null : selectedCut.label },
+            { name: "Tone", value: handle === "6-pack" ? "All Colors" : usesAllColorsLayout ? tone?.name : null },
+            { name: "Size", value: selectedSize },
+          ],
+        }));
+        toast.success("Pre-Order Added to Bag", { description: pack.title });
+        return;
+      }
+      if (!variant) {
         toast.error("Pack not available yet", {
           description: "This pack isn't quite ready for pre-order. Please check back soon.",
         });

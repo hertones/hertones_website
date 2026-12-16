@@ -4,6 +4,8 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { ShoppingBag, Minus, Plus, Trash2, ExternalLink, Loader2 } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { resolveProductImage } from "@/lib/productImages";
+import { bagLineOptions, bagLineTitle, isLocalBagItem } from "@/lib/localBag";
+import { toast } from "sonner";
 
 interface CartDrawerProps {
   variant?: "light" | "default";
@@ -18,6 +20,14 @@ const CartDrawer = ({ variant = "default" }: CartDrawerProps) => {
   useEffect(() => { if (isOpen) syncCart(); }, [isOpen, syncCart]);
 
   const handleCheckout = () => {
+    // Lines without a store listing cannot be paid for yet, and a partial
+    // checkout would silently leave them out.
+    if (items.some((item) => isLocalBagItem(item.variantId))) {
+      toast("Checkout isn't open yet", {
+        description: "Your bag is saved. Checkout opens when pre-orders go live.",
+      });
+      return;
+    }
     const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) {
       window.open(checkoutUrl, '_blank');
@@ -66,7 +76,7 @@ const CartDrawer = ({ variant = "default" }: CartDrawerProps) => {
                     <div className="w-16 h-20 bg-sand rounded overflow-hidden flex-shrink-0">
                       {(() => {
                         const shopifyImg = item.product.node.images?.edges?.[0]?.node;
-                        const img = resolveProductImage(
+                        const img = item.localImage ?? resolveProductImage(
                           item.product.node.title,
                           item.product.node.handle,
                           shopifyImg?.url,
@@ -76,8 +86,8 @@ const CartDrawer = ({ variant = "default" }: CartDrawerProps) => {
                       })()}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-display text-sm font-medium truncate">{item.product.node.title}</h4>
-                      <p className="text-xs text-muted-foreground font-body mt-0.5">{item.selectedOptions.map(o => o.value).join(' · ')}</p>
+                      <h4 className="font-display text-sm font-medium truncate">{bagLineTitle(item.product.node.title, item.product.node.handle)}</h4>
+                      <p className="text-xs text-muted-foreground font-body mt-0.5">{bagLineOptions(item.selectedOptions)}</p>
                       <p className="font-body text-sm font-medium mt-1">${parseFloat(item.price.amount).toFixed(2)}</p>
                       <div className="flex items-center gap-2 mt-2">
                         <button onClick={() => updateQuantity(item.variantId, item.quantity - 1)} className="h-6 w-6 rounded border border-border flex items-center justify-center hover:bg-sand transition-colors">

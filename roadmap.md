@@ -129,4 +129,5 @@
 - [x] Packs cards: Pre-Order Now opens the pack page again (quick add to bag dropped)
 - [x] Shop cards: Pre-Order Now opens the product page instead of adding to the bag
 - [x] Tested Pre-Order on all 18 underwear pages, Slip Dress and 4 packs
-- [ ] Waiting on owner: Shopify has no listings for the 4 packs, Slip Dress, or the Chocolate, Almond and Nude shades
+- [x] Pre-Order adds packs, Slip Dress and Chocolate/Almond/Nude shades to the bag without a store listing
+- [ ] Waiting on owner (later): a store with listings for packs, Slip Dress and Chocolate/Almond/Nude before checkout can open for them
