@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Change the selected pack title to “9 PACK FOUNDATION SET”.
-- [ ] Replace the 9-Pack photo; awaiting the user's image or identification of an existing site photo.
+- [x] Replace the 9-Pack photo with the 10-Pack's photo, keeping the 10-Pack unchanged.
 
 - [x] Rename the selected 6-Pack title without a hyphen and match the 3-Pack's uppercase font treatment.
 
