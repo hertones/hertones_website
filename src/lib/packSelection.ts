@@ -3,6 +3,11 @@ interface PackVariant {
   selectedOptions: { name: string; value: string }[];
 }
 
+/** Only All Colors starts with Bikini selected; other packs still require a choice. */
+export function getDefaultPackCutKey(handle?: string): string | null {
+  return handle === "6-pack" ? "brazilian-bikini" : null;
+}
+
 /** All Colors previews never select a single-tone order; cut and size must match. */
 export function matchesAllColorsSelection(variant: PackVariant, cut: string, size: string): boolean {
   if (!cut || !size || !variant.availableForSale) return false;

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Match the All Colors cut choices to the reference with gray product tiles, selected name above, and Bikini selected by default; desktop/phone checks and six selection tests passed.
+
 - [x] Create matching six-color French Cut and Boy Short pack photos; verified all cut switches and return to Bikini on desktop and phone.
 
 - [x] Revise the six-color bikini photo to a staggered, overlapping arrangement; verified gallery loading without cropping on desktop and phone.

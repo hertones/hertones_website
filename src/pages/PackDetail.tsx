@@ -14,7 +14,7 @@ import SizeChartDialog from "@/components/product/SizeChartDialog";
 import { OrganicCottonFeature } from "@/components/product/OrganicCottonFeature";
 import FeaturedProducts from "@/components/product/FeaturedProducts";
 import { getTone } from "@/lib/productCatalog";
-import { matchesAllColorsSelection } from "@/lib/packSelection";
+import { getDefaultPackCutKey, matchesAllColorsSelection } from "@/lib/packSelection";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
@@ -32,7 +32,9 @@ const ALL_COLORS_PHOTOS = {
 const PackDetail = () => {
   const { handle } = useParams({ strict: false }) as { handle?: string };
   const pack = getPackByHandle(handle);
-  const [selectedCut, setSelectedCut] = useState<PackCut | null>(null);
+  const [selectedCut, setSelectedCut] = useState<PackCut | null>(() =>
+    PACK_CUTS.find((cut) => cut.cutKey === getDefaultPackCutKey(handle)) ?? null
+  );
   const [cutError, setCutError] = useState(false);
   const [activeTone, setActiveTone] = useState("chocolate");
   const [selectedSize, setSelectedSize] = useState("");
@@ -155,7 +157,7 @@ const PackDetail = () => {
             {/* Cut selection */}
             <div className={isAllColors ? "mb-5" : undefined}>
               <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">
-                Choose Your Cut
+                {isAllColors ? <>Cut: <span className="text-foreground">{selectedCut?.label ?? "Bikini"}</span></> : "Choose Your Cut"}
               </h2>
               <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Choose your cut">
                 {PACK_CUTS.map((cut) => {
@@ -163,19 +165,26 @@ const PackDetail = () => {
                   return (
                     <button
                       key={cut.label}
+                      type="button"
                       role="radio"
+                      aria-label={cut.label}
                       aria-checked={selected}
                       onClick={() => {
                         setSelectedCut(cut);
                         setCutError(false);
                       }}
-                      className={isAllColors ? `min-h-11 px-2 rounded-sm border font-body text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground bg-foreground text-background" : "border-border text-foreground hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
+                      className={isAllColors ? `aspect-[4/5] rounded-sm border-2 overflow-hidden bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground" : "border-transparent hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
                         selected
                           ? "border-accent ring-2 ring-accent/40"
                           : "border-border hover:border-accent/40"
                       }`}
                     >
-                      {!isAllColors && <div className="aspect-square overflow-hidden bg-oat">
+                      {isAllColors ? <img
+                        src={cut.thumbnail.url}
+                        alt=""
+                        className="w-full h-full object-contain p-2 grayscale mix-blend-multiply"
+                        decoding="async"
+                      /> : <div className="aspect-square overflow-hidden bg-oat">
                         <img
                           src={cut.thumbnail.url}
                           alt={cut.thumbnail.alt}
@@ -184,13 +193,13 @@ const PackDetail = () => {
                           decoding="async"
                         />
                       </div>}
-                      <span
-                        className={isAllColors ? undefined : `py-2 font-body text-xs tracking-wide text-center ${
+                      {!isAllColors && <span
+                        className={`py-2 font-body text-xs tracking-wide text-center ${
                           selected ? "text-accent font-medium" : "text-foreground/80"
                         }`}
                       >
                         {cut.label}
-                      </span>
+                      </span>}
                     </button>
                   );
                 })}

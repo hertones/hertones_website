@@ -1,5 +1,13 @@
 import { expect, test } from "bun:test";
-import { matchesAllColorsSelection } from "../src/lib/packSelection";
+import { getDefaultPackCutKey, matchesAllColorsSelection } from "../src/lib/packSelection";
+
+test("All Colors defaults to Bikini", () => {
+  expect(getDefaultPackCutKey("6-pack")).toBe("brazilian-bikini");
+});
+test("other packs retain explicit cut selection", () => {
+  expect(getDefaultPackCutKey("3-pack")).toBeNull();
+  expect(getDefaultPackCutKey("12-pack")).toBeNull();
+});
 
 const variant = { availableForSale: true, selectedOptions: [{ name: "Cut", value: "French Cut" }, { name: "Size", value: "M" }] };
 test("All Colors pack requires a cut and a size", () => {

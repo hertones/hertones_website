@@ -18,6 +18,7 @@
 - Use ProductGalleryLayout and SideBySideGallery on every product detail page, including packs and slip dress, to keep the French Cut Chocolate layout consistent without altering product-specific shopping logic.
 - Use the opt-in fillSingleImage gallery presentation for the All Colors empty placeholder so it fills the gallery without altering other product photo strips.
 - Resolve All Colors gallery photos by the selected cut key so each cut shows its own six-tone pack image, independent of shopping variant matching.
+- Keep the All Colors default cut in packSelection.ts and render its selector thumbnails in grayscale, preserving original product media and Shopify option labels.
 - Use completeProductGallery to preserve real media and append clearly labeled local placeholders until a gallery has four photographs.
 - Serve Nude Boy Short model photos from public/images/models for compatibility with external Cloudflare hosting.
 - Use per-photo framing metadata in SideBySideGallery for uncropped photos so other gallery images retain their existing crop.
