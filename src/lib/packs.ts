@@ -76,8 +76,8 @@ export const PACKS: Pack[] = [
     badge: "25% Off",
     title: "9 PACK FOUNDATION SET",
     price: "$76",
-    image: "/images/pack-all3.webp",
-    description: "Seven everyday pairs in a considered mix of body-tone shades, all in your chosen cut and size. Soft, breathable cotton for your everyday rotation.",
+    image: "/images/packs/9-cotton-shapes-mixed.webp",
+    description: "Nine everyday pairs: three Bikinis, three French Cuts and three Boy Shorts, all in your chosen tone and size. Soft, breathable cotton for your everyday rotation.",
     shopifyHandle: "7-pack",
   },
   {
@@ -88,7 +88,7 @@ export const PACKS: Pack[] = [
     price: "$109",
     image: "/images/pack-all3.webp",
     description:
-      "Ten pairs in a considered mix of body-tone shades, every one in your chosen cut. The complete hertones drawer — our best value per pair.",
+      "Twelve everyday pairs: four Bikinis, four French Cuts and four Boy Shorts, all in your chosen tone and size. The complete hertones drawer — our best value per pair.",
     shopifyHandle: "10-pack",
   },
 ];

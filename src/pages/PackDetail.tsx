@@ -15,6 +15,7 @@ import { OrganicCottonFeature } from "@/components/product/OrganicCottonFeature"
 import FeaturedProducts from "@/components/product/FeaturedProducts";
 import { getTone } from "@/lib/productCatalog";
 import { getThreePackGallery } from "@/lib/threePackGallery";
+import { getMixedPackGallery } from "@/lib/mixedPackGallery";
 import { matchesCustomPackSelection, getDefaultPackCutKey, matchesAllColorsSelection } from "@/lib/packSelection";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
@@ -49,6 +50,7 @@ const PackDetail = () => {
   const [activeTone, setActiveTone] = useState("chocolate");
   const [selectedSize, setSelectedSize] = useState("");
   const usesAllColorsLayout = !!handle && ["3-pack", "6-pack", "9-pack", "12-pack"].includes(handle);
+  const isMixedShapePack = !!handle && ["3-pack", "9-pack", "12-pack"].includes(handle);
   const tone = getTone(activeTone);
   const addItem = useCartStore((state) => state.addItem);
   const isCartLoading = useCartStore((state) => state.isLoading);
@@ -79,6 +81,8 @@ const PackDetail = () => {
         framing: "full" as const,
       }]
     : handle === "3-pack" ? [getThreePackGallery(activeTone)]
+    : handle === "9-pack" ? [getMixedPackGallery(9, activeTone)]
+    : handle === "12-pack" ? [getMixedPackGallery(12, activeTone)]
     : usesAllColorsLayout ? [{ url: pack.image, alt: pack.title, framing: "full" as const }]
     : selectedCut ? getCutGallery(selectedCut) : [{ url: pack.image, alt: pack.title }];
 
@@ -169,7 +173,7 @@ const PackDetail = () => {
             </p>}
 
             {/* Cut selection */}
-            {handle !== "3-pack" && <div className={usesAllColorsLayout ? "mb-5" : undefined}>
+            {!isMixedShapePack && <div className={usesAllColorsLayout ? "mb-5" : undefined}>
               <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">
                 {usesAllColorsLayout ? <>Cut — <span className="normal-case tracking-normal">{selectedCut?.label ?? "Bikini"}</span></> : "Choose Your Cut"}
               </h2>
@@ -236,7 +240,7 @@ const PackDetail = () => {
                 onSizeChange={setSelectedSize}
                 showTones={handle !== "6-pack"}
               />
-              <p className="font-body text-xs text-muted-foreground mt-2">{handle === "6-pack" ? "All six tones are included. Choose one size for every pair." : handle === "3-pack" ? "Choose a tone and size for your pack." : "Choose a cut, tone and size for your pack."}</p>
+              <p className="font-body text-xs text-muted-foreground mt-2">{handle === "6-pack" ? "All six tones are included. Choose one size for every pair." : isMixedShapePack ? "Choose a tone and size for your pack." : "Choose a cut, tone and size for your pack."}</p>
             </>}
 
             {/* Pre-Order CTA */}
