@@ -76,7 +76,7 @@ export const PACKS: Pack[] = [
     badge: "25% Off",
     title: "9 PACK FOUNDATION SET",
     price: "$76",
-    image: "/images/packs/9-cotton-shapes-mixed.webp",
+    image: "/images/pack-all3.webp",
     description: "Nine everyday pairs: three Bikinis, three French Cuts and three Boy Shorts, all in your chosen tone and size. Soft, breathable cotton for your everyday rotation.",
     shopifyHandle: "7-pack",
   },

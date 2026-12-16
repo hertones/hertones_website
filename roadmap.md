@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Restore the 9-Pack homepage card photo from before the mixed-color replacement.
+- [x] Recompose 9-Pack and 12-Pack galleries to the 3-Pack's wide proportions, preserving all pairs and tone changes.
 - [x] Create a separate nine-pair image with mixed site tones and shapes for the 9-Pack homepage card.
 - [x] Match the 9-Pack and 12-Pack to the 3-Pack page, with tone and size only and exact-count tone-changing galleries; checked all six tones on desktop and phone.
 - [x] Change the Full Kit page address and storefront links to /pack/12-pack; redirect /pack/10-pack without changing its price or selections.
