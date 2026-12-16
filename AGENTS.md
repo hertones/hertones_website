@@ -38,3 +38,4 @@
 - Prioritize the construction animation's requested frame and draw it after decode even when scrolling has stopped; keep one scheduled scroll render and do not restart preloading on the first frame.
 - While a construction frame decodes, show the nearest loaded frame and warm adjacent frames; reset canceled render handles so remounts cannot lock scrolling.
 - Reuse frenchCutChocolateMedia for the reviews French Cut photo/video and current Foundation media for the other two cuts; use matching studio product thumbnails to avoid obsolete shade imagery.
+- Keep Packs listing cards image-first in the Shop style; tone previews reuse existing pack galleries without changing ordering state.

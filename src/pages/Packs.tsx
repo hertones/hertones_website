@@ -1,22 +1,71 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { PACKS } from "@/lib/packs";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { PACKS, type Pack } from "@/lib/packs";
+import { ACTIVE_TONES } from "@/lib/productCatalog";
+import { getThreePackGallery } from "@/lib/threePackGallery";
+import { getMixedPackGallery } from "@/lib/mixedPackGallery";
+
+const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
+  const [selectedTone, setSelectedTone] = useState<string | null>(null);
+  const [hoveredTone, setHoveredTone] = useState<string | null>(null);
+  const previewTone = hoveredTone ?? selectedTone;
+  const allColors = pack.handle === "6-pack";
+  const title = pack.title;
+  const previewPhoto = (tone: string) => pack.handle === "3-pack"
+    ? getThreePackGallery(tone)
+    : getMixedPackGallery(pack.handle === "9-pack" ? 9 : 12, tone);
+
+  return (
+    <article className="min-w-0 flex flex-col" aria-label={title}>
+      <Link to="/pack/$handle" params={{ handle: pack.handle }} aria-label={`Shop ${title}`} className="group relative block aspect-[3/4] overflow-hidden rounded-lg border border-border bg-sand/40 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4">
+        <img src={pack.image} alt={title} width={640} height={800} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        {!allColors && ACTIVE_TONES.map((tone) => {
+          const photo = previewPhoto(tone.key);
+          return <img key={tone.key} src={photo.url} alt={photo.alt} width={1536} height={1024} loading="lazy" decoding="async" aria-hidden="true" className={`absolute inset-0 size-full bg-card object-contain transition-transform duration-700 group-hover:scale-105 ${previewTone === tone.key ? "visible" : "invisible"}`} />;
+        })}
+        <span className="absolute top-3 left-3 rounded-full bg-background/95 px-3 py-1.5 font-body text-[10px] uppercase tracking-[0.12em] text-accent">
+          {allColors ? "Limited Time" : pack.badge}
+        </span>
+      </Link>
+      <div className="pt-4 flex flex-1 flex-col">
+        <Link to="/pack/$handle" params={{ handle: pack.handle }} className="text-espresso hover:text-accent transition-colors">
+          <h2 className="font-display text-sm md:text-base font-medium leading-snug min-h-[2.75rem]">{title}</h2>
+        </Link>
+        <p className="font-body text-sm text-muted-foreground mt-1">{pack.price}</p>
+        <div className="mt-4">
+          <p className="font-body text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2.5">
+            {allColors ? "All six tones included" : previewTone ? ACTIVE_TONES.find((tone) => tone.key === previewTone)?.name : "Cotton essentials"}
+          </p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={allColors ? "Included tones" : "Preview pack tone"}>
+            {ACTIVE_TONES.map((tone) => allColors ? (
+              <span key={tone.key} title={tone.name} role="img" aria-label={tone.name} className="size-6 rounded-full border border-border" style={{ backgroundColor: tone.hex }} />
+            ) : (
+              <button key={tone.key} type="button" aria-label={`Preview ${tone.name}`} aria-pressed={selectedTone === tone.key} onMouseEnter={() => setHoveredTone(tone.key)} onMouseLeave={() => setHoveredTone(null)} onFocus={() => setHoveredTone(tone.key)} onBlur={() => setHoveredTone(null)} onClick={() => setSelectedTone(tone.key)} className={`size-6 rounded-full border border-border outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent ${previewTone === tone.key ? "outline-1 outline-espresso" : ""}`} style={{ backgroundColor: tone.hex }} />
+            ))}
+          </div>
+        </div>
+        <Link to="/pack/$handle" params={{ handle: pack.handle }} className="mt-4 self-start font-body text-xs text-foreground underline underline-offset-4 hover:text-accent transition-colors">
+          {allColors ? "Choose Your Cut" : "Shop Pack"}
+        </Link>
+      </div>
+    </article>
+  );
+};
 
 const Packs = () => {
-  const { ref, isVisible } = useScrollReveal();
-
   return (
     <div className="min-h-screen bg-ivory">
       <AnnouncementBar />
       <Navigation />
 
-      <section ref={ref} className="pt-10 pb-14 md:py-16 px-6">
-        <div className="max-w-6xl mx-auto">
+      <section className="pt-10 pb-14 md:py-16 px-4 md:px-6">
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
-            <h1 className="font-display text-3xl md:text-5xl font-semibold text-espresso tracking-tight mb-3">
+            <p className="text-xs tracking-[0.25em] uppercase text-accent font-body mb-3">Everyday Essentials</p>
+            <h1 className="font-display text-3xl md:text-5xl font-medium text-espresso tracking-tight mb-3">
               Packs
             </h1>
             <p className="font-body text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
@@ -24,98 +73,8 @@ const Packs = () => {
             </p>
           </div>
 
-          {/* Mobile: horizontal scroll */}
-          <div className="md:hidden -mx-6 pl-4 pr-6 overflow-x-auto scrollbar-hide">
-            <div className="flex gap-4" style={{ width: "max-content" }}>
-              {PACKS.map((pack, i) => (
-                <Link
-                  key={pack.handle}
-                  to="/pack/$handle"
-                  params={{ handle: pack.handle }}
-                  className={`w-[300px] shrink-0 rounded-lg border border-border bg-ivory overflow-hidden flex flex-col transition-all duration-800 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-                  style={{ transitionDelay: `${i * 120 + 200}ms` }}
-                >
-                  <div className="flex items-center justify-between px-5 pt-5 pb-3">
-                    <h2 className="font-display text-xl font-semibold text-espresso tracking-tight">
-                      {pack.name}
-                    </h2>
-                    <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
-                      {pack.badge}
-                    </span>
-                  </div>
-                  <div className="aspect-square overflow-hidden mx-3 rounded-md">
-                    <img
-                      src={pack.image}
-                      alt={pack.title}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                      width={640}
-                      height={800}
-                    />
-                  </div>
-                  <div className="px-5 pt-4 pb-3">
-                    <div className="flex items-center justify-between mb-3">
-                      <p className="font-body text-xs uppercase tracking-[0.1em] text-foreground font-medium">
-                        {pack.title}
-                      </p>
-                      <p className="font-display text-base font-medium text-espresso">
-                        {pack.price}
-                      </p>
-                    </div>
-                    <span className="block w-full h-11 leading-[2.75rem] text-center bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm font-medium">
-                      Choose Your Cut
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Desktop: grid */}
-          <div className="hidden md:grid md:grid-cols-3 gap-4">
-            {PACKS.map((pack, i) => (
-              <Link
-                key={pack.handle}
-                to="/pack/$handle"
-                params={{ handle: pack.handle }}
-                className={`rounded-lg border border-border bg-ivory overflow-hidden flex flex-col transition-all duration-800 hover:border-accent/40 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
-                style={{ transitionDelay: `${i * 120 + 200}ms` }}
-              >
-                <div className="flex items-center justify-between px-5 pt-5 pb-3">
-                  <h2 className="font-display text-xl font-semibold text-espresso tracking-tight">
-                    {pack.name}
-                  </h2>
-                  <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
-                    {pack.badge}
-                  </span>
-                </div>
-                <div className="aspect-[3/4] overflow-hidden mx-3 rounded-md">
-                  <img
-                    src={pack.image}
-                    alt={pack.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    width={640}
-                    height={800}
-                  />
-                </div>
-                <div className="px-5 pt-4 pb-3">
-                  <div className="flex items-center justify-between mb-3">
-                    <p className="font-body text-xs uppercase tracking-[0.1em] text-foreground font-medium">
-                      {pack.title}
-                    </p>
-                    <p className="font-display text-base font-medium text-espresso">
-                      {pack.price}
-                    </p>
-                  </div>
-                  <span className="block w-full h-11 leading-[2.75rem] text-center bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm font-medium hover:bg-accent/30 transition-colors">
-                    Choose Your Cut
-                  </span>
-                </div>
-              </Link>
-            ))}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
+            {PACKS.map((pack, index) => <PackListingCard key={pack.handle} pack={pack} index={index} />)}
           </div>
         </div>
       </section>
