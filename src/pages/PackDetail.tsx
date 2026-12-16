@@ -14,6 +14,7 @@ import SizeChartDialog from "@/components/product/SizeChartDialog";
 import { OrganicCottonFeature } from "@/components/product/OrganicCottonFeature";
 import FeaturedProducts from "@/components/product/FeaturedProducts";
 import { getTone } from "@/lib/productCatalog";
+import { getThreePackGallery } from "@/lib/threePackGallery";
 import { matchesCustomPackSelection, getDefaultPackCutKey, matchesAllColorsSelection } from "@/lib/packSelection";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
@@ -77,6 +78,7 @@ const PackDetail = () => {
         alt: `Six cotton ${cutPhoto.name} side by side in Espresso, Chocolate, Mocha, Almond, Caramel and Nude`,
         framing: "full" as const,
       }]
+    : handle === "3-pack" ? [getThreePackGallery(activeTone)]
     : usesAllColorsLayout ? [{ url: pack.image, alt: pack.title, framing: "full" as const }]
     : selectedCut ? getCutGallery(selectedCut) : [{ url: pack.image, alt: pack.title }];
 

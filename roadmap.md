@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Rename the selected 6-Pack title without a hyphen and match the 3-Pack's uppercase font treatment.
+
+- [x] Show a full-size diagonal Bikini, French Cut and Boy Short photo on the 3-Pack page.
+- [x] Change all three gallery garments to the clicked tone on the 3-Pack page.
+
 - [x] Remove the cut heading and choices from the 3-Pack page, retaining tone and size options.
 
 - [x] Correct the 3-Pack name to “3 PACK ALL COTTON SHAPES”.
