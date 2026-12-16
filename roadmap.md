@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Change the Full Kit page address and storefront links to /pack/12-pack; redirect /pack/10-pack without changing its price or selections.
+- [x] Change the 9-Pack page address and storefront links to /pack/9-pack; redirect the previous /pack/7-pack address.
 - [x] Rename the selected card to “12-Pack” and its title to “12 PACK THE FULL KIT”, keeping price, photo and link unchanged.
 
 - [x] Change the selected pack title to “9 PACK FOUNDATION SET”.

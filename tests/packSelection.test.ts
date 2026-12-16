@@ -5,10 +5,10 @@ test("All Colors defaults to Bikini", () => {
   expect(getDefaultPackCutKey("6-pack")).toBe("brazilian-bikini");
 });
 test("matching pack pages default to Bikini", () => {
-  for (const handle of ["3-pack", "7-pack", "10-pack"]) {
+  for (const handle of ["3-pack", "9-pack", "12-pack"]) {
     expect(getDefaultPackCutKey(handle)).toBe("brazilian-bikini");
   }
-  expect(getDefaultPackCutKey("12-pack")).toBeNull();
+  expect(getDefaultPackCutKey("unknown-pack")).toBeNull();
 });
 
 const variant = { availableForSale: true, selectedOptions: [{ name: "Cut", value: "French Cut" }, { name: "Size", value: "M" }] };

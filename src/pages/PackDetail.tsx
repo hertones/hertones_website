@@ -48,7 +48,7 @@ const PackDetail = () => {
   const [cutError, setCutError] = useState(false);
   const [activeTone, setActiveTone] = useState("chocolate");
   const [selectedSize, setSelectedSize] = useState("");
-  const usesAllColorsLayout = !!handle && ["3-pack", "6-pack", "7-pack", "10-pack"].includes(handle);
+  const usesAllColorsLayout = !!handle && ["3-pack", "6-pack", "9-pack", "12-pack"].includes(handle);
   const tone = getTone(activeTone);
   const addItem = useCartStore((state) => state.addItem);
   const isCartLoading = useCartStore((state) => state.isLoading);

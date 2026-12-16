@@ -5,7 +5,7 @@ interface PackVariant {
 
 /** Matching pack pages start with Bikini selected. */
 export function getDefaultPackCutKey(handle?: string): string | null {
-  return handle && ["3-pack", "6-pack", "7-pack", "10-pack"].includes(handle) ? "brazilian-bikini" : null;
+  return handle && ["3-pack", "6-pack", "9-pack", "12-pack"].includes(handle) ? "brazilian-bikini" : null;
 }
 
 /** All Colors previews never select a single-tone order; cut and size must match. */

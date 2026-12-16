@@ -1,7 +1,7 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Link } from "@tanstack/react-router";
 import { PACKS } from "@/lib/packs";
-const packs = PACKS.filter((pack) => ["3-pack", "7-pack", "10-pack"].includes(pack.handle));
+const packs = PACKS.filter((pack) => ["3-pack", "9-pack", "12-pack"].includes(pack.handle));
 
 const PackOptions = () => {
   const { ref, isVisible } = useScrollReveal();

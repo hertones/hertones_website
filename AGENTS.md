@@ -28,6 +28,7 @@
 
 - Resolve homepage pack cards from PACKS and link to /pack/$handle so names, prices, photos, and destinations stay consistent.
 - Keep each pack Shopify handle separate from other pack counts; never order a different count as a fallback.
+- Keep public pack handles independent of Shopify lookup handles; redirect retired public URLs so address corrections preserve shopping behavior.
 
 - Custom pack variants match the displayed Cut, Size, and Tone exactly so choosing a shade cannot order a different one.
 - Resolve the 3-Pack diagonal gallery through threePackGallery.ts using the selected tone, with local public/images/packs media, so all three shapes change together without altering other packs.

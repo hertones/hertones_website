@@ -71,7 +71,7 @@ export const PACKS: Pack[] = [
     shopifyHandle: "6-pack",
   },
   {
-    handle: "7-pack",
+    handle: "9-pack",
     name: "9-Pack",
     badge: "25% Off",
     title: "9 PACK FOUNDATION SET",
@@ -81,7 +81,7 @@ export const PACKS: Pack[] = [
     shopifyHandle: "7-pack",
   },
   {
-    handle: "10-pack",
+    handle: "12-pack",
     name: "12-Pack",
     badge: "Best Value",
     title: "12 PACK THE FULL KIT",
@@ -95,13 +95,6 @@ export const PACKS: Pack[] = [
 
 export function getPackByHandle(handle?: string | null): Pack | null {
   if (!handle) return null;
-  // Preserve previously published 12-Pack links without ordering a different count.
-  if (handle === "12-pack") return {
-    handle: "12-pack", name: "12-Pack", badge: "Best Value",
-    title: "12 Pack The Full Kit", price: "$168", image: "/images/pack-all3.webp",
-    description: "Twelve pairs across the full tone spectrum, every one in your chosen cut. The complete hertones drawer — our best value per pair.",
-    shopifyHandle: "12-pack",
-  };
   return PACKS.find((p) => p.handle === handle) || null;
 }
 
