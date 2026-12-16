@@ -182,7 +182,6 @@ const PackDetail = () => {
                         setSelectedCut(cut);
                         setCutError(false);
                       }}
-                      style={isAllColors ? { backgroundColor: "#eeeef0" } : undefined}
                       className={isAllColors ? `aspect-[4/5] rounded-sm border-2 overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground" : "border-transparent hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
                         selected
                           ? "border-accent ring-2 ring-accent/40"

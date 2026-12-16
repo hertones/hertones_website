@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Remove background colors from the three All Colors cut choices; verified desktop and phone.
+
 - [x] Show all three All Colors cut previews in Chocolate on the reference's light-gray background; verified desktop and phone.
 - [x] Match the selected-cut heading to the other product pages: uppercase label, dash, and normally written selected name; verified desktop and phone.
 
