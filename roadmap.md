@@ -128,3 +128,5 @@
 - [x] Packs cards are all exactly the same width and height
 - [x] Packs cards: Pre-Order Now opens the pack page again (quick add to bag dropped)
 - [x] Shop cards: Pre-Order Now opens the product page instead of adding to the bag
+- [x] Tested Pre-Order on all 18 underwear pages, Slip Dress and 4 packs
+- [ ] Waiting on owner: Shopify has no listings for the 4 packs, Slip Dress, or the Chocolate, Almond and Nude shades
