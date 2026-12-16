@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { getDefaultPackCutKey, matchesAllColorsSelection, matchesCustomPackSelection } from "../src/lib/packSelection";
+import { getDefaultPackCutKey, matchesAllColorsSelection, matchesCustomPackSelection, pickQuickOrderPackVariant } from "../src/lib/packSelection";
 
 test("All Colors defaults to Bikini", () => {
   expect(getDefaultPackCutKey("6-pack")).toBe("brazilian-bikini");
@@ -39,4 +39,21 @@ test("custom packs require the selected cut, size, and one tone", () => {
   expect(matchesCustomPackSelection(custom, "French Cut", "M", "Nude")).toBe(false);
   expect(matchesCustomPackSelection(variant, "French Cut", "M", "Chocolate")).toBe(false);
   expect(matchesCustomPackSelection({ ...custom, availableForSale: false }, "French Cut", "M", "Chocolate")).toBe(false);
+});
+
+const quick = (tone: string | null, size: string, availableForSale = true) => ({
+  availableForSale,
+  selectedOptions: [{ name: "Size", value: size }, ...(tone ? [{ name: "Tone", value: tone }] : [])],
+});
+test("card pre-order takes the first available variant in the shown shade", () => {
+  const variants = [quick("Mocha", "XS"), quick("Chocolate", "XS", false), quick("Chocolate", "S"), quick("Chocolate", "M")];
+  expect(pickQuickOrderPackVariant(variants, "Chocolate")).toBe(variants[2]!);
+});
+test("card pre-order never orders a different shade", () => {
+  expect(pickQuickOrderPackVariant([quick("Mocha", "S")], "Chocolate")).toBeNull();
+});
+test("All Colors card pre-order never orders a single-shade pack", () => {
+  expect(pickQuickOrderPackVariant([quick("Chocolate", "S")], null)).toBeNull();
+  const all = quick("All Colors", "S");
+  expect(pickQuickOrderPackVariant([quick("Chocolate", "S"), all], null)).toBe(all);
 });
