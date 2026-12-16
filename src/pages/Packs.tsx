@@ -8,8 +8,10 @@ import { ACTIVE_TONES } from "@/lib/productCatalog";
 import { getThreePackGallery } from "@/lib/threePackGallery";
 import { getMixedPackGallery } from "@/lib/mixedPackGallery";
 
+const DEFAULT_PACK_TONE = "chocolate";
+
 const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
-  const [selectedTone, setSelectedTone] = useState<string | null>(null);
+  const [selectedTone, setSelectedTone] = useState<string | null>(pack.handle === "6-pack" ? null : DEFAULT_PACK_TONE);
   const [hoveredTone, setHoveredTone] = useState<string | null>(null);
   const previewTone = hoveredTone ?? selectedTone;
   const allColors = pack.handle === "6-pack";
@@ -28,7 +30,7 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
         <img src={pack.image} alt={title} width={640} height={800} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         {!allColors && ACTIVE_TONES.map((tone) => {
           const photo = previewPhoto(tone.key);
-          return <img key={tone.key} src={photo.url} alt={photo.alt} width={1200} height={1600} loading="lazy" decoding="async" aria-hidden="true" className={`absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105 ${previewTone === tone.key ? "visible" : "invisible"}`} />;
+          return <img key={tone.key} src={photo.url} alt={photo.alt} width={1200} height={1600} loading={index === 0 && tone.key === DEFAULT_PACK_TONE ? "eager" : "lazy"} decoding="async" aria-hidden="true" className={`absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105 ${previewTone === tone.key ? "visible" : "invisible"}`} />;
         })}
         <span className="absolute top-3 left-3 rounded-full bg-background/95 px-3 py-1.5 font-body text-[10px] uppercase tracking-[0.12em] text-accent">
           {allColors ? "Limited Time" : pack.badge}
