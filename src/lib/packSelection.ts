@@ -3,9 +3,9 @@ interface PackVariant {
   selectedOptions: { name: string; value: string }[];
 }
 
-/** Only All Colors starts with Bikini selected; other packs still require a choice. */
+/** Matching pack pages start with Bikini selected. */
 export function getDefaultPackCutKey(handle?: string): string | null {
-  return handle === "6-pack" ? "brazilian-bikini" : null;
+  return handle && ["3-pack", "6-pack", "7-pack", "10-pack"].includes(handle) ? "brazilian-bikini" : null;
 }
 
 /** All Colors previews never select a single-tone order; cut and size must match. */
@@ -15,4 +15,12 @@ export function matchesAllColorsSelection(variant: PackVariant, cut: string, siz
   return option("Cut") === cut && option("Size") === size &&
     variant.selectedOptions.every((item) => ["Cut", "Size"].includes(item.name) ||
       (["Tone", "Color", "Colour"].includes(item.name) && item.value.toLowerCase() === "all colors"));
+}
+
+/** A custom pack orders only the exact displayed cut, tone, and size. */
+export function matchesCustomPackSelection(variant: PackVariant, cut: string, size: string, tone: string): boolean {
+  if (!cut || !size || !tone || !variant.availableForSale) return false;
+  const option = (name: string) => variant.selectedOptions.find((item) => item.name === name)?.value;
+  return option("Cut") === cut && option("Size") === size &&
+    (option("Tone") ?? option("Color") ?? option("Colour")) === tone;
 }

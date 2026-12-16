@@ -71,20 +71,37 @@ export const PACKS: Pack[] = [
     shopifyHandle: "6-pack",
   },
   {
-    handle: "12-pack",
-    name: "12-Pack",
+    handle: "7-pack",
+    name: "7-Pack",
+    badge: "25% Off",
+    title: "7 Pack Foundation Set",
+    price: "$76",
+    image: "/images/pack-7.webp",
+    description: "Seven everyday pairs in a considered mix of body-tone shades, all in your chosen cut and size. Soft, breathable cotton for your everyday rotation.",
+    shopifyHandle: "7-pack",
+  },
+  {
+    handle: "10-pack",
+    name: "10-Pack",
     badge: "Best Value",
-    title: "12 Pack The Full Kit",
-    price: "$168",
+    title: "10 Pack The Full Kit",
+    price: "$109",
     image: "/images/pack-all3.webp",
     description:
-      "Twelve pairs across the full tone spectrum, every one in your chosen cut. The complete hertones drawer — our best value per pair.",
-    shopifyHandle: "12-pack",
+      "Ten pairs in a considered mix of body-tone shades, every one in your chosen cut. The complete hertones drawer — our best value per pair.",
+    shopifyHandle: "10-pack",
   },
 ];
 
 export function getPackByHandle(handle?: string | null): Pack | null {
   if (!handle) return null;
+  // Preserve previously published 12-Pack links without ordering a different count.
+  if (handle === "12-pack") return {
+    handle: "12-pack", name: "12-Pack", badge: "Best Value",
+    title: "12 Pack The Full Kit", price: "$168", image: "/images/pack-all3.webp",
+    description: "Twelve pairs across the full tone spectrum, every one in your chosen cut. The complete hertones drawer — our best value per pair.",
+    shopifyHandle: "12-pack",
+  };
   return PACKS.find((p) => p.handle === handle) || null;
 }
 

@@ -14,7 +14,7 @@ import SizeChartDialog from "@/components/product/SizeChartDialog";
 import { OrganicCottonFeature } from "@/components/product/OrganicCottonFeature";
 import FeaturedProducts from "@/components/product/FeaturedProducts";
 import { getTone } from "@/lib/productCatalog";
-import { getDefaultPackCutKey, matchesAllColorsSelection } from "@/lib/packSelection";
+import { matchesCustomPackSelection, getDefaultPackCutKey, matchesAllColorsSelection } from "@/lib/packSelection";
 import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
@@ -47,7 +47,7 @@ const PackDetail = () => {
   const [cutError, setCutError] = useState(false);
   const [activeTone, setActiveTone] = useState("chocolate");
   const [selectedSize, setSelectedSize] = useState("");
-  const isAllColors = handle === "6-pack";
+  const usesAllColorsLayout = !!handle && ["3-pack", "6-pack", "7-pack", "10-pack"].includes(handle);
   const tone = getTone(activeTone);
   const addItem = useCartStore((state) => state.addItem);
   const isCartLoading = useCartStore((state) => state.isLoading);
@@ -71,12 +71,13 @@ const PackDetail = () => {
   }
 
   const cutPhoto = ALL_COLORS_PHOTOS[(selectedCut?.cutKey || "brazilian-bikini") as keyof typeof ALL_COLORS_PHOTOS];
-  const gallery = isAllColors
+  const gallery = handle === "6-pack"
     ? [{
         url: cutPhoto.url,
         alt: `Six cotton ${cutPhoto.name} side by side in Espresso, Chocolate, Mocha, Almond, Caramel and Nude`,
         framing: "full" as const,
       }]
+    : usesAllColorsLayout ? [{ url: pack.image, alt: pack.title, framing: "full" as const }]
     : selectedCut ? getCutGallery(selectedCut) : [{ url: pack.image, alt: pack.title }];
 
   const handleAddToCart = async () => {
@@ -84,11 +85,13 @@ const PackDetail = () => {
       setCutError(true);
       return;
     }
-    if (isAllColors && !selectedSize) return;
+    if (usesAllColorsLayout && !selectedSize) return;
     try {
       const product = await fetchProductByHandle(pack.shopifyHandle);
-      const variant = product?.variants?.edges?.find((v: any) => isAllColors
-        ? matchesAllColorsSelection(v.node, selectedCut.label, selectedSize)
+      const variant = product?.variants?.edges?.find((v: any) => usesAllColorsLayout
+        ? handle === "6-pack"
+          ? matchesAllColorsSelection(v.node, selectedCut.label, selectedSize)
+          : matchesCustomPackSelection(v.node, selectedCut.label, selectedSize, tone?.name ?? "")
         :
         v.node.selectedOptions.some(
           (o: any) => o.name === "Cut" && o.value === selectedCut.label
@@ -119,7 +122,7 @@ const PackDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-ivory transition-colors duration-500" style={isAllColors ? { backgroundColor: tone?.bgTint } : undefined}>
+    <div className="min-h-screen bg-ivory transition-colors duration-500" style={usesAllColorsLayout ? { backgroundColor: tone?.bgTint } : undefined}>
       <AnnouncementBar />
       <Navigation />
 
@@ -140,33 +143,33 @@ const PackDetail = () => {
             <h1 className="font-display text-2xl font-medium text-espresso">
               {pack.title}
             </h1>
-            {!isAllColors && <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
+            {!usesAllColorsLayout && <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
               {pack.badge}
             </span>}
           </div>
           <p className="font-display text-lg text-espresso">{pack.price}</p>
         </div>
 
-        <ProductGalleryLayout images={isAllColors ? gallery : completeProductGallery(gallery, pack.title)} fillSingleImage={isAllColors}>
+        <ProductGalleryLayout images={usesAllColorsLayout ? gallery : completeProductGallery(gallery, pack.title)} fillSingleImage={usesAllColorsLayout}>
             {/* Desktop: title + price */}
             <div className="hidden lg:flex items-center gap-3 mb-2">
               <h1 className="font-display text-3xl lg:text-4xl font-medium text-espresso">
                 {pack.title}
               </h1>
-              {!isAllColors && <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
+              {!usesAllColorsLayout && <span className="text-[10px] tracking-[0.15em] uppercase font-body border border-border rounded-full px-3 py-1 text-muted-foreground">
                 {pack.badge}
               </span>}
             </div>
             <p className="hidden lg:block font-display text-xl text-espresso mb-5">{pack.price}</p>
 
-            {!isAllColors && <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">
+            {!usesAllColorsLayout && <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6">
               {pack.description}
             </p>}
 
             {/* Cut selection */}
-            <div className={isAllColors ? "mb-5" : undefined}>
+            <div className={usesAllColorsLayout ? "mb-5" : undefined}>
               <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">
-                {isAllColors ? <>Cut — <span className="normal-case tracking-normal">{selectedCut?.label ?? "Bikini"}</span></> : "Choose Your Cut"}
+                {usesAllColorsLayout ? <>Cut — <span className="normal-case tracking-normal">{selectedCut?.label ?? "Bikini"}</span></> : "Choose Your Cut"}
               </h2>
               <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Choose your cut">
                 {PACK_CUTS.map((cut) => {
@@ -182,13 +185,13 @@ const PackDetail = () => {
                         setSelectedCut(cut);
                         setCutError(false);
                       }}
-                      className={isAllColors ? `aspect-[4/5] rounded-sm border-2 overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground" : "border-transparent hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
+                      className={usesAllColorsLayout ? `aspect-[4/5] rounded-sm border-2 overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground" : "border-transparent hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
                         selected
                           ? "border-accent ring-2 ring-accent/40"
                           : "border-border hover:border-accent/40"
                       }`}
                     >
-                      {isAllColors ? <img
+                      {usesAllColorsLayout ? <img
                         src={ALL_COLORS_CUT_PREVIEWS[cut.cutKey]}
                         alt=""
                         className="w-full h-full object-contain"
@@ -202,7 +205,7 @@ const PackDetail = () => {
                           decoding="async"
                         />
                       </div>}
-                      {!isAllColors && <span
+                      {!usesAllColorsLayout && <span
                         className={`py-2 font-body text-xs tracking-wide text-center ${
                           selected ? "text-accent font-medium" : "text-foreground/80"
                         }`}
@@ -213,7 +216,7 @@ const PackDetail = () => {
                   );
                 })}
               </div>
-              {!isAllColors && <p className="font-body text-xs font-light leading-relaxed text-muted-foreground mt-3">
+              {!usesAllColorsLayout && <p className="font-body text-xs font-light leading-relaxed text-muted-foreground mt-3">
                 All pieces in your pack come in your chosen cut.
               </p>}
               {cutError && !selectedCut && (
@@ -223,30 +226,30 @@ const PackDetail = () => {
               )}
             </div>
 
-            {isAllColors && <>
+            {usesAllColorsLayout && <>
               <ProductOptions
                 currentTone={activeTone}
                 selectedSize={selectedSize}
                 onToneChange={setActiveTone}
                 onSizeChange={setSelectedSize}
-                showTones={false}
+                showTones={handle !== "6-pack"}
               />
-              <p className="font-body text-xs text-muted-foreground mt-2">All six tones are included. Choose one size for every pair.</p>
+              <p className="font-body text-xs text-muted-foreground mt-2">{handle === "6-pack" ? "All six tones are included. Choose one size for every pair." : "Choose a cut, tone and size for your pack."}</p>
             </>}
 
             {/* Pre-Order CTA */}
             <button
               ref={addToCartRef}
               onClick={handleAddToCart}
-              disabled={isCartLoading || !selectedCut || (isAllColors && !selectedSize)}
+              disabled={isCartLoading || !selectedCut || (usesAllColorsLayout && !selectedSize)}
               className="w-full h-11 mt-6 bg-accent/20 text-accent font-body text-sm tracking-wider rounded-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-              style={isAllColors ? { backgroundColor: tone?.hex, color: tone?.textColor } : undefined}
+              style={usesAllColorsLayout ? { backgroundColor: tone?.hex, color: tone?.textColor } : undefined}
             >
               {isCartLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : !selectedCut ? (
                 "Choose Your Cut"
-              ) : isAllColors && !selectedSize ? (
+              ) : usesAllColorsLayout && !selectedSize ? (
                 "Pick a Size"
               ) : (
                 <>
@@ -255,7 +258,7 @@ const PackDetail = () => {
                 </>
               )}
             </button>
-            {isAllColors && <div className="mt-3 flex justify-start"><SizeChartDialog /></div>}
+            {usesAllColorsLayout && <div className="mt-3 flex justify-start"><SizeChartDialog /></div>}
 
             {/* Trust badges */}
             <div className="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-border">
@@ -305,7 +308,7 @@ const PackDetail = () => {
         </ProductGalleryLayout>
       </section>
 
-      {isAllColors && <><OrganicCottonFeature /><FeaturedProducts currentHandle={pack.shopifyHandle} /></>}
+      {usesAllColorsLayout && <><OrganicCottonFeature /><FeaturedProducts currentHandle={pack.shopifyHandle} /></>}
 
       {/* FAQ */}
       <FAQSection />
@@ -319,7 +322,7 @@ const PackDetail = () => {
         onAddToCart={handleAddToCart}
         isLoading={isCartLoading}
         isAvailable={true}
-        hasSizeSelected={!!selectedCut && (!isAllColors || !!selectedSize)}
+        hasSizeSelected={!!selectedCut && (!usesAllColorsLayout || !!selectedSize)}
         triggerRef={addToCartRef as React.RefObject<HTMLButtonElement>}
         selectPrompt={!selectedCut ? "Choose Your Cut" : "Pick a Size"}
       />

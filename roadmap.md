@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Connect 3-, 7-, and 10-Pack cards to individual pages with the All Colors layout and cut/size selection; checked desktop and phone.
+- [x] Show one shared tone selector directly under the cut choices and above sizes, not individual pair rows; checked desktop and phone.
+- [ ] Enable actual pre-orders for 3-, 7-, and 10-packs; awaiting matching Shopify products (current handles return no listings).
+
 - [x] Remove background colors from the three All Colors cut choices; verified desktop and phone.
 
 - [x] Show all three All Colors cut previews in Chocolate on the reference's light-gray background; verified desktop and phone.

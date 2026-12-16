@@ -1,30 +1,7 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-const pack3Img = "/images/pack-3.webp";
-const pack7Img = "/images/pack-7.webp";
-const packAllImg = "/images/pack-all3.webp";
-const packs = [
-  {
-    name: "3-Pack",
-    badge: "17% Off",
-    description: "3 Pack Cotton Essentials",
-    price: "$42",
-    image: pack3Img,
-  },
-  {
-    name: "7-Pack",
-    badge: "25% Off",
-    description: "7 Pack Foundation Set",
-    price: "$76",
-    image: pack7Img,
-  },
-  {
-    name: "10-Pack",
-    badge: "Best Value",
-    description: "10 Pack The Full Kit",
-    price: "$109",
-    image: packAllImg,
-  },
-];
+import { Link } from "@tanstack/react-router";
+import { PACKS } from "@/lib/packs";
+const packs = PACKS.filter((pack) => ["3-pack", "7-pack", "10-pack"].includes(pack.handle));
 
 const PackOptions = () => {
   const { ref, isVisible } = useScrollReveal();
@@ -52,7 +29,7 @@ const PackOptions = () => {
                 <div className="aspect-square overflow-hidden mx-3 rounded-md">
                   <img
                     src={pack.image}
-                    alt={pack.description}
+                    alt={pack.title}
                     className="w-full h-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -63,15 +40,15 @@ const PackOptions = () => {
                 <div className="px-5 pt-4 pb-3">
                   <div className="flex items-center justify-between mb-3">
                     <p className="font-body text-xs uppercase tracking-[0.1em] text-foreground font-medium">
-                      {pack.description}
+                      {pack.title}
                     </p>
                     <p className="font-display text-base font-medium text-espresso">
                       {pack.price}
                     </p>
                   </div>
-                  <button className="w-full h-11 bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm hover:bg-accent/30 transition-colors font-medium">
+                  <Link to="/pack/$handle" params={{ handle: pack.handle }} className="flex items-center justify-center w-full h-11 bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm hover:bg-accent/30 transition-colors font-medium">
                     Pre-Order
-                  </button>
+                  </Link>
                 </div>
               </div>
             ))}
@@ -97,7 +74,7 @@ const PackOptions = () => {
               <div className="aspect-[3/4] overflow-hidden mx-3 rounded-md">
                 <img
                   src={pack.image}
-                  alt={pack.description}
+                  alt={pack.title}
                   className="w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"
@@ -108,15 +85,15 @@ const PackOptions = () => {
               <div className="px-5 pt-4 pb-3">
                 <div className="flex items-center justify-between mb-3">
                   <p className="font-body text-xs uppercase tracking-[0.1em] text-foreground font-medium">
-                    {pack.description}
+                    {pack.title}
                   </p>
                   <p className="font-display text-base font-medium text-espresso">
                     {pack.price}
                   </p>
                 </div>
-                <button className="w-full h-11 bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm hover:bg-accent/30 transition-colors font-medium">
+                <Link to="/pack/$handle" params={{ handle: pack.handle }} className="flex items-center justify-center w-full h-11 bg-accent/20 text-accent font-body text-sm tracking-wide rounded-sm hover:bg-accent/30 transition-colors font-medium">
                   Pre-Order
-                </button>
+                </Link>
               </div>
             </div>
           ))}

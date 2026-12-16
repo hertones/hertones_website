@@ -11,7 +11,7 @@
 
 - Render All Shapes Pack from one shared block (a single photo and copy, reflowed by a responsive grid) to keep its photo, copy, and shopping link consistent across breakpoints.
 - Link pack promotions to the existing /pack/$handle route and resolve names from packs.ts so they use the shared product gallery and shopping controls.
-- All Colors packs reuse ProductOptions for tone previews and sizing; match orderable variants by exact Cut and Size without a first-variant fallback, so previews cannot order a different pack.
+- Pack detail pages reuse the All Colors cut controls and ProductOptions for sizing; custom packs show one shared tone selector, while All Colors hides it; match orderable variants by exact Cut and Size without a first-variant fallback, so previews cannot order a different pack.
 - Keep Shop by Tone shade images mounted and preload/decode them before the section enters view so hover changes visibility without replacing image sources.
 - Product size charts use one shared dialog and measurement module so unit conversion stays consistent across product pages.
 - Share French Cut Chocolate media through src/lib/frenchCutChocolateMedia.ts so its homepage and gallery stay consistent; serve its files from public/images and public/videos because the external Cloudflare site cannot resolve Lovable-relative asset URLs.
@@ -25,3 +25,8 @@
 - Resolve Espresso Bikini shopping imagery through productImages.ts; its gallery ends with the same studio photo, while ProductShowcase keeps independent model/video media for the Foundation Collection exception.
 - Resolve French Cut Chocolate shopping imagery to frenchChocolateProductStudio through productImages.ts, preserving gallery order and independent Foundation Collection model/video media.
 - Resolve Nude Boy Short shopping imagery to its studio product photo through productImages.ts, preserving gallery order and independent Foundation Collection model/video media.
+
+- Resolve homepage pack cards from PACKS and link to /pack/$handle so names, prices, photos, and destinations stay consistent.
+- Keep each pack Shopify handle separate from other pack counts; never order a different count as a fallback.
+
+- Custom pack variants match the displayed Cut, Size, and Tone exactly so choosing a shade cannot order a different one.

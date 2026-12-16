@@ -1,11 +1,13 @@
 import { expect, test } from "bun:test";
-import { getDefaultPackCutKey, matchesAllColorsSelection } from "../src/lib/packSelection";
+import { getDefaultPackCutKey, matchesAllColorsSelection, matchesCustomPackSelection } from "../src/lib/packSelection";
 
 test("All Colors defaults to Bikini", () => {
   expect(getDefaultPackCutKey("6-pack")).toBe("brazilian-bikini");
 });
-test("other packs retain explicit cut selection", () => {
-  expect(getDefaultPackCutKey("3-pack")).toBeNull();
+test("matching pack pages default to Bikini", () => {
+  for (const handle of ["3-pack", "7-pack", "10-pack"]) {
+    expect(getDefaultPackCutKey(handle)).toBe("brazilian-bikini");
+  }
   expect(getDefaultPackCutKey("12-pack")).toBeNull();
 });
 
@@ -26,4 +28,15 @@ test("an unavailable size cannot be ordered", () => {
 test("tone previews do not order a single-color pack", () => {
   expect(matchesAllColorsSelection({ ...variant, selectedOptions: [...variant.selectedOptions, { name: "Tone", value: "Chocolate" }] }, "French Cut", "M")).toBe(false);
   expect(matchesAllColorsSelection({ ...variant, selectedOptions: [...variant.selectedOptions, { name: "Tone", value: "All Colors" }] }, "French Cut", "M")).toBe(true);
+});
+
+
+test("custom packs require the selected cut, size, and one tone", () => {
+  const custom = { ...variant, selectedOptions: [...variant.selectedOptions, { name: "Tone", value: "Chocolate" }] };
+  expect(matchesCustomPackSelection(custom, "French Cut", "M", "Chocolate")).toBe(true);
+  expect(matchesCustomPackSelection(custom, "Bikini", "M", "Chocolate")).toBe(false);
+  expect(matchesCustomPackSelection(custom, "French Cut", "XL", "Chocolate")).toBe(false);
+  expect(matchesCustomPackSelection(custom, "French Cut", "M", "Nude")).toBe(false);
+  expect(matchesCustomPackSelection(variant, "French Cut", "M", "Chocolate")).toBe(false);
+  expect(matchesCustomPackSelection({ ...custom, availableForSale: false }, "French Cut", "M", "Chocolate")).toBe(false);
 });
