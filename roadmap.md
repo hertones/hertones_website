@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Align every pack product-page photo to the left screen edge without cropping the garments.
 - [x] Restore the 9-Pack homepage card photo from before the mixed-color replacement.
 - [x] Recompose 9-Pack and 12-Pack galleries to the 3-Pack's wide proportions, preserving all pairs and tone changes.
 - [x] Create a separate nine-pair image with mixed site tones and shapes for the 9-Pack homepage card.

@@ -33,3 +33,4 @@
 - Custom pack variants match the displayed Cut, Size, and Tone exactly so choosing a shade cannot order a different one.
 - Resolve the 3-Pack diagonal gallery through threePackGallery.ts using the selected tone, with local public/images/packs media, so all three shapes change together without altering other packs.
 - Resolve fixed 9- and 12-piece gallery arrangements through mixedPackGallery.ts by tone so exact garment counts and full-image framing remain consistent.
+- Align the single-image pack gallery with object-left while preserving object-contain, so its photo reaches the screen's left edge without cropping garments or changing other product strips.
