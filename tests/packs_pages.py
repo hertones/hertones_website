@@ -2,7 +2,7 @@
 
 Rules under test (from the packs brief):
 - /packs shows all three packs with name, badge, title, price, and a
-  "Shop Pack" link; clicking a card goes to /pack/<handle>.
+  hover "Pre-Order Now" label; clicking a card goes to /pack/<handle>.
 - /pack/<handle> requires exactly one cut before pre-order: the button is
   disabled until a cut is chosen, and clicking it anyway shows
   "Please choose a cut to continue."
@@ -33,7 +33,7 @@ async def check():
             for name, badge, title, price, handle in PACKS:
                 card = page.locator('a', has_text=title).nth(0 if width < 768 else 1)
                 text = await card.inner_text()
-                for expected in (name, badge.upper(), title.upper(), price, 'SHOP PACK'):
+                for expected in (name, badge.upper(), title.upper(), price, 'PRE-ORDER NOW'):
                     assert expected.upper() in text.upper(), (width, name, expected, text)
 
             # Card click navigates to the pack product page.

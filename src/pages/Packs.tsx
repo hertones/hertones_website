@@ -35,6 +35,9 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
         <span className="absolute top-3 left-3 rounded-full bg-background/95 px-3 py-1.5 font-body text-[10px] uppercase tracking-[0.12em] text-accent">
           {allColors ? "Limited Time" : pack.badge}
         </span>
+        <span className="absolute bottom-3 right-3 h-9 px-4 bg-espresso text-primary-foreground text-xs font-body tracking-wide rounded-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-300 flex items-center gap-1.5">
+          Pre-Order Now
+        </span>
       </Link>
       <div className="px-4 md:px-6 pt-4 pb-5 md:pb-6 flex flex-1 flex-col">
         <Link to="/pack/$handle" params={{ handle: pack.handle }} className="text-espresso hover:text-accent transition-colors">
@@ -53,9 +56,6 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
             </div>
           </div>
         )}
-        <Link to="/pack/$handle" params={{ handle: pack.handle }} className="mt-4 self-start font-body text-xs text-foreground underline underline-offset-4 hover:text-accent transition-colors">
-          Shop Pack
-        </Link>
       </div>
     </article>
   );

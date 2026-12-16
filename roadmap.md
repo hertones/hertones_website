@@ -122,3 +122,4 @@
 - [x] Remove all "Choose Your Cut" wording from the site
 - [x] Packs card photos all share the same background color
 - [x] Packs cards: the photo background color fills the whole card
+- [x] Packs cards: Shop-page hover effect with Pre-Order button; remove Shop Pack link
