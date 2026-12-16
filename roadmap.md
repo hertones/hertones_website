@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Set the 3-Pack displayed price to $48; verified its homepage card and product page.
+- [x] Match all pack photo areas to the Bikini gallery dimensions on desktop, tablet, and phone; verified all four packs.
+- [x] Set the 12-Pack displayed price to $209 and the 9-Pack to $119 throughout the storefront; verified homepage and product pages.
 - [x] Align every pack product-page photo to the left screen edge without cropping the garments.
 - [x] Restore the 9-Pack homepage card photo from before the mixed-color replacement.
 - [x] Recompose 9-Pack and 12-Pack galleries to the 3-Pack's wide proportions, preserving all pairs and tone changes.

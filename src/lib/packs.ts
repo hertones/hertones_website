@@ -53,7 +53,7 @@ export const PACKS: Pack[] = [
     name: "3-Pack",
     badge: "17% Off",
     title: "3 PACK COTTON ESSENTIALS",
-    price: "$42",
+    price: "$48",
     image: "/images/pack-3.webp",
     description:
       "Three everyday pairs in a considered mix of body-tone shades. Soft, breathable cotton in the cut you choose — the easy way to start your rotation.",
@@ -75,7 +75,7 @@ export const PACKS: Pack[] = [
     name: "9-Pack",
     badge: "25% Off",
     title: "9 PACK FOUNDATION SET",
-    price: "$76",
+    price: "$119",
     image: "/images/pack-all3.webp",
     description: "Nine everyday pairs: three Bikinis, three French Cuts and three Boy Shorts, all in your chosen tone and size. Soft, breathable cotton for your everyday rotation.",
     shopifyHandle: "7-pack",
@@ -85,7 +85,7 @@ export const PACKS: Pack[] = [
     name: "12-Pack",
     badge: "Best Value",
     title: "12 PACK THE FULL KIT",
-    price: "$109",
+    price: "$209",
     image: "/images/pack-all3.webp",
     description:
       "Twelve everyday pairs: four Bikinis, four French Cuts and four Boy Shorts, all in your chosen tone and size. The complete hertones drawer — our best value per pair.",
