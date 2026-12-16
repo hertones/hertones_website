@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Create matching six-color French Cut and Boy Short pack photos; verified all cut switches and return to Bikini on desktop and phone.
+
 - [x] Revise the six-color bikini photo to a staggered, overlapping arrangement; verified gallery loading without cropping on desktop and phone.
 
 - [x] Show the generated six-color bikini photo in the 6-Pack gallery; verified uncropped loading on desktop and phone.

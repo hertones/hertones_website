@@ -20,6 +20,14 @@ import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/p
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
 import { toast } from "sonner";
 import sixBikiniColors from "@/assets/six-bikinis-overlapping.webp.asset.json";
+import sixFrenchCuts from "@/assets/six-french-cuts.webp.asset.json";
+import sixBoyShorts from "@/assets/six-boy-shorts.webp.asset.json";
+
+const ALL_COLORS_PHOTOS = {
+  "brazilian-bikini": { url: sixBikiniColors.url, name: "bikinis" },
+  "high-rise-french-cut": { url: sixFrenchCuts.url, name: "French Cuts" },
+  "boy-short": { url: sixBoyShorts.url, name: "Boy Shorts" },
+};
 
 const PackDetail = () => {
   const { handle } = useParams({ strict: false }) as { handle?: string };
@@ -51,10 +59,11 @@ const PackDetail = () => {
     );
   }
 
+  const cutPhoto = ALL_COLORS_PHOTOS[(selectedCut?.cutKey || "brazilian-bikini") as keyof typeof ALL_COLORS_PHOTOS];
   const gallery = isAllColors
     ? [{
-        url: sixBikiniColors.url,
-        alt: "Six cotton bikinis side by side in Espresso, Chocolate, Mocha, Almond, Caramel and Nude",
+        url: cutPhoto.url,
+        alt: `Six cotton ${cutPhoto.name} side by side in Espresso, Chocolate, Mocha, Almond, Caramel and Nude`,
         framing: "full" as const,
       }]
     : selectedCut ? getCutGallery(selectedCut) : [{ url: pack.image, alt: pack.title }];
