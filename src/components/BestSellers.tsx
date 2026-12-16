@@ -2,18 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { fetchProducts, ShopifyProduct } from "@/lib/shopify";
-import { useCartStore } from "@/stores/cartStore";
 import { Loader2, ShoppingBag } from "lucide-react";
-import { toast } from "sonner";
 import { ACTIVE_CUTS, renameCut } from "@/lib/productCatalog";
 import { getModelImageForProduct, resolveProductImage } from "@/lib/productImages";
 const flowLightImg = "/images/flow-light.jpg";
 const flowMediumImg = "/images/flow-medium.jpg";
 const flowHeavyImg = "/images/flow-heavy.jpg";
 const ProductCard = ({ product, preferModelImage = false, className = "", imageContainerClassName = "" }: { product: ShopifyProduct; preferModelImage?: boolean; className?: string; imageContainerClassName?: string }) => {
-  const addItem = useCartStore(state => state.addItem);
-  const isLoading = useCartStore(state => state.isLoading);
-  const variant = product.node.variants.edges[0]?.node;
   const image = product.node.images.edges[0]?.node;
   const price = product.node.priceRange.minVariantPrice;
   const productImage = resolveProductImage(product.node.title, product.node.handle, image?.url, image?.altText);
@@ -21,21 +16,6 @@ const ProductCard = ({ product, preferModelImage = false, className = "", imageC
     ? getModelImageForProduct(product.node.title, product.node.handle) || productImage
     : productImage;
 
-
-  const handleAddToCart = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (!variant) return;
-    await addItem({
-      product,
-      variantId: variant.id,
-      variantTitle: variant.title,
-      price: variant.price,
-      quantity: 1,
-      selectedOptions: variant.selectedOptions || [],
-    });
-    toast.success("Pre-Order Added to Bag", { description: product.node.title });
-  };
 
   return (
     <Link to="/product/$handle" params={{ handle: product.node.handle }} className={`group block ${className}`}>
@@ -50,13 +30,10 @@ const ProductCard = ({ product, preferModelImage = false, className = "", imageC
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
 
-        <button
-          onClick={handleAddToCart}
-          disabled={isLoading || !variant?.availableForSale}
-          className="absolute bottom-3 right-3 h-9 px-4 bg-espresso text-primary-foreground text-xs font-body tracking-wide rounded-sm opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-espresso/90 disabled:opacity-50 flex items-center gap-1.5"
-        >
-          {isLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : "Pre-Order Now"}
-        </button>
+        {/* Sizes are chosen on the product page, so this opens it instead of ordering a size the shopper never picked. */}
+        <span className="absolute bottom-3 right-3 h-9 px-4 bg-espresso text-primary-foreground text-xs font-body tracking-wide rounded-sm opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-espresso/90 flex items-center gap-1.5">
+          Pre-Order Now
+        </span>
       </div>
       <h3 className="font-display text-sm font-medium text-espresso mb-1">{renameCut(product.node.title)}</h3>
       <p className="font-body text-sm text-muted-foreground">${parseFloat(price.amount).toFixed(2)}</p>

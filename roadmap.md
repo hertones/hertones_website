@@ -127,3 +127,4 @@
 - [x] Re-check that every image and video is saved in public/images and public/videos with no broken links
 - [x] Packs cards are all exactly the same width and height
 - [x] Packs cards: Pre-Order Now opens the pack page again (quick add to bag dropped)
+- [x] Shop cards: Pre-Order Now opens the product page instead of adding to the bag
