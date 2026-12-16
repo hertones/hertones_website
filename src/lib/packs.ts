@@ -74,7 +74,7 @@ export const PACKS: Pack[] = [
     handle: "7-pack",
     name: "9-Pack",
     badge: "25% Off",
-    title: "7 Pack Foundation Set",
+    title: "9 PACK FOUNDATION SET",
     price: "$76",
     image: "/images/pack-7.webp",
     description: "Seven everyday pairs in a considered mix of body-tone shades, all in your chosen cut and size. Soft, breathable cotton for your everyday rotation.",
