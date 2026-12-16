@@ -19,7 +19,7 @@ import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
 import { toast } from "sonner";
-import sixBikiniColors from "@/assets/six-bikini-colors.webp.asset.json";
+import sixBikiniColors from "@/assets/six-bikinis-overlapping.webp.asset.json";
 
 const PackDetail = () => {
   const { handle } = useParams({ strict: false }) as { handle?: string };
