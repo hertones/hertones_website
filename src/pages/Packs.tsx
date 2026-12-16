@@ -27,7 +27,7 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
   return (
     <article className="min-w-0 flex flex-col overflow-hidden rounded-xl border border-border bg-card" aria-label={title}>
       <Link to="/pack/$handle" params={{ handle: pack.handle }} aria-label={`Shop ${title}`} className="group relative block aspect-square overflow-hidden bg-sand/40 focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2">
-        <img src={pack.image} alt={title} width={640} height={800} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={allColors ? "/images/packs/six-colors-card.webp" : pack.image} alt={title} width={640} height={800} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         {!allColors && ACTIVE_TONES.map((tone) => {
           const photo = previewPhoto(tone.key);
           return <img key={tone.key} src={photo.url} alt={photo.alt} width={1200} height={1600} loading={index === 0 && tone.key === DEFAULT_PACK_TONE ? "eager" : "lazy"} decoding="async" aria-hidden="true" className={`absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105 ${previewTone === tone.key ? "visible" : "invisible"}`} />;
