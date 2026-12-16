@@ -8,13 +8,13 @@ export const Route = createFileRoute("/packs")({
       {
         name: "description",
         content:
-          "Stock up and save with hertones packs: 3-Pack Cotton Essentials, 6-Pack Foundation Set, and 12-Pack The Full Kit — every pair in the cut you choose.",
+          "More of the comfort you love, for less. Stock up on soft cotton essentials in signature skin-tone shades—thoughtfully bundled for your everyday rotation.",
       },
       { property: "og:title", content: "Packs — hertones" },
       {
         property: "og:description",
         content:
-          "Stock up and save with hertones packs: 3-Pack Cotton Essentials, 6-Pack Foundation Set, and 12-Pack The Full Kit — every pair in the cut you choose.",
+          "More of the comfort you love, for less. Stock up on soft cotton essentials in signature skin-tone shades—thoughtfully bundled for your everyday rotation.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

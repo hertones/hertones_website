@@ -20,7 +20,7 @@ const Packs = () => {
               Packs
             </h1>
             <p className="font-body text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
-              Stock up and save. Every pack comes in the cut you choose, across a considered spectrum of body-tone shades.
+              More of the comfort you love, for less. Stock up on soft cotton essentials in signature skin-tone shades—thoughtfully bundled for your everyday rotation.
             </p>
           </div>
 
