@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Layers, Ruler, Leaf } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { nearestLoadedFrame } from "@/lib/constructionFrames";
 
 const BASE_URL = "/images/frames/";
 const TOTAL_FRAMES = 216;
@@ -64,7 +65,8 @@ const RecoveryPhases = () => {
 
   const drawFrame = useCallback((index: number) => {
     const canvas = canvasRef.current;
-    const img = imagesRef.current[index];
+    const loadedIndex = nearestLoadedFrame(imagesRef.current, index);
+    const img = loadedIndex === null ? null : imagesRef.current[loadedIndex];
     if (!canvas || !img) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -131,7 +133,9 @@ const RecoveryPhases = () => {
           if (!cancelled) {
             imagesRef.current[idx] = img;
             // A late frame must repaint even if scrolling has already stopped.
-            if (idx === currentFrameRef.current) drawFrame(idx);
+            if (nearestLoadedFrame(imagesRef.current, currentFrameRef.current) === idx) {
+              drawFrame(currentFrameRef.current);
+            }
           }
           resolve();
         };
@@ -143,7 +147,7 @@ const RecoveryPhases = () => {
     const loadFrame = (index: number) => {
       const existing = pending.get(index);
       if (existing) return existing;
-      const promise = loadImage(index);
+      const promise = loadImage(index).finally(() => { pending.delete(index); });
       pending.set(index, promise);
       return promise;
     };
@@ -192,6 +196,13 @@ const RecoveryPhases = () => {
           currentFrameRef.current = frameIndex;
           drawFrame(frameIndex);
           if (!imagesRef.current[frameIndex]) void loadFrameRef.current?.(frameIndex);
+          // Decode adjacent frames ahead of the next scroll tick, in both directions.
+          for (const offset of [-2, -1, 1, 2]) {
+            const nearby = frameIndex + offset;
+            if (nearby >= 0 && nearby < TOTAL_FRAMES && !imagesRef.current[nearby]) {
+              void loadFrameRef.current?.(nearby);
+            }
+          }
         }
 
         const phase = frameIndex < 112 ? 0 : frameIndex < 188 ? 1 : 2;
@@ -202,10 +213,13 @@ const RecoveryPhases = () => {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     onScroll();
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
     };
   }, [drawFrame]);
 

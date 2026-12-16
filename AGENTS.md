@@ -36,4 +36,5 @@
 - Fill single-image pack galleries with object-cover object-left and the full desktop column height; use a 3:2 mobile frame so photos occupy the entire area without altering other product strips.
 - Use GalleryPhotoViewer from SideBySideGallery for all product photo enlargement, with Radix focus trapping and shared bounded zoom; exclude videos so their native controls remain intact.
 - Prioritize the construction animation's requested frame and draw it after decode even when scrolling has stopped; keep one scheduled scroll render and do not restart preloading on the first frame.
+- While a construction frame decodes, show the nearest loaded frame and warm adjacent frames; reset canceled render handles so remounts cannot lock scrolling.
 - Reuse frenchCutChocolateMedia for the reviews French Cut photo/video and current Foundation media for the other two cuts; use matching studio product thumbnails to avoid obsolete shade imagery.

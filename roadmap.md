@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Reduce construction-animation freezes while frames load; verified forward/reverse scrolling at desktop, phone, and the user's viewport, plus delayed-frame recovery.
 - [x] Add magnifying-glass cursors and a fullscreen photo viewer with navigation, zoom controls, and drag panning to every product gallery; tested product and pack pages on desktop and phone.
 - [x] Make the original construction animation follow scroll changes promptly, including frames that finish loading after scrolling stops; tested forward/reverse scrolling on desktop and phone.
 - [x] Refresh reviews photos, videos, posters, and product thumbnails to the current Foundation Collection media, preserving quotes and layout; verified visible media and links.
