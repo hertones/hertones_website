@@ -72,7 +72,7 @@ export const PACKS: Pack[] = [
   },
   {
     handle: "7-pack",
-    name: "7-Pack",
+    name: "9-Pack",
     badge: "25% Off",
     title: "7 Pack Foundation Set",
     price: "$76",
