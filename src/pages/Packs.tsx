@@ -25,8 +25,8 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
   };
 
   return (
-    <article className="min-w-0 flex flex-col overflow-hidden rounded-xl border border-border bg-card" aria-label={title}>
-      <Link to="/pack/$handle" params={{ handle: pack.handle }} aria-label={`Shop ${title}`} className="group relative block aspect-square overflow-hidden bg-sand/40 focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2">
+    <article className="min-w-0 flex flex-col overflow-hidden rounded-xl border border-border bg-[#EAE7DC]" aria-label={title}>
+      <Link to="/pack/$handle" params={{ handle: pack.handle }} aria-label={`Shop ${title}`} className="group relative block aspect-square overflow-hidden bg-[#EAE7DC] focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2">
         <img src={allColors ? "/images/packs/six-colors-card.webp" : pack.image} alt={title} width={640} height={800} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         {!allColors && ACTIVE_TONES.map((tone) => {
           const photo = previewPhoto(tone.key);

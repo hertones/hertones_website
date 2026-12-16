@@ -42,4 +42,4 @@
 - Serve every site image and video from public/images and public/videos by plain path, never from .asset.json pointers, because the external Cloudflare site cannot resolve Lovable-relative asset URLs.
 - Packs listing tone previews use the 3:4 "-card-" files in public/images/packs so the photo backdrop fills the card; the 6-Pack card shows no tone row.
 - Packs listing cards are one bordered card holding a square photo and the details beneath it, three per row from tablet up.
-- Packs listing photos all sit on the same flat backdrop (rgb 234,231,220); the 6-Pack card uses public/images/packs/six-colors-card.webp so the shared pack-6 photo elsewhere stays untouched.
+- Packs listing photos all sit on the same flat backdrop (rgb 234,231,220, #EAE7DC), and the whole card uses that same color; the 6-Pack card uses public/images/packs/six-colors-card.webp so the shared pack-6 photo elsewhere stays untouched.
