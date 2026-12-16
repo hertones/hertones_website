@@ -54,7 +54,7 @@ const PackListingCard = ({ pack, index }: { pack: Pack; index: number }) => {
           </div>
         )}
         <Link to="/pack/$handle" params={{ handle: pack.handle }} className="mt-4 self-start font-body text-xs text-foreground underline underline-offset-4 hover:text-accent transition-colors">
-          {allColors ? "Choose Your Cut" : "Shop Pack"}
+          Shop Pack
         </Link>
       </div>
     </article>
