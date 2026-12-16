@@ -112,3 +112,7 @@
 - [ ] Espresso Bikini: the new rear photo is 4:5 while the gallery frame is 9:16 — it cannot fill the frame without cutting the sides. Needs a taller version of the shot.
 
 - [x] Why It Feels Different animation: swapped in the 216 rebuilt, sharper frames (1242x1662) from public/images/frames; checked in the browser on desktop and phone.
+- [x] Move pack photos out of asset pointers into public/images and fix broken media links
+- [x] Packs listing card photos fill the full card image area
+- [x] Remove the included-tones label and circles from the 6-Pack listing card
+- [x] Packs page shows three cards per row on tablet and desktop

@@ -39,3 +39,5 @@
 - While a construction frame decodes, show the nearest loaded frame and warm adjacent frames; reset canceled render handles so remounts cannot lock scrolling.
 - Reuse frenchCutChocolateMedia for the reviews French Cut photo/video and current Foundation media for the other two cuts; use matching studio product thumbnails to avoid obsolete shade imagery.
 - Keep Packs listing cards image-first in the Shop style; tone previews reuse existing pack galleries without changing ordering state.
+- Serve every site image and video from public/images and public/videos by plain path, never from .asset.json pointers, because the external Cloudflare site cannot resolve Lovable-relative asset URLs.
+- Packs listing tone previews use the 3:4 "-card-" files in public/images/packs so the photo backdrop fills the card; the 6-Pack card shows no tone row.

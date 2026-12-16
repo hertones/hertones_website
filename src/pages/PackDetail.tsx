@@ -21,23 +21,17 @@ import StickyAddToCart from "@/components/product/StickyAddToCart";
 import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/packs";
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
 import { toast } from "sonner";
-import sixBikiniColors from "@/assets/six-bikinis-overlapping.webp.asset.json";
-import sixFrenchCuts from "@/assets/six-french-cuts.webp.asset.json";
-import sixBoyShorts from "@/assets/six-boy-shorts.webp.asset.json";
-import chocolateBikiniPreview from "@/assets/chocolate-bikini-cut-preview.webp.asset.json";
-import chocolateFrenchPreview from "@/assets/chocolate-french-cut-preview.webp.asset.json";
-import chocolateBoyShortPreview from "@/assets/chocolate-boy-short-cut-preview.webp.asset.json";
 
 const ALL_COLORS_CUT_PREVIEWS: Record<string, string> = {
-  "brazilian-bikini": chocolateBikiniPreview.url,
-  "high-rise-french-cut": chocolateFrenchPreview.url,
-  "boy-short": chocolateBoyShortPreview.url,
+  "brazilian-bikini": "/images/packs/chocolate-bikini-cut-preview.webp",
+  "high-rise-french-cut": "/images/packs/chocolate-french-cut-preview.webp",
+  "boy-short": "/images/packs/chocolate-boy-short-cut-preview.webp",
 };
 
 const ALL_COLORS_PHOTOS = {
-  "brazilian-bikini": { url: sixBikiniColors.url, name: "bikinis" },
-  "high-rise-french-cut": { url: sixFrenchCuts.url, name: "French Cuts" },
-  "boy-short": { url: sixBoyShorts.url, name: "Boy Shorts" },
+  "brazilian-bikini": { url: "/images/packs/six-bikinis-overlapping.webp", name: "bikinis" },
+  "high-rise-french-cut": { url: "/images/packs/six-french-cuts.webp", name: "French Cuts" },
+  "boy-short": { url: "/images/packs/six-boy-shorts.webp", name: "Boy Shorts" },
 };
 
 const PackDetail = () => {
