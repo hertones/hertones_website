@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Rename the selected card to “12-Pack” and its title to “12 PACK THE FULL KIT”, keeping price, photo and link unchanged.
+
 - [x] Change the selected pack title to “9 PACK FOUNDATION SET”.
 - [x] Replace the 9-Pack photo with the 10-Pack's photo, keeping the 10-Pack unchanged.
 

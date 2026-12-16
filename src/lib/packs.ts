@@ -82,9 +82,9 @@ export const PACKS: Pack[] = [
   },
   {
     handle: "10-pack",
-    name: "10-Pack",
+    name: "12-Pack",
     badge: "Best Value",
-    title: "10 Pack The Full Kit",
+    title: "12 PACK THE FULL KIT",
     price: "$109",
     image: "/images/pack-all3.webp",
     description:
