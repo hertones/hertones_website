@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Remove the cut heading and choices from the 3-Pack page, retaining tone and size options.
+
 - [x] Correct the 3-Pack name to “3 PACK ALL COTTON SHAPES”.
 
 - [x] Connect 3-, 7-, and 10-Pack cards to individual pages with the All Colors layout and cut/size selection; checked desktop and phone.

@@ -167,7 +167,7 @@ const PackDetail = () => {
             </p>}
 
             {/* Cut selection */}
-            <div className={usesAllColorsLayout ? "mb-5" : undefined}>
+            {handle !== "3-pack" && <div className={usesAllColorsLayout ? "mb-5" : undefined}>
               <h2 className="font-body text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">
                 {usesAllColorsLayout ? <>Cut — <span className="normal-case tracking-normal">{selectedCut?.label ?? "Bikini"}</span></> : "Choose Your Cut"}
               </h2>
@@ -224,7 +224,7 @@ const PackDetail = () => {
                   Please choose a cut to continue.
                 </p>
               )}
-            </div>
+            </div>}
 
             {usesAllColorsLayout && <>
               <ProductOptions
@@ -234,7 +234,7 @@ const PackDetail = () => {
                 onSizeChange={setSelectedSize}
                 showTones={handle !== "6-pack"}
               />
-              <p className="font-body text-xs text-muted-foreground mt-2">{handle === "6-pack" ? "All six tones are included. Choose one size for every pair." : "Choose a cut, tone and size for your pack."}</p>
+              <p className="font-body text-xs text-muted-foreground mt-2">{handle === "6-pack" ? "All six tones are included. Choose one size for every pair." : handle === "3-pack" ? "Choose a tone and size for your pack." : "Choose a cut, tone and size for your pack."}</p>
             </>}
 
             {/* Pre-Order CTA */}
