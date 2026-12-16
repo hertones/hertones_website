@@ -123,3 +123,4 @@
 - [x] Packs card photos all share the same background color
 - [x] Packs cards: the photo background color fills the whole card
 - [x] Packs cards: Shop-page hover effect with Pre-Order button; remove Shop Pack link
+- [x] Make page-to-page navigation feel instant (preload pages on hover/touch, cache product data)

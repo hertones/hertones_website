@@ -173,14 +173,35 @@ const PRODUCT_BY_HANDLE_QUERY = `
   }
 `;
 
-export async function fetchProducts(first = 20, query?: string): Promise<ShopifyProduct[]> {
-  const data = await storefrontApiRequest(PRODUCTS_QUERY, { first, query });
-  return data?.data?.products?.edges || [];
+// Short-lived browser cache so moving between pages reuses product data
+// instead of waiting on the same request again. Failed requests are dropped.
+const CATALOG_CACHE_MS = 60_000;
+const catalogCache = new Map<string, { at: number; value: Promise<unknown> }>();
+
+function cachedCatalogRequest<T>(key: string, load: () => Promise<T>): Promise<T> {
+  if (typeof window === "undefined") return load();
+  const hit = catalogCache.get(key);
+  if (hit && Date.now() - hit.at < CATALOG_CACHE_MS) return hit.value as Promise<T>;
+  const value = load();
+  catalogCache.set(key, { at: Date.now(), value });
+  value.catch(() => {
+    if (catalogCache.get(key)?.value === value) catalogCache.delete(key);
+  });
+  return value;
 }
 
-export async function fetchProductByHandle(handle: string) {
-  const data = await storefrontApiRequest(PRODUCT_BY_HANDLE_QUERY, { handle });
-  return data?.data?.product || null;
+export function fetchProducts(first = 20, query?: string): Promise<ShopifyProduct[]> {
+  return cachedCatalogRequest(`products:${first}:${query ?? ""}`, async () => {
+    const data = await storefrontApiRequest(PRODUCTS_QUERY, { first, query });
+    return (data?.data?.products?.edges || []) as ShopifyProduct[];
+  });
+}
+
+export function fetchProductByHandle(handle: string) {
+  return cachedCatalogRequest(`product:${handle}`, async () => {
+    const data = await storefrontApiRequest(PRODUCT_BY_HANDLE_QUERY, { handle });
+    return data?.data?.product || null;
+  });
 }
 
 // Cart mutations
