@@ -16,6 +16,7 @@ const Footer = () => (
             <li><Link to="/collections" className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors">Shop All</Link></li>
             <li><Link to="/shop-by-shapes" search={{ cut: undefined }} className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors">Shop by Cut</Link></li>
             <li><a href="/#shop-by-tone" className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors">Shop by Tones</a></li>
+            <li><Link to="/packs" className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors">Packs</Link></li>
             <li><Link to="/product/slip-dress" className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors">Slip Dress</Link></li>
           </ul>
         </div>
