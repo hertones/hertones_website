@@ -23,7 +23,7 @@ function dashboardOptions(range: AnalyticsRange) {
   });
 }
 
-export const Route = createFileRoute("/_authenticated/portal/analytics")({
+export const Route = createFileRoute("/_authenticated/portal_/analytics")({
   validateSearch: searchSchema,
   loaderDeps: ({ search }) => ({ range: search.range, from: search.from, to: search.to }),
   beforeLoad: async () => {

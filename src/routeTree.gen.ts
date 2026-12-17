@@ -27,7 +27,7 @@ import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as ProductSlipDressRouteImport } from './routes/product.slip-dress'
 import { Route as AuthenticatedAdminSecurityRouteImport } from './routes/_authenticated/admin.security'
 import { Route as AuthenticatedAdminSubscribersRouteImport } from './routes/_authenticated/admin.subscribers'
-import { Route as AuthenticatedPortalAnalyticsRouteImport } from './routes/_authenticated/portal.analytics'
+import { Route as AuthenticatedPortalAnalyticsRouteImport } from './routes/_authenticated/portal_.analytics'
 import { Route as ApiV1EventsRouteImport } from './routes/api/v1/events'
 import { Route as ApiPublicSecurityDailyRouteImport } from './routes/api/public/security/daily'
 import { Route as ApiPublicSecurityExplainRouteImport } from './routes/api/public/security/explain'
@@ -128,9 +128,9 @@ const AuthenticatedAdminSubscribersRoute =
   } as any)
 const AuthenticatedPortalAnalyticsRoute =
   AuthenticatedPortalAnalyticsRouteImport.update({
-    id: '/analytics',
-    path: '/analytics',
-    getParentRoute: () => AuthenticatedPortalRoute,
+    id: '/portal_/analytics',
+    path: '/portal/analytics',
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const ApiV1EventsRoute = ApiV1EventsRouteImport.update({
   id: '/api/v1/events',
@@ -175,7 +175,7 @@ export interface FileRoutesByFullPath {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/portal': typeof AuthenticatedPortalRoute
   '/api/collect': typeof ApiCollectRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
@@ -201,7 +201,7 @@ export interface FileRoutesByTo {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/portal': typeof AuthenticatedPortalRoute
   '/api/collect': typeof ApiCollectRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
@@ -229,14 +229,14 @@ export interface FileRoutesById {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/_authenticated/portal': typeof AuthenticatedPortalRoute
   '/api/collect': typeof ApiCollectRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
   '/product/slip-dress': typeof ProductSlipDressRoute
   '/_authenticated/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/_authenticated/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
-  '/_authenticated/portal/analytics': typeof AuthenticatedPortalAnalyticsRoute
+  '/_authenticated/portal_/analytics': typeof AuthenticatedPortalAnalyticsRoute
   '/api/v1/events': typeof ApiV1EventsRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
   '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
@@ -317,7 +317,7 @@ export interface FileRouteTypes {
     | '/product/slip-dress'
     | '/_authenticated/admin/security'
     | '/_authenticated/admin/subscribers'
-    | '/_authenticated/portal/analytics'
+    | '/_authenticated/portal_/analytics'
     | '/api/v1/events'
     | '/api/public/security/daily'
     | '/api/public/security/explain'
@@ -478,12 +478,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSubscribersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/portal/analytics': {
-      id: '/_authenticated/portal/analytics'
-      path: '/analytics'
+    '/_authenticated/portal_/analytics': {
+      id: '/_authenticated/portal_/analytics'
+      path: '/portal/analytics'
       fullPath: '/portal/analytics'
       preLoaderRoute: typeof AuthenticatedPortalAnalyticsRouteImport
-      parentRoute: typeof AuthenticatedPortalRoute
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/v1/events': {
       id: '/api/v1/events'
@@ -530,27 +530,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AuthenticatedPortalRouteChildren {
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRoute
+  AuthenticatedAdminSecurityRoute: typeof AuthenticatedAdminSecurityRoute
+  AuthenticatedAdminSubscribersRoute: typeof AuthenticatedAdminSubscribersRoute
   AuthenticatedPortalAnalyticsRoute: typeof AuthenticatedPortalAnalyticsRoute
 }
 
-const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
-  AuthenticatedPortalAnalyticsRoute: AuthenticatedPortalAnalyticsRoute,
-}
-
-const AuthenticatedPortalRouteWithChildren =
-  AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
-
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
-  AuthenticatedAdminSecurityRoute: typeof AuthenticatedAdminSecurityRoute
-  AuthenticatedAdminSubscribersRoute: typeof AuthenticatedAdminSubscribersRoute
-}
-
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
+  AuthenticatedPortalRoute: AuthenticatedPortalRoute,
   AuthenticatedAdminSecurityRoute: AuthenticatedAdminSecurityRoute,
   AuthenticatedAdminSubscribersRoute: AuthenticatedAdminSubscribersRoute,
+  AuthenticatedPortalAnalyticsRoute: AuthenticatedPortalAnalyticsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

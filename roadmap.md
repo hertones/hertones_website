@@ -158,16 +158,21 @@
 - [x] Owner decision on the portal address: keep it at hertones.com/portal on the existing Cloudflare hosting; no separate portal subdomain or DNS change.
 - [x] Protect browser delivery: verified encrypted HTTPS, no published source maps, and server-only private keys; added baseline browser security headers. Browser code cannot be encrypted or fully hidden, and right-click blocking is not security. Preview and 65 tests pass; live header update waits on publishing.
 - [x] Owner deployed the Free-plan Cloudflare /auth request limit: saved settings and dev-only burst verified; ordinary /auth and homepage requests returned 200 on dev, QA and production. No production or QA burst test performed. This limits page requests, not backend password checks.
-- [ ] Owner to decide: QA site (qa-env.hertones.com) is not covered by the two dev-only blocking rules; extending them to QA is an edit to each rule expression.
-- [x] Sign-in attempt limit: 5 wrong passwords per email in 15 minutes, then a 15-minute pause. Verified in the preview and on the deployed dev site (six wrong passwords: five refused, sixth paused with the wait message). Owner signed in successfully with a real team account, which cleared the count. QA and production get it with their next deploys.
+- [x] Sign-in attempt limit: 5 wrong passwords per email in 15 minutes, then a 15-minute pause. Verified in the preview and on the deployed dev site (six wrong passwords: five refused, sixth paused with the wait message). Owner signed in successfully with a real team account, which cleared the count.
 
-## Current: Hertones web analytics
+## Later deployment and QA protection
 
-Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Do not change the existing storefront or portal appearance while adding it. The owner chose the recommended custom collection limit: 120 events per IP each minute, using only a keyed IP hash and accepting that an exceptionally busy shared network could lose some events.
+- [ ] Deploy the existing sign-in attempt limit to QA and production; the owner asked to leave this for later.
+- [ ] Owner to decide: extend the two dev-only blocking rules to qa-env.hertones.com; the owner asked to leave this for later.
 
-- [ ] Add an admin-only Analytics card and /portal/analytics page, with server-side access enforcement for employees and manufacturers.
-- [ ] Add invisible first-party storefront tracking for the listed commerce and engagement events, excluding portal/auth, team traffic, bots, Do Not Track and Global Privacy Control visitors; never store raw IPs, names or emails.
-- [ ] Build the analytics dashboard: date ranges and comparisons, overview, 15-second live view, reports, product/tone/cut funnel and engagement, and CSV exports.
-- [ ] Add the collection endpoint, versioned read APIs, admin-managed hashed read-only API keys, documentation, and the optional signed purchase/signup webhook.
-- [ ] Add private analytics events/sessions/visitors storage with admin-only reads, collection-only inserts, query indexes, and a default 25-month retention setting; never expose Launch list data.
-- [ ] Run the saved acceptance checks: unchanged storefront, live event visibility, non-admin denial, Do Not Track compliance, and matching API/dashboard totals.
+## Implemented: Hertones web analytics
+
+Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Existing storefront and portal styling is unchanged apart from the requested admin Analytics card and page. The owner chose the custom collection limit: 120 events per IP each minute, using only a keyed IP hash.
+
+- [x] Admin-only Analytics card and /portal/analytics page with server-side role enforcement; existing administrator and signed-out denial verified in Chromium.
+- [x] Invisible first-party tracking for page/session, product, tone, cut, bag, checkout, purchase, signup and outbound events; portal/auth and signed-in team traffic excluded, bots and privacy opt-outs suppressed, and no raw IPs or contact details stored. Rapid-navigation event loss was found and fixed; real tone, product and bag interactions verified.
+- [x] Dashboard with URL-driven date ranges, previous-period comparison, overview, pausable 15-second live view, pages/sources/campaigns/geo/devices reports, funnel, tone/cut engagement, and CSV exports; real download verified.
+- [x] Strict same-origin collection endpoint and versioned read APIs with scoped, hashed, show-once keys; creation, read use, rotation, revocation and last-used logging verified. Documentation, retention controls and optional signed purchase/signup webhook settings are included.
+- [x] Private events/sessions/visitors storage with admin-only reads, collection-only writes, query indexes and event-driven 25-month retention. API and dashboard use the same aggregate functions; burst test accepted 120 events and refused the 121st. All 87 project tests pass.
+- [ ] Production acceptance: deploy through the existing Cloudflare pipeline, visit hertones.com and confirm events appear in Live within seconds; also exercise employee/manufacturer route denial with a non-admin account. Preview admin, signed-out, privacy, API, dashboard and CSV checks passed.
+- [ ] Automatic purchase capture needs a real order-confirmation source from the external checkout provider. Purchase events, funnel reporting and signed outgoing webhooks are ready, but no completed-order callback currently exists.
