@@ -23,9 +23,10 @@ export const getSecurityDashboard = createServerFn({ method: "GET" })
 export const runDailySecurityReview = createServerFn({ method: "POST" })
   .middleware([requireTeamAdmin])
   .inputValidator(environmentSchema)
-  .handler(async ({ data }) => {
-    const { snapshotSecurityDay } = await import("./security-worker.server");
-    await snapshotSecurityDay(data.environment);
+  .handler(async ({ context, data }) => {
+    // Runs as the signed-in administrator, so it works on every host without the private database key.
+    const { error } = await context.supabase.rpc("prepare_security_review", { review_environment: data.environment });
+    if (error) { console.error(`[security-worker] review preparation failed [${error.code}]`); throw new Error("Daily review unavailable"); }
     return { ok: true };
   });
 

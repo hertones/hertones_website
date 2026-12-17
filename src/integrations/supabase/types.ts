@@ -92,6 +92,25 @@ export type Database = {
         }
         Relationships: []
       }
+      security_site_keys: {
+        Row: {
+          created_at: string
+          label: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          label: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          label?: string
+          token_hash?: string
+        }
+        Relationships: []
+      }
       sms_subscribers: {
         Row: {
           created_at: string
@@ -175,8 +194,20 @@ export type Database = {
         Returns: boolean
       }
       is_team_email_approved: { Args: { _email: string }; Returns: boolean }
+      prepare_security_review: {
+        Args: { review_environment: string }
+        Returns: undefined
+      }
       record_security_signal: {
         Args: { signal_environment: string; signal_kind: string }
+        Returns: undefined
+      }
+      record_site_security_signal: {
+        Args: {
+          signal_environment: string
+          signal_kind: string
+          site_token: string
+        }
         Returns: undefined
       }
       snapshot_security_day: {

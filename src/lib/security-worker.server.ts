@@ -12,13 +12,32 @@ export function securityEnvironment(hostname: string): "published" | "preview" {
   return PUBLISHED_HOSTS.has(hostname.toLowerCase()) ? "published" : "preview";
 }
 
+/** How this deployment may write warning counts: with the private key, with its own site key, or not at all. */
+export function securityRecorder(env: Record<string, string | undefined>): "private_key" | "site_key" | "none" {
+  if (!env["SUPABASE_URL"]) return "none";
+  if (env["SUPABASE_SERVICE_ROLE_KEY"]) return "private_key";
+  if (env["SUPABASE_PUBLISHABLE_KEY"] && env["SECURITY_WORKER_TOKEN"]) return "site_key";
+  return "none";
+}
+
 export async function recordSecurityRequest(url: string, status: number) {
   const parsed = new URL(url);
   const kind = classifySecuritySignal(parsed.pathname, status);
   if (!kind || parsed.pathname === "/api/public/security/daily") return;
+  const environment = securityEnvironment(parsed.hostname);
   try {
+    const route = securityRecorder(process.env);
+    if (route === "none") { console.error("[security-worker] event recording is not configured"); return; }
+    if (route === "site_key") {
+      // Sites hosted outside Lovable Cloud hold no private database key; they report with their own site key.
+      const { createClient } = await import("@supabase/supabase-js");
+      const client = createClient(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!, { auth: { persistSession: false, autoRefreshToken: false } });
+      const { error } = await client.rpc("record_site_security_signal", { site_token: process.env["SECURITY_WORKER_TOKEN"]!, signal_kind: kind, signal_environment: environment });
+      if (error) console.error(`[security-worker] event recording refused [${error.code}]`);
+      return;
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.rpc("record_security_signal", { signal_kind: kind, signal_environment: securityEnvironment(parsed.hostname) });
+    const { error } = await supabaseAdmin.rpc("record_security_signal", { signal_kind: kind, signal_environment: environment });
     if (error) console.error("[security-worker] event recording unavailable");
   } catch {
     // Monitoring must not change the shopper's response when storage fails.

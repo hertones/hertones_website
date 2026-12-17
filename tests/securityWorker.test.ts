@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { classifySecuritySignal, securityCounts, securityReview } from "../src/lib/securityWorker";
-import { securityEnvironment } from "../src/lib/security-worker.server";
+import { securityEnvironment, securityRecorder } from "../src/lib/security-worker.server";
 
 test("selected probe paths become fixed categories, never attacker-controlled report text", () => {
   expect(classifySecuritySignal("/.env?email=private@example.com", 404)).toBe("sensitive_path_probe");
@@ -33,4 +33,11 @@ test("only the live hertones hosts count as published traffic", () => {
   expect(securityEnvironment("hertones-lovable-dev.lovable.app")).toBe("published");
   expect(securityEnvironment("dev-env.hertones.com")).toBe("preview");
   expect(securityEnvironment("id-preview--bcbd621a-ec72-4800-8d62-4c36492ef485.lovable.app")).toBe("preview");
+});
+test("a site without the private key reports only when it holds its own site key", () => {
+  const base = { SUPABASE_URL: "https://example.test", SUPABASE_PUBLISHABLE_KEY: "public" };
+  expect(securityRecorder({ ...base, SUPABASE_SERVICE_ROLE_KEY: "private" })).toBe("private_key");
+  expect(securityRecorder({ ...base, SECURITY_WORKER_TOKEN: "site" })).toBe("site_key");
+  expect(securityRecorder(base)).toBe("none");
+  expect(securityRecorder({ SECURITY_WORKER_TOKEN: "site" })).toBe("none");
 });

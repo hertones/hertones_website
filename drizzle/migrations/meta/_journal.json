@@ -50,6 +50,13 @@
       "when": 1797543031716,
       "tag": "0006_team_roles_follow_current_approval",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797546100666,
+      "tag": "0007_site_security_recording",
+      "breakpoints": true
     }
   ]
 }
