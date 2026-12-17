@@ -98,7 +98,7 @@ export const SHOPIFY_TONE_ALIAS: Record<string, string> = {
   nude: "caramel",
 };
 
-const CUT_TO_SHOPIFY_SHAPE: Record<string, string> = {
+export const CUT_TO_SHOPIFY_SHAPE: Record<string, string> = {
   "brazilian-bikini": "brazilian-bikini",
   "high-rise-french-cut": "high-waisted",
   "boy-short": "boy-short",

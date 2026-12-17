@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchProducts, ShopifyProduct } from "@/lib/shopify";
 import { ProductCard } from "@/components/BestSellers";
 import SlipDressCard from "@/components/product/SlipDressCard";
+import { completeCutListing } from "@/lib/cutListing";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -12,7 +13,7 @@ const Collections = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchProducts(50).then(p => { setProducts(p); setLoading(false); }).catch(() => setLoading(false));
+    fetchProducts(50).then(p => { setProducts(completeCutListing(p)); setLoading(false); }).catch(() => setLoading(false));
   }, []);
 
   return (

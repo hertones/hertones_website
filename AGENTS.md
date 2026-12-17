@@ -46,3 +46,4 @@
 - Preload routes on link intent and reuse Shopify catalog reads through the short browser cache in shopify.ts so page changes do not wait on repeat requests; never cache cart calls.
 - Card Pre-Order Now labels only open the product page; ordering needs a size chosen there.
 - Products without a store listing add browser-only bag lines via localBag.ts (never sent to Shopify; checkout blocked while present) so the bag holds the exact choice; Your Bag names lines with bagLineTitle/bagLineOptions.
+- Build Shop by Cut and Shop All cards through completeCutListing so every cut lists all six tones even where the store lacks a shade.

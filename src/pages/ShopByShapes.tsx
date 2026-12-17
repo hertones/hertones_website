@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/BestSellers";
 import SlipDressCard from "@/components/product/SlipDressCard";
 import { Loader2, ShoppingBag } from "lucide-react";
 import { ACTIVE_CUTS, SLIP_DRESS } from "@/lib/productCatalog";
+import { completeCutListing } from "@/lib/cutListing";
 
 const ShopByShapes = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
@@ -24,7 +25,7 @@ const ShopByShapes = () => {
   useEffect(() => {
     fetchProducts(50)
       .then((p) => {
-        setProducts(p);
+        setProducts(completeCutListing(p));
         setLoading(false);
       })
       .catch(() => setLoading(false));
