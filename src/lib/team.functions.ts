@@ -2,16 +2,16 @@ import { createMiddleware, createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { validateNewsletterEmail } from "./newsletterValidation";
-import type { TeamRole } from "./teamAccess";
+import { ADMIN_ACCESS_REQUIRED, TEAM_ACCESS_REQUIRED, type TeamRole } from "./teamAccess";
 
-export const TEAM_ACCESS_REQUIRED = "Team access required";
+export { ADMIN_ACCESS_REQUIRED, TEAM_ACCESS_REQUIRED };
 
 export const requireTeamAdmin = createMiddleware({ type: "function" })
   .middleware([requireSupabaseAuth])
   .server(async ({ context, next }) => {
     const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (error) console.error(`[team] role check failed [${error.code}]`);
-    if (error || data !== true) throw new Error("Administrator access required");
+    if (error || data !== true) throw new Error(ADMIN_ACCESS_REQUIRED);
     return next();
   });
 

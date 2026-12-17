@@ -3,13 +3,16 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { getSecurityDashboard, runDailySecurityReview, explainSecurityReview } from "@/lib/security.functions";
+import { accessRedirectFor } from "@/lib/teamAccess";
 
 export const Route = createFileRoute("/_authenticated/admin/security")({
   beforeLoad: async () => {
     try {
       await getSecurityDashboard({ data: { environment: "published" } });
-    } catch {
-      throw redirect({ to: "/portal" });
+    } catch (error) {
+      // Only a confirmed "not an administrator" answer sends people back to the portal.
+      // Any other failure falls through so the page can say what actually went wrong.
+      if (accessRedirectFor(error) === "/portal") throw redirect({ to: "/portal" });
     }
   },
   component: SecurityPage,

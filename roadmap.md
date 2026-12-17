@@ -4,6 +4,9 @@
 - [x] Build private cybersecurity worker: real event counts, private alerts, daily report storage, and tested read-only AI explanation. Daily schedule is created but paused until the new portal is published.
 - [x] Connect the cybersecurity worker end to end: live event recording confirmed by a fresh counter row, daily review schedule activated, and hertones.com now counted as live traffic in tests.
 - [x] Daily security review schedule activated: runs 02:38 UTC every day against the live review route, which responds on both the live site and the preview.
+- [ ] Add the scheduled-review key to the dev-env.hertones.com deployment: without it the daily review address there returns a server error.
+- [ ] Redeploy dev-env.hertones.com from the current code: the build running there throws a router error on every page, which the local preview does not.
+- [x] Dev-environment sign-in bounce: the portal gate no longer sends every failure to the homepage; only a confirmed "not on the team" answer does, and a failed check now stays on the page to report itself.
 - [ ] Add defensive firewall protection for this site: verify hosting/provider capabilities and agree on bounded defensive rules before enabling visitor blocking.
 - [x] Private Hertones portal: login/roles only, approved-email team access, administrator security/subscriber pages, and manufacturer-only welcome page. Verified real admin approval, report writes, AI, and manufacturer denial using a temporary test account.
 - [ ] Owner's first account and recovery email delivery: create the approved administrator account and confirm the email; waits on owner action.

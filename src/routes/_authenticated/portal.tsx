@@ -4,14 +4,16 @@ import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { getTeamPortal, getTeamAccess, approveTeamAccess } from "@/lib/team.functions";
-import { canViewTeamSecurity, type TeamRole } from "@/lib/teamAccess";
+import { accessRedirectFor, canViewTeamSecurity, type TeamRole } from "@/lib/teamAccess";
 
 export const Route = createFileRoute("/_authenticated/portal")({
   beforeLoad: async () => {
     try {
       await getTeamPortal();
-    } catch {
-      throw redirect({ to: "/" });
+    } catch (error) {
+      // Only a confirmed "this email is not on the team" answer sends people to the storefront.
+      // Any other failure falls through so the page can say what actually went wrong.
+      if (accessRedirectFor(error) === "/") throw redirect({ to: "/" });
     }
   },
   component: TeamPortal,
