@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { decidePhoneWrite } from "../src/lib/phoneSignupGuard";
+import { decidePhoneWrite, phoneStepSucceeded } from "../src/lib/phoneSignupGuard";
 
 describe("phone signup guard", () => {
   test("an email that never signed up cannot add a number", () => {
@@ -16,5 +16,15 @@ describe("phone signup guard", () => {
 
   test("an unreadable contact is not written to", () => {
     expect(decidePhoneWrite(null)).toBe("unknown");
+  });
+
+  test("an email that never signed up gets the same answer as one that did", () => {
+    expect(phoneStepSucceeded("not_subscribed")).toBe(true);
+    expect(phoneStepSucceeded("already_has_number")).toBe(true);
+    expect(phoneStepSucceeded("write")).toBe(true);
+  });
+
+  test("a failed lookup still reports a failure", () => {
+    expect(phoneStepSucceeded("unknown")).toBe(false);
   });
 });

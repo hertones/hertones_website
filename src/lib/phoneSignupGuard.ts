@@ -14,3 +14,12 @@ export function decidePhoneWrite(state: BrevoContactState | null): PhoneWriteDec
   if (state.hasPhone) return "already_has_number";
   return "write";
 }
+
+/**
+ * What the form is told. An email that never signed up gets the same answer as
+ * one that did, so this step cannot be used to look up who is subscribed. Only
+ * a failed lookup, which says nothing about the email, reports a failure.
+ */
+export function phoneStepSucceeded(decision: PhoneWriteDecision): boolean {
+  return decision !== "unknown";
+}

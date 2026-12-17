@@ -74,16 +74,14 @@ export const subscribePhone = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { brevoContactState, upsertBrevoContact } = await import("./brevo.server");
-    const { decidePhoneWrite } = await import("./phoneSignupGuard");
+    const { decidePhoneWrite, phoneStepSucceeded } = await import("./phoneSignupGuard");
 
     // A number may only be added by someone who already signed up with this
     // email, and an existing number is never replaced.
     const decision = decidePhoneWrite(await brevoContactState(data.email));
-    if (decision === "not_subscribed" || decision === "unknown") {
-      return { ok: false as const };
-    }
-    if (decision === "already_has_number") {
-      return { ok: true as const };
+    if (decision !== "write") {
+      // Nothing is written; the answer does not reveal whether the email is subscribed.
+      return { ok: phoneStepSucceeded(decision) };
     }
 
     const { error } = await publicSupabase()
@@ -92,10 +90,10 @@ export const subscribePhone = createServerFn({ method: "POST" })
 
     if (error && error.code !== "23505") {
       console.error("[newsletter] sms insert failed", error);
-      return { ok: false as const };
+      return { ok: false };
     }
 
     await upsertBrevoContact({ email: data.email, phone: data.phone, source: "homepage_popup" });
 
-    return { ok: true as const };
+    return { ok: true };
   });
