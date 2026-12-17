@@ -4,9 +4,9 @@
 - [x] Build private cybersecurity worker: real event counts, private alerts, daily report storage, and tested read-only AI explanation. Daily schedule is created but paused until the new portal is published.
 - [x] Connect the cybersecurity worker end to end: live event recording confirmed by a fresh counter row, daily review schedule activated, and hertones.com now counted as live traffic in tests.
 - [x] Daily security review schedule activated: runs 02:38 UTC every day against the live review route, which responds on both the live site and the preview.
-- [ ] Connect the cybersecurity worker on dev-env.hertones.com: the dev site records nothing yet (three test probes left no count). The site-key reporting path is built and tested; waits on the owner adding a site key to Cloudflare runtime settings, after which the key's fingerprint must be registered and a dev-site probe confirmed.
-- [ ] AI explanations on the Cloudflare-hosted site: not available there (needs keys that only the Lovable-hosted address holds); daily reviews are still prepared by the schedule and by the administrator button.
-- [ ] Redeploy dev-env.hertones.com from the current code: the build running there throws a router error on every page, which the local preview does not.
+- [x] Connect the cybersecurity worker on dev-env.hertones.com: the dev site now reports with its own site key, and three test probes raised the sensitive-path count from 3 to 6. Dev-site activity is filed under Development / preview.
+- [ ] AI explanations on the Cloudflare-hosted site: the AI gateway needs `LOVABLE_API_KEY` in the Cloudflare runtime, which is not there yet; daily reviews are still prepared by the schedule and by the administrator button.
+- [x] Redeploy dev-env.hertones.com from the current code: the router error is gone; home, packs and sign-in load with no page errors.
 - [x] Dev-environment sign-in bounce: the portal gate no longer sends every failure to the homepage; only a confirmed "not on the team" answer does, and a failed check now stays on the page to report itself.
 - [ ] Add defensive firewall protection for this site: verify hosting/provider capabilities and agree on bounded defensive rules before enabling visitor blocking.
 - [x] Private Hertones portal: login/roles only, approved-email team access, administrator security/subscriber pages, and manufacturer-only welcome page. Verified real admin approval, report writes, AI, and manufacturer denial using a temporary test account.
@@ -113,7 +113,7 @@
 - [x] Homepage French Cut Chocolate: the video plays on its own on phone, tablet, and desktop; no hover needed.
 
 - [x] Fix French Cut Chocolate media links for external hosting; add actual media to public/images and public/videos; verify homepage playback and gallery photos in preview.
-- [ ] Keep hertones.com and www.hertones.com on the existing Cloudflare hosting. Use the existing GitHub-connected CI/CD pipeline for the portal too: verify /auth and /portal on dev-env.hertones.com, then use hertones.com/portal for production; do not create a separate Lovable-hosted portal domain.
+- [ ] Keep hertones.com and www.hertones.com on the existing Cloudflare hosting. Use the existing GitHub-connected CI/CD pipeline for the portal too: /auth and /portal verified on dev-env.hertones.com; still to do is the same check on hertones.com itself.
 - [x] Nude Boy Short: replace the 5th gallery photo with the uploaded rear view (1080x1920, fits the frame).
 - [x] Nude Boy Short: replace the last gallery photo with the uploaded studio product shot (1080x1920, fills the frame).
 
