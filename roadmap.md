@@ -137,3 +137,4 @@
 - [x] Fix the deep security scan findings: subscriber exports cannot carry spreadsheet formulas, a phone number can only be added by an email that already signed up and never replaces an existing one, and the signup form gives everyone the same thank-you.
 - [x] Pre-publish check: every page, link, photo and video on desktop and phone, plus menu, bag and signup click-through
 - [x] Full in-depth security re-scan (quick scan, deep scan, packages, database checks); removed submitted contact details from error logs and paused optional text signup until email-ownership verification exists. Email signup is unchanged; 56 tests and desktop/phone popup checks passed.
+- [x] Live-site signup test: owner submitted a real email on the published site and received the welcome email, confirming the email service and welcome workflow work end to end.
