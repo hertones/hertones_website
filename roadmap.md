@@ -1,6 +1,7 @@
 # Roadmap
 
 - [ ] Fresh security review requested December 17: basic security checks found no issues and 55 production dependencies have no known vulnerabilities; deep code scan running, awaiting its completion notification.
+- [ ] Add a private cybersecurity monitor with AI explanations: clarify review frequency and monitoring scope before enabling recurring checks; waiting on the owner's frequency choice.
 
 - [x] Restyle the Packs listing with image-first cards and tone previews, following the Shop page; keep “6 PACK ALL COLORS” and highlight its limited-time offer. Verified desktop and phone previews and product links.
 
