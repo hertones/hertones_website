@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { classifySecuritySignal, securityCounts, securityReview } from "../src/lib/securityWorker";
+import { securityEnvironment } from "../src/lib/security-worker.server";
 
 test("selected probe paths become fixed categories, never attacker-controlled report text", () => {
   expect(classifySecuritySignal("/.env?email=private@example.com", 404)).toBe("sensitive_path_probe");
@@ -24,4 +25,12 @@ test("warning thresholds never claim a confirmed hack or full protection", () =>
   expect(securityReview(securityCounts([{ kind: "server_error", count: 4 }])).status).toBe("no_selected_warning");
   expect(securityReview(securityCounts([{ kind: "server_error", count: 5 }])).status).toBe("needs_review");
   expect(securityReview(securityCounts([{ kind: "sensitive_path_probe", count: 1 }])).status).toBe("needs_review");
+});
+
+test("only the live hertones hosts count as published traffic", () => {
+  expect(securityEnvironment("hertones.com")).toBe("published");
+  expect(securityEnvironment("www.hertones.com")).toBe("published");
+  expect(securityEnvironment("hertones-lovable-dev.lovable.app")).toBe("published");
+  expect(securityEnvironment("dev-env.hertones.com")).toBe("preview");
+  expect(securityEnvironment("id-preview--bcbd621a-ec72-4800-8d62-4c36492ef485.lovable.app")).toBe("preview");
 });

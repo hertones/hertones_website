@@ -1,7 +1,15 @@
 import { classifySecuritySignal } from "./securityWorker";
 
+/** Hosts whose traffic counts as the live hertones site; everything else is a development stage. */
+const PUBLISHED_HOSTS = new Set([
+  "hertones.com",
+  "www.hertones.com",
+  "hertones-lovable-dev.lovable.app",
+  "project--bcbd621a-ec72-4800-8d62-4c36492ef485.lovable.app",
+]);
+
 export function securityEnvironment(hostname: string): "published" | "preview" {
-  return hostname === "hertones-lovable-dev.lovable.app" || hostname === "project--bcbd621a-ec72-4800-8d62-4c36492ef485.lovable.app" ? "published" : "preview";
+  return PUBLISHED_HOSTS.has(hostname.toLowerCase()) ? "published" : "preview";
 }
 
 export async function recordSecurityRequest(url: string, status: number) {

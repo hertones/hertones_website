@@ -2,7 +2,8 @@
 
 - [x] Fresh security review requested December 17: fixed the deep scan's oversized signup-input warning; bounded email validation and worker classification tests pass (62 tests total).
 - [x] Build private cybersecurity worker: real event counts, private alerts, daily report storage, and tested read-only AI explanation. Daily schedule is created but paused until the new portal is published.
-- [ ] Activate and verify the daily security schedule after publishing the new portal; waits on owner publishing.
+- [x] Connect the cybersecurity worker end to end: live event recording confirmed by a fresh counter row, daily review schedule activated, and hertones.com now counted as live traffic in tests.
+- [x] Daily security review schedule activated: runs 02:38 UTC every day against the live review route, which responds on both the live site and the preview.
 - [ ] Add defensive firewall protection for this site: verify hosting/provider capabilities and agree on bounded defensive rules before enabling visitor blocking.
 - [x] Private Hertones portal: login/roles only, approved-email team access, administrator security/subscriber pages, and manufacturer-only welcome page. Verified real admin approval, report writes, AI, and manufacturer denial using a temporary test account.
 - [ ] Owner's first account and recovery email delivery: create the approved administrator account and confirm the email; waits on owner action.
