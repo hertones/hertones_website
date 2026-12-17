@@ -47,3 +47,4 @@
 - Card Pre-Order Now labels only open the product page; ordering needs a size chosen there.
 - Products without a store listing add browser-only bag lines via localBag.ts (never sent to Shopify; checkout blocked while present) so the bag holds the exact choice; Your Bag names lines with bagLineTitle/bagLineOptions.
 - Build Shop by Cut and Shop All cards through completeCutListing so every cut lists all six tones even where the store lacks a shade.
+- Keep keep_vars and the public Supabase runtime vars in wrangler.jsonc: a wrangler deploy otherwise deletes dashboard-set Text variables and portal sign-in checks fail; private values stay dashboard Secrets.

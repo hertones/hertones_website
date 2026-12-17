@@ -4,6 +4,13 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Deploys keep the variables and secrets set in the Cloudflare dashboard instead of wiping them.
+  "keep_vars": true,
+  // Public connection settings the running site needs to check sign-ins (not private keys).
+  "vars": {
+    "SUPABASE_URL": "https://c--8fff9f17-f4fc-4f83-bc47-224e9839b1e7-prod.lovable.cloud",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_clOKxaKD396HOsGqot-vIg_m0Gi79cb"
+  },
   "previews": {}
 }
 
