@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -7,6 +7,13 @@ import { getTeamPortal, getTeamAccess, approveTeamAccess } from "@/lib/team.func
 import { canViewTeamSecurity, type TeamRole } from "@/lib/teamAccess";
 
 export const Route = createFileRoute("/_authenticated/portal")({
+  beforeLoad: async () => {
+    try {
+      await getTeamPortal();
+    } catch {
+      throw redirect({ to: "/" });
+    }
+  },
   component: TeamPortal,
   head: () => ({ meta: [
     { title: "Private Portal | hertones" }, { name: "description", content: "Private access for the hertones team and manufacturer." },

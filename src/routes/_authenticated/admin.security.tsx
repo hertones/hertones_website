@@ -1,10 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { getSecurityDashboard, runDailySecurityReview, explainSecurityReview } from "@/lib/security.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/security")({
+  beforeLoad: async () => {
+    try {
+      await getSecurityDashboard({ data: { environment: "published" } });
+    } catch {
+      throw redirect({ to: "/portal" });
+    }
+  },
   component: SecurityPage,
   head: () => ({ meta: [ { title: "Security Worker | hertones" }, { name: "description", content: "Private hertones security monitoring and daily reviews." }, { name: "robots", content: "noindex, nofollow" }, { property: "og:title", content: "Security Worker | hertones" }, { property: "og:description", content: "Private security monitoring." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
 });

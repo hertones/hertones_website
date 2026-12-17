@@ -2,6 +2,9 @@ import { createMiddleware, createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { validateNewsletterEmail } from "./newsletterValidation";
+import type { TeamRole } from "./teamAccess";
+
+export const TEAM_ACCESS_REQUIRED = "Team access required";
 
 export const requireTeamAdmin = createMiddleware({ type: "function" })
   .middleware([requireSupabaseAuth])
@@ -16,8 +19,13 @@ export const getTeamPortal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase.rpc("claim_team_access");
-    if (error) throw new Error("Could not check your team access");
-    return { roles: data ?? [] };
+    if (error) {
+      console.error(`[team] access check failed [${error.code}]`);
+      throw new Error("Could not check your team access");
+    }
+    const roles = (data ?? []) as TeamRole[];
+    if (!roles.length) throw new Error(TEAM_ACCESS_REQUIRED);
+    return { roles };
   });
 
 export const getTeamAccess = createServerFn({ method: "GET" })

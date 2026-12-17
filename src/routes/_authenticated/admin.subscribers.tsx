@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -7,6 +7,10 @@ import { getSubscribers } from "@/lib/admin.functions";
 import { toCsv } from "@/lib/csv";
 
 export const Route = createFileRoute("/_authenticated/admin/subscribers")({
+  beforeLoad: async () => {
+    const access = await getSubscribers().catch(() => null);
+    if (!access?.isAdmin) throw redirect({ to: "/portal" });
+  },
   component: SubscribersPage,
   head: () => ({
     meta: [
