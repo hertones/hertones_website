@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { getSubscribers } from "@/lib/admin.functions";
+import { toCsv } from "@/lib/csv";
 
 export const Route = createFileRoute("/_authenticated/admin/subscribers")({
   component: SubscribersPage,
@@ -20,10 +21,6 @@ export const Route = createFileRoute("/_authenticated/admin/subscribers")({
   }),
 });
 
-function toCsv(rows: Record<string, unknown>[], columns: string[]) {
-  const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  return [columns.join(","), ...rows.map((r) => columns.map((c) => escape(r[c])).join(","))].join("\n");
-}
 
 function download(name: string, contents: string) {
   const url = URL.createObjectURL(new Blob([contents], { type: "text/csv;charset=utf-8;" }));

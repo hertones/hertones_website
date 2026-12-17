@@ -1,3 +1,5 @@
+import type { BrevoContactState } from "./phoneSignupGuard";
+
 const BREVO_BASE = "https://api.brevo.com/v3";
 
 
@@ -43,6 +45,21 @@ export async function brevoContactExists(email: string): Promise<boolean | null>
     return null;
   } catch (error) {
     console.error("[brevo] contact lookup threw", error);
+    return null;
+  }
+}
+
+/** Whether a Brevo contact exists and already has an SMS number. Null when the check could not run. */
+export async function brevoContactState(email: string): Promise<BrevoContactState | null> {
+  try {
+    const res = await brevoFetch(`/contacts/${encodeURIComponent(email)}`, { method: "GET" });
+    if (res.status === 404) return { exists: false, hasPhone: false };
+    if (!res.ok) return null;
+    const parsed = JSON.parse(res.body) as { attributes?: Record<string, unknown> };
+    const sms = parsed.attributes?.["SMS"];
+    return { exists: true, hasPhone: typeof sms === "string" && sms.trim().length > 0 };
+  } catch (error) {
+    console.error("[brevo] contact state threw", error);
     return null;
   }
 }

@@ -114,11 +114,7 @@ const EmailSignupModal = () => {
       });
       if (!res.ok) {
         setSubmitting(false);
-        if ("duplicate" in res && res.duplicate) {
-          setEmailError("This email is already on our list.");
-        } else {
-          setEmailError("Something went wrong. Please try again.");
-        }
+        setEmailError("Something went wrong. Please try again.");
         return;
       }
     } catch {

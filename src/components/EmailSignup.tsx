@@ -19,8 +19,6 @@ const EmailSignup = () => {
       if (result.ok) {
         toast.success("Welcome to hertones", { description: "You'll hear from us soon." });
         setEmail("");
-      } else if ("duplicate" in result && result.duplicate) {
-        toast.error("This email is already on our list.");
       } else {
         toast.error("Something went wrong", { description: "Please try again." });
       }

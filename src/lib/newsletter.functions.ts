@@ -34,7 +34,9 @@ export const subscribeEmail = createServerFn({ method: "POST" })
     // Brevo's contact list is the single source of truth for duplicates.
     // This runs before any Brevo write or welcome email.
     const existsInBrevo = await brevoContactExists(data.email);
-    if (existsInBrevo === true) return { ok: false as const, duplicate: true as const };
+    // An email that is already on the list gets the same answer as a new one,
+    // so the form cannot be used to look up who is subscribed.
+    if (existsInBrevo === true) return { ok: true as const };
     if (existsInBrevo === null) {
       // Could not reach Brevo — fail safe rather than risk a duplicate welcome email.
       return { ok: false as const };
@@ -71,6 +73,19 @@ export const subscribePhone = createServerFn({ method: "POST" })
     return { email, phone };
   })
   .handler(async ({ data }) => {
+    const { brevoContactState, upsertBrevoContact } = await import("./brevo.server");
+    const { decidePhoneWrite } = await import("./phoneSignupGuard");
+
+    // A number may only be added by someone who already signed up with this
+    // email, and an existing number is never replaced.
+    const decision = decidePhoneWrite(await brevoContactState(data.email));
+    if (decision === "not_subscribed" || decision === "unknown") {
+      return { ok: false as const };
+    }
+    if (decision === "already_has_number") {
+      return { ok: true as const };
+    }
+
     const { error } = await publicSupabase()
       .from("sms_subscribers")
       .insert({ email: data.email, phone: data.phone, source: "homepage_popup" });
@@ -80,7 +95,6 @@ export const subscribePhone = createServerFn({ method: "POST" })
       return { ok: false as const };
     }
 
-    const { upsertBrevoContact } = await import("./brevo.server");
     await upsertBrevoContact({ email: data.email, phone: data.phone, source: "homepage_popup" });
 
     return { ok: true as const };
