@@ -174,6 +174,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_team_email_approved: { Args: { _email: string }; Returns: boolean }
       record_security_signal: {
         Args: { signal_environment: string; signal_kind: string }
         Returns: undefined

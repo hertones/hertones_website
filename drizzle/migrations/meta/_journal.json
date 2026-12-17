@@ -29,6 +29,20 @@
       "when": 1797541287958,
       "tag": "0003_authenticated_role_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797542363296,
+      "tag": "0004_restrict_signup_to_approved_team_emails",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797542448232,
+      "tag": "0005_fix_team_signup_guard_role_check",
+      "breakpoints": true
     }
   ]
 }

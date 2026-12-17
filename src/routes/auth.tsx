@@ -48,6 +48,14 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     const creds = { email: email.trim(), password };
+    if (mode === "signup") {
+      const { data: approved, error: approvalError } = await supabase.rpc("is_team_email_approved", { _email: creds.email });
+      setBusy(false);
+      if (approvalError || !approved) {
+        toast.error("This email hasn't been approved for the hertones team yet.");
+        return;
+      }
+    }
     const { data, error } =
       mode === "signin"
         ? await supabase.auth.signInWithPassword(creds)

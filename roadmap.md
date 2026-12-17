@@ -147,3 +147,6 @@
 - [x] Pre-publish check: every page, link, photo and video on desktop and phone, plus menu, bag and signup click-through
 - [x] Full in-depth security re-scan (quick scan, deep scan, packages, database checks); removed submitted contact details from error logs and paused optional text signup until email-ownership verification exists. Email signup is unchanged; 56 tests and desktop/phone popup checks passed.
 - [x] Live-site signup test: owner submitted a real email on the published site and received the welcome email, confirming the email service and welcome workflow work end to end.
+- [x] Portal access is hard-gated: a signed-in shopper who opens /portal, /admin/security or /admin/subscribers is sent back to the storefront; a signed-out visitor still goes to the sign-in page.
+- [x] Account creation restricted to approved team emails only: the sign-in page refuses an unapproved email, and the database refuses it too. Approved emails still create accounts.
+- [x] Owner decision on the portal address: keep it at hertones.com/portal on the existing Cloudflare hosting; no separate portal subdomain or DNS change.
