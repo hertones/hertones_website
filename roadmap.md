@@ -108,7 +108,7 @@
 - [x] Homepage French Cut Chocolate: the video plays on its own on phone, tablet, and desktop; no hover needed.
 
 - [x] Fix French Cut Chocolate media links for external hosting; add actual media to public/images and public/videos; verify homepage playback and gallery photos in preview.
-- [ ] Connect hertones.com to this Lovable-hosted site through Project Settings → Domains, then publish and verify the site there; no external Cloudflare deployment is needed.
+- [ ] Keep hertones.com and www.hertones.com on the existing Cloudflare hosting. Use the existing GitHub-connected CI/CD pipeline for the portal too: verify /auth and /portal on dev-env.hertones.com, then use hertones.com/portal for production; do not create a separate Lovable-hosted portal domain.
 - [x] Nude Boy Short: replace the 5th gallery photo with the uploaded rear view (1080x1920, fits the frame).
 - [x] Nude Boy Short: replace the last gallery photo with the uploaded studio product shot (1080x1920, fills the frame).
 
