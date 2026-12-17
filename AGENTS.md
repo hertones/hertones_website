@@ -42,9 +42,9 @@
 - Serve every site image and video from public/images and public/videos by plain path, never from .asset.json pointers, because the external Cloudflare site cannot resolve Lovable-relative asset URLs.
 - Packs listing tone previews use the 3:4 "-card-" files in public/images/packs so the photo backdrop fills the card; the 6-Pack card shows no tone row.
 - Packs listing cards are one bordered card holding a square photo and the details beneath it, three per row from tablet up.
-- Packs listing photos all sit on the same flat backdrop (rgb 234,231,220, #EAE7DC), and the whole card uses that same color; the 6-Pack card uses public/images/packs/six-colors-card.webp so the shared pack-6 photo elsewhere stays untouched.
+- Packs listing photos and cards share one flat backdrop (#EAE7DC); the 6-Pack card uses public/images/packs/six-colors-card.webp so the shared pack-6 photo stays untouched.
 - Preload routes on link intent and reuse Shopify catalog reads through the short browser cache in shopify.ts so page changes do not wait on repeat requests; never cache cart calls.
 - Card Pre-Order Now labels only open the product page; ordering needs a size chosen there.
 - Products without a store listing add browser-only bag lines via localBag.ts (never sent to Shopify; checkout blocked while present) so the bag holds the exact choice; Your Bag names lines with bagLineTitle/bagLineOptions.
 - Build Shop by Cut and Shop All cards through completeCutListing so every cut lists all six tones even where the store lacks a shade.
-- Keep keep_vars and the public Supabase runtime vars in wrangler.jsonc: a wrangler deploy otherwise deletes dashboard-set Text variables and portal sign-in checks fail; private values stay dashboard Secrets.
+- Keep keep_vars and the public Supabase vars in wrangler.jsonc so deploys don't wipe runtime settings.
