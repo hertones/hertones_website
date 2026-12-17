@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { classifySecuritySignal, securityCounts, securityReview } from "../src/lib/securityWorker";
-import { securityEnvironment, securityRecorder } from "../src/lib/security-worker.server";
+import { securityEnvironment, securityExplanationMode, securityRecorder } from "../src/lib/security-worker.server";
 
 test("selected probe paths become fixed categories, never attacker-controlled report text", () => {
   expect(classifySecuritySignal("/.env?email=private@example.com", 404)).toBe("sensitive_path_probe");
@@ -40,4 +40,12 @@ test("a site without the private key reports only when it holds its own site key
   expect(securityRecorder({ ...base, SECURITY_WORKER_TOKEN: "site" })).toBe("site_key");
   expect(securityRecorder(base)).toBe("none");
   expect(securityRecorder({ SECURITY_WORKER_TOKEN: "site" })).toBe("none");
+});
+
+test("only Lovable runs AI directly; Cloudflare uses the bounded review route", () => {
+  const remote = { SECURITY_REVIEW_SERVICE_URL: "https://project--example.lovable.app/api/public/security/explain", SECURITY_WORKER_TOKEN: "site" };
+  expect(securityExplanationMode({ ...remote, SUPABASE_SERVICE_ROLE_KEY: "private" })).toBe("local");
+  expect(securityExplanationMode(remote)).toBe("remote");
+  expect(securityExplanationMode({ SECURITY_WORKER_TOKEN: "site" })).toBe("unavailable");
+  expect(securityExplanationMode({ SECURITY_REVIEW_SERVICE_URL: remote.SECURITY_REVIEW_SERVICE_URL })).toBe("unavailable");
 });

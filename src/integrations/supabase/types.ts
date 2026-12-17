@@ -182,6 +182,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      authorize_security_site: {
+        Args: { site_token: string }
+        Returns: boolean
+      }
       claim_team_access: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"][]

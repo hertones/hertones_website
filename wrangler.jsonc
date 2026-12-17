@@ -9,7 +9,8 @@
   // Public connection settings the running site needs to check sign-ins (not private keys).
   "vars": {
     "SUPABASE_URL": "https://c--8fff9f17-f4fc-4f83-bc47-224e9839b1e7-prod.lovable.cloud",
-    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_clOKxaKD396HOsGqot-vIg_m0Gi79cb"
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_clOKxaKD396HOsGqot-vIg_m0Gi79cb",
+    "SECURITY_REVIEW_SERVICE_URL": "https://project--bcbd621a-ec72-4800-8d62-4c36492ef485.lovable.app/api/public/security/explain"
   },
   "previews": {}
 }

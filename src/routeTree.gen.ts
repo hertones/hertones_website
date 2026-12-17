@@ -27,6 +27,7 @@ import { Route as ProductSlipDressRouteImport } from './routes/product.slip-dres
 import { Route as AuthenticatedAdminSecurityRouteImport } from './routes/_authenticated/admin.security'
 import { Route as AuthenticatedAdminSubscribersRouteImport } from './routes/_authenticated/admin.subscribers'
 import { Route as ApiPublicSecurityDailyRouteImport } from './routes/api/public/security/daily'
+import { Route as ApiPublicSecurityExplainRouteImport } from './routes/api/public/security/explain'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -119,6 +120,12 @@ const ApiPublicSecurityDailyRoute = ApiPublicSecurityDailyRouteImport.update({
   path: '/api/public/security/daily',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSecurityExplainRoute =
+  ApiPublicSecurityExplainRouteImport.update({
+    id: '/api/public/security/explain',
+    path: '/api/public/security/explain',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
+  '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -157,6 +165,7 @@ export interface FileRoutesByTo {
   '/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
+  '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -178,6 +187,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/_authenticated/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
+  '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/admin/security'
     | '/admin/subscribers'
     | '/api/public/security/daily'
+    | '/api/public/security/explain'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -218,6 +229,7 @@ export interface FileRouteTypes {
     | '/admin/security'
     | '/admin/subscribers'
     | '/api/public/security/daily'
+    | '/api/public/security/explain'
   id:
     | '__root__'
     | '/'
@@ -238,6 +250,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/security'
     | '/_authenticated/admin/subscribers'
     | '/api/public/security/daily'
+    | '/api/public/security/explain'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -256,6 +269,7 @@ export interface RootRouteChildren {
   ProductHandleRoute: typeof ProductHandleRoute
   ProductSlipDressRoute: typeof ProductSlipDressRoute
   ApiPublicSecurityDailyRoute: typeof ApiPublicSecurityDailyRoute
+  ApiPublicSecurityExplainRoute: typeof ApiPublicSecurityExplainRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -386,6 +400,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSecurityDailyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/security/explain': {
+      id: '/api/public/security/explain'
+      path: '/api/public/security/explain'
+      fullPath: '/api/public/security/explain'
+      preLoaderRoute: typeof ApiPublicSecurityExplainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -420,6 +441,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductHandleRoute: ProductHandleRoute,
   ProductSlipDressRoute: ProductSlipDressRoute,
   ApiPublicSecurityDailyRoute: ApiPublicSecurityDailyRoute,
+  ApiPublicSecurityExplainRoute: ApiPublicSecurityExplainRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

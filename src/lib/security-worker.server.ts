@@ -20,6 +20,13 @@ export function securityRecorder(env: Record<string, string | undefined>): "priv
   return "none";
 }
 
+/** Keep the AI credential on Lovable; external hosts call only the bounded review route. */
+export function securityExplanationMode(env: Record<string, string | undefined>): "local" | "remote" | "unavailable" {
+  if (env["SUPABASE_SERVICE_ROLE_KEY"]) return "local";
+  if (env["SECURITY_REVIEW_SERVICE_URL"] && env["SECURITY_WORKER_TOKEN"]) return "remote";
+  return "unavailable";
+}
+
 export async function recordSecurityRequest(url: string, status: number) {
   const parsed = new URL(url);
   const kind = classifySecuritySignal(parsed.pathname, status);

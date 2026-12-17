@@ -5,10 +5,11 @@
 - [x] Connect the cybersecurity worker end to end: live event recording confirmed by a fresh counter row, daily review schedule activated, and hertones.com now counted as live traffic in tests.
 - [x] Daily security review schedule activated: runs 02:38 UTC every day against the live review route, which responds on both the live site and the preview.
 - [x] Connect the cybersecurity worker on dev-env.hertones.com: the dev site now reports with its own site key, and three test probes raised the sensitive-path count from 3 to 6. Dev-site activity is filed under Development / preview.
-- [ ] AI explanations on the Cloudflare-hosted site: the AI gateway needs `LOVABLE_API_KEY` in the Cloudflare runtime, which is not there yet; daily reviews are still prepared by the schedule and by the administrator button.
+- [ ] AI explanations on the Cloudflare-hosted site: the admin button now uses a key-checked, report-only Lovable route, so no AI key is copied to Cloudflare. A real explanation was generated and saved through the secured local route; wrong keys and invalid requests were refused. End-to-end dev-site use still needs the route published on Lovable and the current code deployed to dev-env.hertones.com.
 - [x] Redeploy dev-env.hertones.com from the current code: the router error is gone; home, packs and sign-in load with no page errors.
 - [x] Dev-environment sign-in bounce: the portal gate no longer sends every failure to the homepage; only a confirmed "not on the team" answer does, and a failed check now stays on the page to report itself.
-- [ ] Add defensive firewall protection for this site: verify hosting/provider capabilities and agree on bounded defensive rules before enabling visitor blocking.
+- [x] Decide how to block attackers: Cloudflare managed protection and bounded request limits enforce blocks; the AI worker stays read-only and never changes firewall rules.
+- [ ] Enable defensive blocking in Cloudflare: turn on the available managed protection, review matched traffic, then add bounded request limits for abusive login/API bursts. Dashboard settings have not been changed.
 - [x] Private Hertones portal: login/roles only, approved-email team access, administrator security/subscriber pages, and manufacturer-only welcome page. Verified real admin approval, report writes, AI, and manufacturer denial using a temporary test account.
 - [ ] Owner's first account and recovery email delivery: create the approved administrator account and confirm the email; waits on owner action.
 - [x] Reuse old operations portal's accessible login design; keep security/team first as chosen and connect to this site's real authenticated services. Old records/server code are not imported; store tools deferred by owner.

@@ -57,6 +57,13 @@
       "when": 1797546100666,
       "tag": "0007_site_security_recording",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797546898558,
+      "tag": "0008_authorize_security_review_site",
+      "breakpoints": true
     }
   ]
 }
