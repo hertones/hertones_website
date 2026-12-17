@@ -20,14 +20,15 @@ export type SmsSubscriber = {
 export const getSubscribers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data: roleRow } = await context.supabase
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", context.userId)
-      .eq("role", "admin")
-      .maybeSingle();
+    // has_role only counts a role while the account's email is still on the
+    // approved team list, so withdrawn approval ends access immediately.
+    const { data: isAdmin, error: roleError } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "admin",
+    });
+    if (roleError) console.error(`[admin] role check failed [${roleError.code}]`);
 
-    if (!roleRow) {
+    if (roleError || isAdmin !== true) {
       return { isAdmin: false as const, emails: [] as EmailSubscriber[], texts: [] as SmsSubscriber[] };
     }
 

@@ -43,6 +43,13 @@
       "when": 1797542448232,
       "tag": "0005_fix_team_signup_guard_role_check",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797543031716,
+      "tag": "0006_team_roles_follow_current_approval",
+      "breakpoints": true
     }
   ]
 }

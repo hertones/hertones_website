@@ -48,14 +48,6 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     const creds = { email: email.trim(), password };
-    if (mode === "signup") {
-      const { data: approved, error: approvalError } = await supabase.rpc("is_team_email_approved", { _email: creds.email });
-      setBusy(false);
-      if (approvalError || !approved) {
-        toast.error("This email hasn't been approved for the hertones team yet.");
-        return;
-      }
-    }
     const { data, error } =
       mode === "signin"
         ? await supabase.auth.signInWithPassword(creds)
@@ -65,7 +57,11 @@ function AuthPage() {
           });
     setBusy(false);
     if (error) {
-      toast.error("Could not sign in or create the account. Check your details and try again.");
+      toast.error(
+        mode === "signup"
+          ? "Could not create the account. Team accounts need an email the hertones team has approved."
+          : "Could not sign in. Check your details and try again.",
+      );
       return;
     }
     if (mode === "signup") {
