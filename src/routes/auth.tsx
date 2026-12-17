@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { signInWithPassword } from "@/lib/signIn.functions";
+import { signInPauseMessage } from "@/lib/signInPause";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -22,6 +25,7 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const signIn = useServerFn(signInWithPassword);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -48,27 +52,42 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     const creds = { email: email.trim(), password };
-    const { data, error } =
-      mode === "signin"
-        ? await supabase.auth.signInWithPassword(creds)
-        : await supabase.auth.signUp({
-            ...creds,
-            options: { emailRedirectTo: `${window.location.origin}/auth` },
-          });
-    setBusy(false);
-    if (error) {
-      toast.error(
-        mode === "signup"
-          ? "Could not create the account. Team accounts need an email the hertones team has approved."
-          : "Could not sign in. Check your details and try again.",
-      );
+    if (mode === "signin") {
+      // Sign-in goes through the site's server so repeated guesses are counted and paused.
+      let failure = "Could not sign in right now. Please try again in a moment.";
+      try {
+        const result = await signIn({ data: creds });
+        if (result.status === "ok") {
+          const { error } = await supabase.auth.setSession(result.session);
+          if (!error) {
+            setBusy(false);
+            navigate({ to: "/portal" });
+            return;
+          }
+        } else if (result.status === "paused") {
+          failure = signInPauseMessage(result.retryAfterSeconds);
+        } else if (result.status === "invalid") {
+          failure = "Could not sign in. Check your details and try again.";
+        }
+      } catch {
+        // keep the generic message
+      }
+      setBusy(false);
+      toast.error(failure);
       return;
     }
-    if (mode === "signup") {
-      if (!data.session) {
-        setConfirmation(true);
-        return;
-      }
+    const { data, error } = await supabase.auth.signUp({
+      ...creds,
+      options: { emailRedirectTo: `${window.location.origin}/auth` },
+    });
+    setBusy(false);
+    if (error) {
+      toast.error("Could not create the account. Team accounts need an email the hertones team has approved.");
+      return;
+    }
+    if (!data.session) {
+      setConfirmation(true);
+      return;
     }
     navigate({ to: "/portal" });
   };

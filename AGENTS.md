@@ -48,3 +48,4 @@
 - Products without a store listing add browser-only bag lines via localBag.ts (never sent to Shopify; checkout blocked while present) so the bag holds the exact choice; Your Bag names lines with bagLineTitle/bagLineOptions.
 - Build Shop by Cut and Shop All cards through completeCutListing so every cut lists all six tones even where the store lacks a shade.
 - Keep keep_vars and the public Supabase vars in wrangler.jsonc so deploys don't wipe runtime settings
+- Password sign-in uses the signInWithPassword server function, never the browser client, so every attempt is counted first.

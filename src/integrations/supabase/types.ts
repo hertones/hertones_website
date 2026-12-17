@@ -111,6 +111,28 @@ export type Database = {
         }
         Relationships: []
       }
+      sign_in_attempts: {
+        Row: {
+          attempts: number
+          email_hash: string
+          locked_until: string | null
+          window_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          email_hash: string
+          locked_until?: string | null
+          window_started_at?: string
+        }
+        Update: {
+          attempts?: number
+          email_hash?: string
+          locked_until?: string | null
+          window_started_at?: string
+        }
+        Relationships: []
+      }
       sms_subscribers: {
         Row: {
           created_at: string
@@ -190,6 +212,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"][]
       }
+      clear_sign_in_attempts: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -214,6 +240,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      register_sign_in_attempt: { Args: { _email: string }; Returns: number }
       snapshot_security_day: {
         Args: { review_day: string; review_environment: string }
         Returns: undefined
