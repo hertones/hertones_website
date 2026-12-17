@@ -9,7 +9,7 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Team Sign In | hertones" },
-      { name: "description", content: "Private sign-in for the hertones team to manage the launch list." },
+      { name: "description", content: "Private sign-in for approved Hertones admins, employees, and the manufacturer." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Team Sign In | hertones" },
       { property: "og:description", content: "Private sign-in for the hertones team." },
@@ -27,17 +27,18 @@ function AuthPage() {
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/admin/subscribers" });
+      if (data.user) navigate({ to: "/portal" });
     });
   }, [navigate]);
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [confirmation, setConfirmation] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
     const creds = { email: email.trim(), password };
-    const { error } =
+    const { data, error } =
       mode === "signin"
         ? await supabase.auth.signInWithPassword(creds)
         : await supabase.auth.signUp({
@@ -46,20 +47,24 @@ function AuthPage() {
           });
     setBusy(false);
     if (error) {
-      toast.error(error.message);
+      toast.error("Could not sign in or create the account. Check your details and try again.");
       return;
     }
     if (mode === "signup") {
-      toast.success("Account created. Ask for admin access to view the list.");
+      if (!data.session) {
+        setConfirmation(true);
+        return;
+      }
     }
-    navigate({ to: "/admin/subscribers" });
+    navigate({ to: "/portal" });
   };
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-background px-6">
       <div className="w-full max-w-sm">
         <h1 className="font-serif text-3xl mb-2">{mode === "signin" ? "Team sign in" : "Create account"}</h1>
-        <p className="text-sm text-muted-foreground mb-8">Access the hertones launch list.</p>
+        <p className="text-sm text-muted-foreground mb-8">Private portal for approved Hertones admins, employees, and the manufacturer. Creating an account does not grant team access.</p>
+        {confirmation && <p role="status" className="border border-border p-4 text-sm mb-6">Check your inbox to confirm your email, then sign in. Team access is available only for approved email addresses.</p>}
         <form onSubmit={submit} className="space-y-4">
           <input
             type="email"
@@ -67,6 +72,9 @@ function AuthPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
+            aria-label="Email"
+            autoComplete="email"
+            maxLength={255}
             className="w-full border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-foreground"
           />
           <input
@@ -76,6 +84,8 @@ function AuthPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Password"
+            aria-label="Password"
+            autoComplete={mode === "signin" ? "current-password" : "new-password"}
             className="w-full border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-foreground"
           />
           <button

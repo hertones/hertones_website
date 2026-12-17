@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { validateNewsletterEmail } from "./newsletterValidation";
 
 function publicSupabase() {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
@@ -21,8 +20,7 @@ function publicSupabase() {
 
 export const subscribeEmail = createServerFn({ method: "POST" })
   .inputValidator((input: { email: string; preference?: string; source?: string; firstName?: string }) => {
-    const email = String(input?.email ?? "").trim().toLowerCase();
-    if (!EMAIL_RE.test(email) || email.length > 255) throw new Error("Invalid email address");
+    const email = validateNewsletterEmail(input?.email);
     const preference = String(input?.preference ?? "everything").slice(0, 64);
     const source = String(input?.source ?? "homepage_popup").slice(0, 64);
     const firstName = String(input?.firstName ?? "").trim().slice(0, 64);

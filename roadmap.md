@@ -1,7 +1,10 @@
 # Roadmap
 
-- [ ] Fresh security review requested December 17: basic security checks found no issues and 55 production dependencies have no known vulnerabilities; deep code scan running, awaiting its completion notification.
+- [x] Fresh security review requested December 17: fixed the deep scan's oversized signup-input warning; bounded email validation and worker classification tests pass (62 tests total).
 - [ ] Build a private cybersecurity worker for Hertones: daily reviews and event alerts confirmed. Owner says there is no site admin; choose email delivery or a private control page before setting up access and recurring monitoring.
+- [ ] Add defensive firewall protection for this site: verify hosting/provider capabilities and agree on bounded defensive rules before enabling visitor blocking.
+- [ ] Add the private Hertones portal: login and roles only; manufacturer has portal-only access; first administrator is ashia@hertones.com. Build approved-email access, roles, and security page.
+- [ ] Reuse accessible code from the old operations portal: public screen structure recovered; private records/server code unavailable. Confirm operations scope; new portal must use this site's own authenticated connections.
 
 - [x] Restyle the Packs listing with image-first cards and tone previews, following the Shop page; keep “6 PACK ALL COLORS” and highlight its limited-time offer. Verified desktop and phone previews and product links.
 

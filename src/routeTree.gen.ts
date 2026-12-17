@@ -19,10 +19,13 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
 import { Route as ShopByShapesRouteImport } from './routes/shop-by-shapes'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
+import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as PackHandleRouteImport } from './routes/pack.$handle'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as ProductSlipDressRouteImport } from './routes/product.slip-dress'
+import { Route as AuthenticatedAdminSecurityRouteImport } from './routes/_authenticated/admin.security'
 import { Route as AuthenticatedAdminSubscribersRouteImport } from './routes/_authenticated/admin.subscribers'
+import { Route as ApiPublicSecurityDailyRouteImport } from './routes/api/public/security/daily'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -73,6 +76,11 @@ const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
   path: '/terms-of-service',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const PackHandleRoute = PackHandleRouteImport.update({
   id: '/pack/$handle',
   path: '/pack/$handle',
@@ -88,12 +96,23 @@ const ProductSlipDressRoute = ProductSlipDressRouteImport.update({
   path: '/product/slip-dress',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminSecurityRoute =
+  AuthenticatedAdminSecurityRouteImport.update({
+    id: '/admin/security',
+    path: '/admin/security',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminSubscribersRoute =
   AuthenticatedAdminSubscribersRouteImport.update({
     id: '/admin/subscribers',
     path: '/admin/subscribers',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicSecurityDailyRoute = ApiPublicSecurityDailyRouteImport.update({
+  id: '/api/public/security/daily',
+  path: '/api/public/security/daily',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -105,10 +124,13 @@ export interface FileRoutesByFullPath {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/portal': typeof AuthenticatedPortalRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
   '/product/slip-dress': typeof ProductSlipDressRoute
+  '/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -120,10 +142,13 @@ export interface FileRoutesByTo {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/portal': typeof AuthenticatedPortalRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
   '/product/slip-dress': typeof ProductSlipDressRoute
+  '/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -137,10 +162,13 @@ export interface FileRoutesById {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/_authenticated/portal': typeof AuthenticatedPortalRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
   '/product/slip-dress': typeof ProductSlipDressRoute
+  '/_authenticated/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/_authenticated/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -154,10 +182,13 @@ export interface FileRouteTypes {
     | '/shipping-returns'
     | '/shop-by-shapes'
     | '/terms-of-service'
+    | '/portal'
     | '/pack/$handle'
     | '/product/$handle'
     | '/product/slip-dress'
+    | '/admin/security'
     | '/admin/subscribers'
+    | '/api/public/security/daily'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -169,10 +200,13 @@ export interface FileRouteTypes {
     | '/shipping-returns'
     | '/shop-by-shapes'
     | '/terms-of-service'
+    | '/portal'
     | '/pack/$handle'
     | '/product/$handle'
     | '/product/slip-dress'
+    | '/admin/security'
     | '/admin/subscribers'
+    | '/api/public/security/daily'
   id:
     | '__root__'
     | '/'
@@ -185,10 +219,13 @@ export interface FileRouteTypes {
     | '/shipping-returns'
     | '/shop-by-shapes'
     | '/terms-of-service'
+    | '/_authenticated/portal'
     | '/pack/$handle'
     | '/product/$handle'
     | '/product/slip-dress'
+    | '/_authenticated/admin/security'
     | '/_authenticated/admin/subscribers'
+    | '/api/public/security/daily'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -205,6 +242,7 @@ export interface RootRouteChildren {
   PackHandleRoute: typeof PackHandleRoute
   ProductHandleRoute: typeof ProductHandleRoute
   ProductSlipDressRoute: typeof ProductSlipDressRoute
+  ApiPublicSecurityDailyRoute: typeof ApiPublicSecurityDailyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -279,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsOfServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/portal': {
+      id: '/_authenticated/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof AuthenticatedPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/pack/$handle': {
       id: '/pack/$handle'
       path: '/pack/$handle'
@@ -300,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductSlipDressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/security': {
+      id: '/_authenticated/admin/security'
+      path: '/admin/security'
+      fullPath: '/admin/security'
+      preLoaderRoute: typeof AuthenticatedAdminSecurityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/subscribers': {
       id: '/_authenticated/admin/subscribers'
       path: '/admin/subscribers'
@@ -307,14 +359,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSubscribersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/security/daily': {
+      id: '/api/public/security/daily'
+      path: '/api/public/security/daily'
+      fullPath: '/api/public/security/daily'
+      preLoaderRoute: typeof ApiPublicSecurityDailyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRoute
+  AuthenticatedAdminSecurityRoute: typeof AuthenticatedAdminSecurityRoute
   AuthenticatedAdminSubscribersRoute: typeof AuthenticatedAdminSubscribersRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedPortalRoute: AuthenticatedPortalRoute,
+  AuthenticatedAdminSecurityRoute: AuthenticatedAdminSecurityRoute,
   AuthenticatedAdminSubscribersRoute: AuthenticatedAdminSubscribersRoute,
 }
 
@@ -335,6 +398,7 @@ const rootRouteChildren: RootRouteChildren = {
   PackHandleRoute: PackHandleRoute,
   ProductHandleRoute: ProductHandleRoute,
   ProductSlipDressRoute: ProductSlipDressRoute,
+  ApiPublicSecurityDailyRoute: ApiPublicSecurityDailyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -39,6 +39,59 @@ export type Database = {
         }
         Relationships: []
       }
+      security_counters: {
+        Row: {
+          count: number
+          day: string
+          environment: string
+          kind: string
+          last_seen_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          count?: number
+          day: string
+          environment: string
+          kind: string
+          last_seen_at?: string
+        }
+        Update: {
+          count?: number
+          day?: string
+          environment?: string
+          kind?: string
+          last_seen_at?: string
+        }
+        Relationships: []
+      }
+      security_reviews: {
+        Row: {
+          ai_state: string
+          ai_text: string | null
+          counts: NonNullable<Json>
+          created_at: string
+          day: string
+          environment: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_state?: string
+          ai_text?: string | null
+          counts?: NonNullable<Json>
+          created_at?: string
+          day: string
+          environment: string
+        }
+        Update: {
+          ai_state?: string
+          ai_text?: string | null
+          counts?: NonNullable<Json>
+          created_at?: string
+          day?: string
+          environment?: string
+        }
+        Relationships: []
+      }
       sms_subscribers: {
         Row: {
           created_at: string
@@ -61,6 +114,25 @@ export type Database = {
           id?: string
           phone?: string
           source?: string
+        }
+        Relationships: []
+      }
+      team_access: {
+        Row: {
+          created_at: string
+          email: string
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          role?: Database["public"]["Enums"]["app_role"]
         }
         Relationships: []
       }
@@ -91,6 +163,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_team_access: {
+        Args: Record<PropertyKey, never>
+        Returns: Database["public"]["Enums"]["app_role"][]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -98,9 +174,17 @@ export type Database = {
         }
         Returns: boolean
       }
+      record_security_signal: {
+        Args: { signal_environment: string; signal_kind: string }
+        Returns: undefined
+      }
+      snapshot_security_day: {
+        Args: { review_day: string; review_environment: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      app_role: "admin"
+      app_role: "admin" | "employee" | "manufacturer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -228,7 +312,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin"],
+      app_role: ["admin", "employee", "manufacturer"],
     },
   },
 } as const

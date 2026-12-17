@@ -1,0 +1,45 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { getSecurityDashboard, runDailySecurityReview, explainSecurityReview } from "@/lib/security.functions";
+
+export const Route = createFileRoute("/_authenticated/admin/security")({
+  component: SecurityPage,
+  head: () => ({ meta: [ { title: "Security Worker | hertones" }, { name: "description", content: "Private Hertones security monitoring and daily reviews." }, { name: "robots", content: "noindex, nofollow" }, { property: "og:title", content: "Security Worker | hertones" }, { property: "og:description", content: "Private security monitoring." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
+});
+
+function SecurityPage() {
+  const [environment, setEnvironment] = useState<"published" | "preview">("published");
+  const client = useQueryClient();
+  const fetchDashboard = useServerFn(getSecurityDashboard);
+  const runReview = useServerFn(runDailySecurityReview);
+  const explainReview = useServerFn(explainSecurityReview);
+  const refresh = () => client.invalidateQueries({ queryKey: ["security-dashboard"] });
+  const query = useQuery({ queryKey: ["security-dashboard", environment], queryFn: () => fetchDashboard({ data: { environment } }), retry: false });
+  const review = useMutation({ mutationFn: runReview, onSuccess: refresh });
+  const explanation = useMutation({ mutationFn: explainReview, onSettled: refresh });
+  return <main className="min-h-screen bg-background px-6 py-16"><div className="max-w-4xl mx-auto">
+    <Link to="/portal" className="text-sm underline text-muted-foreground">Back to team portal</Link>
+    <p className="mt-10 mb-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">hertones · administrator only</p>
+    <h1 className="font-serif text-4xl mb-4">Cybersecurity worker</h1>
+    <p className="text-sm text-muted-foreground max-w-2xl mb-8">Records selected warning signs and prepares a daily review. It is not a firewall, a full vulnerability scanner, or a guarantee against attacks. AI can explain recorded counts but cannot change your site.</p>
+    <div className="flex flex-wrap gap-3 mb-8">
+      <select aria-label="Monitoring environment" value={environment} onChange={e => setEnvironment(e.target.value === "preview" ? "preview" : "published")} className="border border-border bg-background px-4 py-3 text-sm"><option value="published">Live site</option><option value="preview">Development / preview</option></select>
+      <button onClick={refresh} className="border border-border px-4 py-3 text-sm">Refresh alerts</button>
+      <button disabled={review.isPending || !!query.error} onClick={() => review.mutate({ data: { environment } })} className="bg-foreground text-background px-4 py-3 text-sm disabled:opacity-50">{review.isPending ? "Preparing review…" : "Prepare yesterday’s review"}</button>
+    </div>
+    {query.isPending ? <p>Checking monitoring…</p> : query.error ? <div role="alert" className="border border-border p-6"><h2 className="font-serif text-2xl mb-2">Security access unavailable</h2><p className="text-sm">Administrator access is required, or monitoring could not be reached. This is not an all-clear.</p></div> : query.data && <>
+      <section className="border border-border p-6 mb-6"><h2 className="font-serif text-2xl mb-2">{query.data.current.status === "needs_review" ? "Warning signs need review" : "No selected warning threshold reached"}</h2><p className="text-sm text-muted-foreground">{query.data.current.summary}</p><p className="text-xs text-muted-foreground mt-3">Today: {query.data.today} UTC · refresh to see newly recorded alerts.</p></section>
+      <div className="grid sm:grid-cols-3 gap-4 mb-10">{Object.entries(query.data.current.counts).map(([kind, count]) => <div key={kind} className="border border-border p-6"><p className="font-serif text-3xl mb-2">{count}</p><p className="text-sm text-muted-foreground">{kind === "sensitive_path_probe" ? "Sensitive-path probes" : kind === "access_denied" ? "Denied requests" : "Server failures"}</p></div>)}</div>
+      <h2 className="font-serif text-2xl mb-4">Daily reviews</h2>
+      {!query.data.reviews.length && <p className="border border-border p-6 text-sm text-muted-foreground">No daily reviews yet. Prepare yesterday’s review or wait for the daily worker after publishing.</p>}
+      {query.data.reviews.map(row => <section key={row.day} className="border border-border p-6 mb-4"><h3 className="font-serif text-xl mb-3">{row.day} UTC</h3><p className="text-sm text-muted-foreground mb-4">Recorded counts: {JSON.stringify(row.counts)}</p>
+        {row.ai_text ? <p className="whitespace-pre-wrap text-sm leading-relaxed">{row.ai_text}</p> : <button disabled={explanation.isPending || row.ai_state !== "not_requested"} onClick={() => explanation.mutate({ data: { environment, day: row.day } })} className="underline text-sm disabled:opacity-50">{row.ai_state === "running" ? "AI explanation in progress" : "Explain this review with AI"}</button>}
+      </section>)}
+    </>}
+    {(review.error || explanation.error) && <p role="alert" className="my-4 text-sm">{review.error?.message ?? explanation.error?.message}</p>}
+    {explanation.isPending && <p role="status" className="my-4 text-sm">AI is explaining the counts. No site settings are being changed.</p>}
+    <section className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground space-y-3"><p>Daily reviews cover the previous UTC day. AI explanations are requested here, once per report, to avoid automatic AI charges on every event.</p><p>Coverage: sensitive-path probes, denied server requests, and server failures reaching this application. Requests blocked before reaching the app, direct sign-in-provider activity, browser-only errors, and account compromises are not covered.</p><p>Only category counts are stored or sent to AI. No visitor addresses, passwords, subscriber details, or request contents are included. Alerts stay on this private page; no alert emails are configured.</p></section>
+  </div></main>;
+}
