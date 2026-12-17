@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "@tanstack/react-router";
 import { fetchProductByHandle } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
@@ -22,6 +22,7 @@ import { getPackByHandle, PACK_CUTS, getCutGallery, type PackCut } from "@/lib/p
 import { Loader2, ShoppingBag, Leaf, Truck, ChevronLeft, Heart, Sparkles, Layers } from "lucide-react";
 import { toast } from "sonner";
 import { buildLocalBagItem } from "@/lib/localBag";
+import { trackAnalytics } from "@/lib/analyticsTracker";
 
 const ALL_COLORS_CUT_PREVIEWS: Record<string, string> = {
   "brazilian-bikini": "/images/packs/chocolate-bikini-cut-preview.webp",
@@ -50,6 +51,15 @@ const PackDetail = () => {
   const addItem = useCartStore((state) => state.addItem);
   const isCartLoading = useCartStore((state) => state.isLoading);
   const addToCartRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!pack || !handle) return;
+    void trackAnalytics("product_view", {
+      product: handle,
+      tone: handle === "6-pack" ? "All Colors" : tone?.name,
+      cut: isMixedShapePack ? "Mixed Shapes" : selectedCut?.label,
+    });
+  }, [handle, pack]);
 
   if (!pack) {
     return (
@@ -201,6 +211,7 @@ const PackDetail = () => {
                       onClick={() => {
                         setSelectedCut(cut);
                         setCutError(false);
+                        void trackAnalytics("cut_selected", { cut: cut.label, tone: handle === "6-pack" ? "All Colors" : tone?.name, product: handle });
                       }}
                       className={usesAllColorsLayout ? `aspect-[4/5] rounded-sm border-2 overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selected ? "border-foreground" : "border-transparent hover:border-foreground/40"}` : `rounded-lg border overflow-hidden flex flex-col transition-all ${
                         selected
@@ -247,7 +258,10 @@ const PackDetail = () => {
               <ProductOptions
                 currentTone={activeTone}
                 selectedSize={selectedSize}
-                onToneChange={setActiveTone}
+                onToneChange={(toneKey) => {
+                  setActiveTone(toneKey);
+                  void trackAnalytics("tone_selected", { tone: getTone(toneKey)?.name, cut: isMixedShapePack ? "Mixed Shapes" : selectedCut?.label, product: handle });
+                }}
                 onSizeChange={setSelectedSize}
                 showTones={handle !== "6-pack"}
               />

@@ -1,0 +1,128 @@
+import { createHash, createHmac, randomBytes } from "node:crypto";
+import { getRequestIP } from "@tanstack/react-start/server";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { ANALYTICS_EVENT_NAMES, type AnalyticsEventName, type AnalyticsScope } from "./analytics";
+
+const DAY_MS = 86_400_000;
+
+export function generateAnalyticsApiKey() {
+  const key = `hna_${randomBytes(30).toString("base64url")}`;
+  return { key, prefix: key.slice(0, 12), keyHash: hashAnalyticsApiKey(key) };
+}
+
+export function generateAnalyticsWebhookSecret() {
+  return `whs_${randomBytes(32).toString("base64url")}`;
+}
+
+export function hashAnalyticsApiKey(key: string) {
+  return createHash("sha256").update(key).digest("hex");
+}
+
+export function analyticsJson(data: unknown, status = 200) {
+  return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+export async function analyticsApiScopes(request: Request): Promise<AnalyticsScope[] | null> {
+  const authorization = request.headers.get("authorization") ?? "";
+  const key = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : "";
+  if (!key || key.length > 200) return null;
+  const { data, error } = await supabaseAdmin.rpc("resolve_analytics_api_key", { _key_hash: hashAnalyticsApiKey(key) });
+  if (error) {
+    console.error(`[analytics] API key check failed [${error.code}]`);
+    return null;
+  }
+  if (!data || data.length === 0) return null;
+  return data as AnalyticsScope[];
+}
+
+function apiDate(raw: string | null, fallback: number, endOfDay = false) {
+  if (!raw) return new Date(fallback);
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(raw);
+  const date = new Date(dateOnly ? `${raw}T00:00:00.000Z` : raw);
+  if (!Number.isFinite(date.getTime())) return null;
+  if (dateOnly && endOfDay) date.setTime(date.getTime() + DAY_MS);
+  return date;
+}
+
+export function analyticsApiRange(params: URLSearchParams) {
+  const now = Date.now();
+  const end = apiDate(params.get("to"), now, true);
+  const start = apiDate(params.get("from"), now - 29 * DAY_MS);
+  if (!start || !end || start >= end || end.getTime() - start.getTime() > 801 * DAY_MS) return null;
+  return { start: start.toISOString(), end: end.toISOString() };
+}
+
+export function analyticsEventName(value: string | null): AnalyticsEventName | "" | null {
+  if (value === null || value === "") return "";
+  return (ANALYTICS_EVENT_NAMES as readonly string[]).includes(value) ? value as AnalyticsEventName : null;
+}
+
+export function hertonesOriginAllowed(origin: string) {
+  try {
+    const url = new URL(origin);
+    if (process.env["NODE_ENV"] !== "production" && url.protocol === "http:" && (url.hostname === "localhost" || url.hostname === "127.0.0.1")) {
+      return true;
+    }
+    return url.protocol === "https:" && (url.hostname === "hertones.com" || url.hostname.endsWith(".hertones.com"));
+  } catch {
+    return false;
+  }
+}
+
+export function analyticsIpHash(request: Request) {
+  const secret = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+  if (!secret) throw new Error("Analytics request protection is unavailable");
+  const ip = request.headers.get("cf-connecting-ip") ?? getRequestIP() ?? "unknown";
+  // The raw address exists only for this calculation and is never returned,
+  // logged, written to analytics tables, or included in a webhook.
+  return createHmac("sha256", secret).update(ip).digest("hex");
+}
+
+export function analyticsLocation(request: Request) {
+  const clean = (value: string | null, fallback: string, max: number) => {
+    const safe = (value ?? "").replace(/[^a-zA-Z0-9 ._-]/g, "").trim().slice(0, max);
+    return safe || fallback;
+  };
+  return {
+    country: clean(request.headers.get("cf-ipcountry"), "Unknown", 2).toUpperCase(),
+    region: clean(request.headers.get("cf-region-code") ?? request.headers.get("cf-region"), "Unknown", 100),
+  };
+}
+
+export async function deliverAnalyticsWebhook(eventName: "purchase" | "email_signup", payload: {
+  visitorId: string;
+  sessionId: string;
+  pagePath: string;
+  properties: Record<string, string | undefined>;
+}) {
+  const [{ data: settings, error: settingsError }, { data: secretRow, error: secretError }] = await Promise.all([
+    supabaseAdmin.from("analytics_settings").select("webhook_url, webhook_enabled").eq("id", 1).single(),
+    supabaseAdmin.from("analytics_webhook_secrets").select("secret").eq("settings_id", 1).maybeSingle(),
+  ]);
+  if (settingsError || secretError || !settings?.webhook_enabled || !settings.webhook_url || !secretRow?.secret) return;
+
+  const body = JSON.stringify({
+    event: eventName,
+    occurredAt: new Date().toISOString(),
+    visitorId: payload.visitorId,
+    sessionId: payload.sessionId,
+    pagePath: payload.pagePath,
+    properties: payload.properties,
+  });
+  const signature = createHmac("sha256", secretRow.secret).update(body).digest("hex");
+  try {
+    const response = await fetch(settings.webhook_url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Hertones-Event": eventName,
+        "X-Hertones-Signature": `sha256=${signature}`,
+      },
+      body,
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) console.error(`[analytics] webhook destination returned ${response.status}`);
+  } catch {
+    console.error("[analytics] webhook delivery failed");
+  }
+}

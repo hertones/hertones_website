@@ -16,6 +16,7 @@ import { ChevronLeft, Heart, Layers, Sparkles, ShoppingBag, Loader2 } from "luci
 import { CHAMPAGNE_TONE, SLIP_DRESS } from "@/lib/productCatalog";
 import { toast } from "sonner";
 import { buildLocalBagItem } from "@/lib/localBag";
+import { trackAnalytics } from "@/lib/analyticsTracker";
 
 const slipDressImages = [
   { url: "/images/models/tonya-slip-dress-fullbody-real.webp", alt: "Tonya Slip Dress — Full Body" },
@@ -38,6 +39,10 @@ const SlipDress = () => {
       .then((p) => { if (active) setProduct(p); })
       .catch(() => {});
     return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    void trackAnalytics("product_view", { product: SLIP_DRESS.handle, tone: CHAMPAGNE_TONE.name, cut: "Slip Dress" });
   }, []);
 
   const selectedVariant =

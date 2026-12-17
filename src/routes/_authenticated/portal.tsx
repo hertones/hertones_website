@@ -42,6 +42,7 @@ function TeamPortal() {
           <div className="grid gap-4 sm:grid-cols-2 mb-10">
             <Link to="/admin/security" className="border border-border p-6"><h2 className="font-serif text-2xl mb-2">Security worker</h2><p className="text-sm text-muted-foreground">Recorded alerts, daily reviews, and read-only AI explanations.</p></Link>
             <Link to="/admin/subscribers" className="border border-border p-6"><h2 className="font-serif text-2xl mb-2">Launch list</h2><p className="text-sm text-muted-foreground">Your private subscriber list and exports.</p></Link>
+            <Link to="/portal/analytics" className="border border-border p-6"><h2 className="font-serif text-2xl mb-2">Analytics</h2><p className="text-sm text-muted-foreground">Live traffic, visitors, and sales activity for hertones.com.</p></Link>
           </div><ApprovedTeam />
         </> : <section className="border border-border p-8"><h2 className="font-serif text-2xl mb-3">Welcome to hertones</h2><p className="text-sm text-muted-foreground">Your private login is ready. No production documents or employee tools have been added yet.</p></section>}
       </>}

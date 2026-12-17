@@ -10,6 +10,19 @@ import {
   fetchCart,
 } from '@/lib/shopify';
 import { isLocalBagItem } from '@/lib/localBag';
+import { trackAnalytics } from '@/lib/analyticsTracker';
+import { ACTIVE_TONES, renameCut } from '@/lib/productCatalog';
+
+function trackAddedItem(item: Omit<CartItem, 'lineId'>) {
+  const options = item.selectedOptions ?? [];
+  const title = item.product.node.title;
+  const optionTone = options.find((option) => option.name === 'Tone' || option.name === 'Color')?.value;
+  const titleTone = ACTIVE_TONES.find((tone) => title.toLowerCase().startsWith(tone.name.toLowerCase()))?.name ??
+    (title.toLowerCase().startsWith('ivory ') ? 'Nude' : title.toLowerCase().startsWith('sand ') ? 'Almond' : undefined);
+  const tone = optionTone ?? titleTone;
+  const cut = options.find((option) => option.name === 'Cut')?.value ?? renameCut(title);
+  void trackAnalytics('add_to_cart', { product: item.product.node.handle, tone: tone ?? undefined, cut });
+}
 
 export type { CartItem, ShopifyProduct };
 
@@ -48,6 +61,7 @@ export const useCartStore = create<CartStore>()(
               ? items.map(i => i.variantId === item.variantId ? { ...i, quantity: i.quantity + item.quantity } : i)
               : [...items, { ...item, lineId: null }],
           });
+          trackAddedItem(item);
           return;
         }
 
@@ -61,6 +75,7 @@ export const useCartStore = create<CartStore>()(
                 checkoutUrl: result.checkoutUrl,
                 items: [...get().items.filter(i => isLocalBagItem(i.variantId)), { ...item, lineId: result.lineId }],
               });
+              trackAddedItem(item);
             }
           } else if (existingItem) {
             const newQuantity = existingItem.quantity + item.quantity;
@@ -68,6 +83,7 @@ export const useCartStore = create<CartStore>()(
             const result = await updateShopifyCartLine(cartId, existingItem.lineId, newQuantity);
             if (result.success) {
               set({ items: get().items.map(i => i.variantId === item.variantId ? { ...i, quantity: newQuantity } : i) });
+              trackAddedItem(item);
             } else if (result.cartNotFound) {
               dropStoreLines();
             }
@@ -75,6 +91,7 @@ export const useCartStore = create<CartStore>()(
             const result = await addLineToShopifyCart(cartId, { ...item, lineId: null });
             if (result.success) {
               set({ items: [...get().items, { ...item, lineId: result.lineId ?? null }] });
+              trackAddedItem(item);
             } else if (result.cartNotFound) {
               dropStoreLines();
             }

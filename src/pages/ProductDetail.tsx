@@ -22,6 +22,7 @@ import { getLocalImages, getCutKeyFromTitle, resolveProductImage } from "@/lib/p
 import { ACTIVE_TONES, ACTIVE_TONE_KEYS, SHOPIFY_TONE_ALIAS, getTone, renameCut } from "@/lib/productCatalog";
 import { toast } from "sonner";
 import { buildLocalBagItem } from "@/lib/localBag";
+import { trackAnalytics } from "@/lib/analyticsTracker";
 
 const TONE_COLORS: Record<string, string> = Object.fromEntries(
   ACTIVE_TONES.map((t) => [t.key, t.hex])
@@ -105,6 +106,15 @@ const ProductDetail = () => {
       .catch(() => setLoading(false));
   }, [handle]);
 
+  useEffect(() => {
+    if (!product || !handle) return;
+    void trackAnalytics("product_view", {
+      product: handle,
+      tone: getTone(activeTone)?.name,
+      cut: renameCut(product.title),
+    });
+  }, [product, handle]);
+
   // Prefetch every displayed tone in the background
   useEffect(() => {
     if (!handle) return;
@@ -132,6 +142,11 @@ const ProductDetail = () => {
     // Update the URL through the router with scroll reset disabled, then
     // scroll to the top of the image (not all the way up the page).
     const shapeKey = getShapeFromHandle(handle || "");
+    void trackAnalytics("tone_selected", {
+      tone: getTone(tone)?.name,
+      cut: renameCut(product?.title ?? shapeKey),
+      product: `${tone}-${shapeKey}`,
+    });
     skipFetchRef.current = true;
     navigate({
       to: "/product/$handle",

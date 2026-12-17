@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { fetchProducts, ShopifyProduct } from "@/lib/shopify";
 import { ACTIVE_TONES, ACTIVE_CUTS, mapToneHandle, renameCut } from "@/lib/productCatalog";
 import { getBikiniImage, getFrenchCutImage, getBoyShortImage } from "@/lib/productImages";
+import { trackAnalytics } from "@/lib/analyticsTracker";
 
 // Local images for tones that have them
 const caramel1 = "/images/products/caramel-1.webp";
@@ -96,7 +97,7 @@ const ShopByTone = () => {
           {tones.map((tone) => (
             <button
               key={tone.name}
-              onClick={() => setSelectedTone(tone)}
+              onClick={() => { setSelectedTone(tone); void trackAnalytics("tone_selected", { tone: tone.name }); }}
               onMouseEnter={() => setHoveredTone(tone)}
               onFocus={() => setHoveredTone(tone)}
               onBlur={() => setHoveredTone(null)}
@@ -126,6 +127,7 @@ const ShopByTone = () => {
                   key={card.label}
                   to="/product/$handle" params={{ handle: card.handle }}
                   className="group block"
+                  onClick={() => void trackAnalytics("cut_selected", { cut: card.label, tone: activeTone.name, product: card.handle })}
                 >
                   <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-sand/30">
                     {card.image ? (

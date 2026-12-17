@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { subscribeEmail } from "@/lib/newsletter.functions";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { toast } from "sonner";
+import { trackAnalytics } from "@/lib/analyticsTracker";
 
 const EmailSignup = () => {
   const [email, setEmail] = useState("");
@@ -17,6 +18,7 @@ const EmailSignup = () => {
     try {
       const result = await subscribe({ data: { email, source: "homepage_footer" } });
       if (result.ok) {
+        void trackAnalytics("email_signup");
         toast.success("Welcome to hertones", { description: "You'll hear from us soon." });
         setEmail("");
       } else {

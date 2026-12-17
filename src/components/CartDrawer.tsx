@@ -6,6 +6,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { resolveProductImage } from "@/lib/productImages";
 import { bagLineOptions, bagLineTitle, isLocalBagItem } from "@/lib/localBag";
 import { toast } from "sonner";
+import { trackAnalytics } from "@/lib/analyticsTracker";
 
 interface CartDrawerProps {
   variant?: "light" | "default";
@@ -30,6 +31,7 @@ const CartDrawer = ({ variant = "default" }: CartDrawerProps) => {
     }
     const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) {
+      void trackAnalytics("checkout_started");
       window.open(checkoutUrl, '_blank');
       setIsOpen(false);
     }

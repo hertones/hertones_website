@@ -161,9 +161,9 @@
 - [ ] Owner to decide: QA site (qa-env.hertones.com) is not covered by the two dev-only blocking rules; extending them to QA is an edit to each rule expression.
 - [x] Sign-in attempt limit: 5 wrong passwords per email in 15 minutes, then a 15-minute pause. Verified in the preview and on the deployed dev site (six wrong passwords: five refused, sixth paused with the wait message). Owner signed in successfully with a real team account, which cleared the count. QA and production get it with their next deploys.
 
-## Later: Hertones web analytics
+## Current: Hertones web analytics
 
-Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Do not change the existing storefront or portal appearance while adding it.
+Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Do not change the existing storefront or portal appearance while adding it. The owner chose the recommended custom collection limit: 120 events per IP each minute, using only a keyed IP hash and accepting that an exceptionally busy shared network could lose some events.
 
 - [ ] Add an admin-only Analytics card and /portal/analytics page, with server-side access enforcement for employees and manufacturers.
 - [ ] Add invisible first-party storefront tracking for the listed commerce and engagement events, excluding portal/auth, team traffic, bots, Do Not Track and Global Privacy Control visitors; never store raw IPs, names or emails.

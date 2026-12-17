@@ -16,6 +16,7 @@ import EarlyBirdButton from "@/components/EarlyBirdButton";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { trackAnalytics, trackAnalyticsPageView } from "../lib/analyticsTracker";
 
 function NotFoundComponent() {
   return (
@@ -120,7 +121,28 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const teamPage = pathname === "/auth" || pathname === "/portal" || pathname === "/reset-password" || pathname.startsWith("/admin/");
+  const teamPage = pathname === "/auth" || pathname.startsWith("/portal") || pathname === "/reset-password" || pathname.startsWith("/admin/");
+
+  useEffect(() => {
+    void trackAnalyticsPageView();
+  }, [pathname]);
+
+  useEffect(() => {
+    const outbound = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest("a[href]");
+      if (!anchor) return;
+      try {
+        const url = new URL(anchor.getAttribute("href") ?? "", window.location.href);
+        if ((url.protocol === "https:" || url.protocol === "http:") && url.origin !== window.location.origin) {
+          void trackAnalytics("outbound_click", { target: url.hostname });
+        }
+      } catch {
+        // A malformed link destination is not an analytics concern.
+      }
+    };
+    document.addEventListener("click", outbound);
+    return () => document.removeEventListener("click", outbound);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

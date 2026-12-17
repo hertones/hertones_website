@@ -21,13 +21,19 @@ import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
 import { Route as ShopByShapesRouteImport } from './routes/shop-by-shapes'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
+import { Route as ApiCollectRouteImport } from './routes/api/collect'
 import { Route as PackHandleRouteImport } from './routes/pack.$handle'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 import { Route as ProductSlipDressRouteImport } from './routes/product.slip-dress'
 import { Route as AuthenticatedAdminSecurityRouteImport } from './routes/_authenticated/admin.security'
 import { Route as AuthenticatedAdminSubscribersRouteImport } from './routes/_authenticated/admin.subscribers'
+import { Route as AuthenticatedPortalAnalyticsRouteImport } from './routes/_authenticated/portal.analytics'
+import { Route as ApiV1EventsRouteImport } from './routes/api/v1/events'
 import { Route as ApiPublicSecurityDailyRouteImport } from './routes/api/public/security/daily'
 import { Route as ApiPublicSecurityExplainRouteImport } from './routes/api/public/security/explain'
+import { Route as ApiV1MetricsRealtimeRouteImport } from './routes/api/v1/metrics/realtime'
+import { Route as ApiV1MetricsSummaryRouteImport } from './routes/api/v1/metrics/summary'
+import { Route as ApiV1ReportsReportRouteImport } from './routes/api/v1/reports/$report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +94,11 @@ const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
   path: '/portal',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiCollectRoute = ApiCollectRouteImport.update({
+  id: '/api/collect',
+  path: '/api/collect',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PackHandleRoute = PackHandleRouteImport.update({
   id: '/pack/$handle',
   path: '/pack/$handle',
@@ -115,6 +126,17 @@ const AuthenticatedAdminSubscribersRoute =
     path: '/admin/subscribers',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPortalAnalyticsRoute =
+  AuthenticatedPortalAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const ApiV1EventsRoute = ApiV1EventsRouteImport.update({
+  id: '/api/v1/events',
+  path: '/api/v1/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSecurityDailyRoute = ApiPublicSecurityDailyRouteImport.update({
   id: '/api/public/security/daily',
   path: '/api/public/security/daily',
@@ -126,6 +148,21 @@ const ApiPublicSecurityExplainRoute =
     path: '/api/public/security/explain',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1MetricsRealtimeRoute = ApiV1MetricsRealtimeRouteImport.update({
+  id: '/api/v1/metrics/realtime',
+  path: '/api/v1/metrics/realtime',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1MetricsSummaryRoute = ApiV1MetricsSummaryRouteImport.update({
+  id: '/api/v1/metrics/summary',
+  path: '/api/v1/metrics/summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ReportsReportRoute = ApiV1ReportsReportRouteImport.update({
+  id: '/api/v1/reports/$report',
+  path: '/api/v1/reports/$report',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -138,14 +175,20 @@ export interface FileRoutesByFullPath {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/portal': typeof AuthenticatedPortalRoute
+  '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/api/collect': typeof ApiCollectRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
   '/product/slip-dress': typeof ProductSlipDressRoute
   '/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/portal/analytics': typeof AuthenticatedPortalAnalyticsRoute
+  '/api/v1/events': typeof ApiV1EventsRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
   '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
+  '/api/v1/metrics/realtime': typeof ApiV1MetricsRealtimeRoute
+  '/api/v1/metrics/summary': typeof ApiV1MetricsSummaryRoute
+  '/api/v1/reports/$report': typeof ApiV1ReportsReportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,14 +201,20 @@ export interface FileRoutesByTo {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/portal': typeof AuthenticatedPortalRoute
+  '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/api/collect': typeof ApiCollectRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
   '/product/slip-dress': typeof ProductSlipDressRoute
   '/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/portal/analytics': typeof AuthenticatedPortalAnalyticsRoute
+  '/api/v1/events': typeof ApiV1EventsRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
   '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
+  '/api/v1/metrics/realtime': typeof ApiV1MetricsRealtimeRoute
+  '/api/v1/metrics/summary': typeof ApiV1MetricsSummaryRoute
+  '/api/v1/reports/$report': typeof ApiV1ReportsReportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -180,14 +229,20 @@ export interface FileRoutesById {
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
-  '/_authenticated/portal': typeof AuthenticatedPortalRoute
+  '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/api/collect': typeof ApiCollectRoute
   '/pack/$handle': typeof PackHandleRoute
   '/product/$handle': typeof ProductHandleRoute
   '/product/slip-dress': typeof ProductSlipDressRoute
   '/_authenticated/admin/security': typeof AuthenticatedAdminSecurityRoute
   '/_authenticated/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/_authenticated/portal/analytics': typeof AuthenticatedPortalAnalyticsRoute
+  '/api/v1/events': typeof ApiV1EventsRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
   '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
+  '/api/v1/metrics/realtime': typeof ApiV1MetricsRealtimeRoute
+  '/api/v1/metrics/summary': typeof ApiV1MetricsSummaryRoute
+  '/api/v1/reports/$report': typeof ApiV1ReportsReportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -203,13 +258,19 @@ export interface FileRouteTypes {
     | '/shop-by-shapes'
     | '/terms-of-service'
     | '/portal'
+    | '/api/collect'
     | '/pack/$handle'
     | '/product/$handle'
     | '/product/slip-dress'
     | '/admin/security'
     | '/admin/subscribers'
+    | '/portal/analytics'
+    | '/api/v1/events'
     | '/api/public/security/daily'
     | '/api/public/security/explain'
+    | '/api/v1/metrics/realtime'
+    | '/api/v1/metrics/summary'
+    | '/api/v1/reports/$report'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -223,13 +284,19 @@ export interface FileRouteTypes {
     | '/shop-by-shapes'
     | '/terms-of-service'
     | '/portal'
+    | '/api/collect'
     | '/pack/$handle'
     | '/product/$handle'
     | '/product/slip-dress'
     | '/admin/security'
     | '/admin/subscribers'
+    | '/portal/analytics'
+    | '/api/v1/events'
     | '/api/public/security/daily'
     | '/api/public/security/explain'
+    | '/api/v1/metrics/realtime'
+    | '/api/v1/metrics/summary'
+    | '/api/v1/reports/$report'
   id:
     | '__root__'
     | '/'
@@ -244,13 +311,19 @@ export interface FileRouteTypes {
     | '/shop-by-shapes'
     | '/terms-of-service'
     | '/_authenticated/portal'
+    | '/api/collect'
     | '/pack/$handle'
     | '/product/$handle'
     | '/product/slip-dress'
     | '/_authenticated/admin/security'
     | '/_authenticated/admin/subscribers'
+    | '/_authenticated/portal/analytics'
+    | '/api/v1/events'
     | '/api/public/security/daily'
     | '/api/public/security/explain'
+    | '/api/v1/metrics/realtime'
+    | '/api/v1/metrics/summary'
+    | '/api/v1/reports/$report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -265,11 +338,16 @@ export interface RootRouteChildren {
   ShippingReturnsRoute: typeof ShippingReturnsRoute
   ShopByShapesRoute: typeof ShopByShapesRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
+  ApiCollectRoute: typeof ApiCollectRoute
   PackHandleRoute: typeof PackHandleRoute
   ProductHandleRoute: typeof ProductHandleRoute
   ProductSlipDressRoute: typeof ProductSlipDressRoute
+  ApiV1EventsRoute: typeof ApiV1EventsRoute
   ApiPublicSecurityDailyRoute: typeof ApiPublicSecurityDailyRoute
   ApiPublicSecurityExplainRoute: typeof ApiPublicSecurityExplainRoute
+  ApiV1MetricsRealtimeRoute: typeof ApiV1MetricsRealtimeRoute
+  ApiV1MetricsSummaryRoute: typeof ApiV1MetricsSummaryRoute
+  ApiV1ReportsReportRoute: typeof ApiV1ReportsReportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -358,6 +436,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/collect': {
+      id: '/api/collect'
+      path: '/api/collect'
+      fullPath: '/api/collect'
+      preLoaderRoute: typeof ApiCollectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pack/$handle': {
       id: '/pack/$handle'
       path: '/pack/$handle'
@@ -393,6 +478,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSubscribersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/portal/analytics': {
+      id: '/_authenticated/portal/analytics'
+      path: '/analytics'
+      fullPath: '/portal/analytics'
+      preLoaderRoute: typeof AuthenticatedPortalAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/api/v1/events': {
+      id: '/api/v1/events'
+      path: '/api/v1/events'
+      fullPath: '/api/v1/events'
+      preLoaderRoute: typeof ApiV1EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/security/daily': {
       id: '/api/public/security/daily'
       path: '/api/public/security/daily'
@@ -407,17 +506,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSecurityExplainRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/metrics/realtime': {
+      id: '/api/v1/metrics/realtime'
+      path: '/api/v1/metrics/realtime'
+      fullPath: '/api/v1/metrics/realtime'
+      preLoaderRoute: typeof ApiV1MetricsRealtimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/metrics/summary': {
+      id: '/api/v1/metrics/summary'
+      path: '/api/v1/metrics/summary'
+      fullPath: '/api/v1/metrics/summary'
+      preLoaderRoute: typeof ApiV1MetricsSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/reports/$report': {
+      id: '/api/v1/reports/$report'
+      path: '/api/v1/reports/$report'
+      fullPath: '/api/v1/reports/$report'
+      preLoaderRoute: typeof ApiV1ReportsReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedPortalRouteChildren {
+  AuthenticatedPortalAnalyticsRoute: typeof AuthenticatedPortalAnalyticsRoute
+}
+
+const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
+  AuthenticatedPortalAnalyticsRoute: AuthenticatedPortalAnalyticsRoute,
+}
+
+const AuthenticatedPortalRouteWithChildren =
+  AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedPortalRoute: typeof AuthenticatedPortalRoute
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
   AuthenticatedAdminSecurityRoute: typeof AuthenticatedAdminSecurityRoute
   AuthenticatedAdminSubscribersRoute: typeof AuthenticatedAdminSubscribersRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedPortalRoute: AuthenticatedPortalRoute,
+  AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
   AuthenticatedAdminSecurityRoute: AuthenticatedAdminSecurityRoute,
   AuthenticatedAdminSubscribersRoute: AuthenticatedAdminSubscribersRoute,
 }
@@ -437,11 +568,16 @@ const rootRouteChildren: RootRouteChildren = {
   ShippingReturnsRoute: ShippingReturnsRoute,
   ShopByShapesRoute: ShopByShapesRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
+  ApiCollectRoute: ApiCollectRoute,
   PackHandleRoute: PackHandleRoute,
   ProductHandleRoute: ProductHandleRoute,
   ProductSlipDressRoute: ProductSlipDressRoute,
+  ApiV1EventsRoute: ApiV1EventsRoute,
   ApiPublicSecurityDailyRoute: ApiPublicSecurityDailyRoute,
   ApiPublicSecurityExplainRoute: ApiPublicSecurityExplainRoute,
+  ApiV1MetricsRealtimeRoute: ApiV1MetricsRealtimeRoute,
+  ApiV1MetricsSummaryRoute: ApiV1MetricsSummaryRoute,
+  ApiV1ReportsReportRoute: ApiV1ReportsReportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -9,6 +9,7 @@ import SlipDressCard from "@/components/product/SlipDressCard";
 import { Loader2, ShoppingBag } from "lucide-react";
 import { ACTIVE_CUTS, SLIP_DRESS } from "@/lib/productCatalog";
 import { completeCutListing } from "@/lib/cutListing";
+import { trackAnalytics } from "@/lib/analyticsTracker";
 
 const ShopByShapes = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
@@ -67,7 +68,7 @@ const ShopByShapes = () => {
             {ACTIVE_CUTS.map((cut) => (
               <button
                 key={cut.key}
-                onClick={() => setActiveShape(cut.key)}
+                onClick={() => { setActiveShape(cut.key); void trackAnalytics("cut_selected", { cut: cut.name }); }}
                 className={`px-5 py-2 rounded-full text-sm font-body transition-colors ${activeShape === cut.key ? "bg-espresso text-white" : "bg-sand text-espresso hover:bg-espresso/10"}`}
               >
                 {cut.name}

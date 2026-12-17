@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { X, Loader2, Check } from "lucide-react";
 import { subscribeEmail } from "@/lib/newsletter.functions";
+import { trackAnalytics } from "@/lib/analyticsTracker";
 const popupImage = { url: "/images/popup/signup-popup.webp" };
 const STORAGE_KEY = "hertones_signup_popup_v2";
 const SUBMITTED_KEY = "hertones_popup_submitted_at";
@@ -121,6 +122,7 @@ const EmailSignupModal = () => {
     setSubmitting(false);
     remember(SUBMIT_SUPPRESS_MS);
     rememberSubmission();
+    void trackAnalytics("email_signup");
     setStep(1);
   };
 

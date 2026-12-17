@@ -14,6 +14,299 @@ export type Database = {
   }
   public: {
     Tables: {
+      analytics_api_keys: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          key_hash: string
+          last_used_at: string | null
+          name: string
+          prefix: string
+          revoked_at: string | null
+          rotated_at: string | null
+          scopes: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          key_hash: string
+          last_used_at?: string | null
+          name: string
+          prefix: string
+          revoked_at?: string | null
+          rotated_at?: string | null
+          scopes: string[]
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          key_hash?: string
+          last_used_at?: string | null
+          name?: string
+          prefix?: string
+          revoked_at?: string | null
+          rotated_at?: string | null
+          scopes?: string[]
+        }
+        Relationships: []
+      }
+      analytics_collection_limits: {
+        Row: {
+          event_count: number
+          ip_hash: string
+          window_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_count?: number
+          ip_hash: string
+          window_started_at?: string
+        }
+        Update: {
+          event_count?: number
+          ip_hash?: string
+          window_started_at?: string
+        }
+        Relationships: []
+      }
+      analytics_events: {
+        Row: {
+          browser: string
+          country: string
+          created_at: string
+          device_type: string
+          event_name: string
+          id: string
+          occurred_at: string
+          os: string
+          page_path: string
+          properties: NonNullable<Json>
+          referrer: string
+          region: string
+          session_id: string
+          utm_campaign: string
+          utm_medium: string
+          utm_source: string
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          browser?: string
+          country?: string
+          created_at?: string
+          device_type?: string
+          event_name: string
+          id?: string
+          occurred_at?: string
+          os?: string
+          page_path: string
+          properties?: NonNullable<Json>
+          referrer?: string
+          region?: string
+          session_id: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
+          visitor_id: string
+        }
+        Update: {
+          browser?: string
+          country?: string
+          created_at?: string
+          device_type?: string
+          event_name?: string
+          id?: string
+          occurred_at?: string
+          os?: string
+          page_path?: string
+          properties?: NonNullable<Json>
+          referrer?: string
+          region?: string
+          session_id?: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_events_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "analytics_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "analytics_events_visitor_id_fkey"
+            columns: ["visitor_id"]
+            isOneToOne: false
+            referencedRelation: "analytics_visitors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      analytics_sessions: {
+        Row: {
+          browser: string
+          country: string
+          device_type: string
+          entry_path: string
+          id: string
+          is_returning: boolean
+          last_seen_at: string
+          os: string
+          page_views: number
+          referrer: string
+          region: string
+          started_at: string
+          utm_campaign: string
+          utm_medium: string
+          utm_source: string
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          browser?: string
+          country?: string
+          device_type?: string
+          entry_path?: string
+          id: string
+          is_returning?: boolean
+          last_seen_at?: string
+          os?: string
+          page_views?: number
+          referrer?: string
+          region?: string
+          started_at?: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
+          visitor_id: string
+        }
+        Update: {
+          browser?: string
+          country?: string
+          device_type?: string
+          entry_path?: string
+          id?: string
+          is_returning?: boolean
+          last_seen_at?: string
+          os?: string
+          page_views?: number
+          referrer?: string
+          region?: string
+          started_at?: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_sessions_visitor_id_fkey"
+            columns: ["visitor_id"]
+            isOneToOne: false
+            referencedRelation: "analytics_visitors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      analytics_settings: {
+        Row: {
+          id: number
+          rate_limit_checked_at: string
+          retention_checked_at: string
+          retention_months: number
+          updated_at: string
+          webhook_enabled: boolean
+          webhook_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          rate_limit_checked_at?: string
+          retention_checked_at?: string
+          retention_months?: number
+          updated_at?: string
+          webhook_enabled?: boolean
+          webhook_url?: string | null
+        }
+        Update: {
+          id?: number
+          rate_limit_checked_at?: string
+          retention_checked_at?: string
+          retention_months?: number
+          updated_at?: string
+          webhook_enabled?: boolean
+          webhook_url?: string | null
+        }
+        Relationships: []
+      }
+      analytics_visitors: {
+        Row: {
+          browser: string
+          country: string
+          device_type: string
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          os: string
+          region: string
+        }
+        ComputedFields: never
+        Insert: {
+          browser?: string
+          country?: string
+          device_type?: string
+          first_seen_at?: string
+          id: string
+          last_seen_at?: string
+          os?: string
+          region?: string
+        }
+        Update: {
+          browser?: string
+          country?: string
+          device_type?: string
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          os?: string
+          region?: string
+        }
+        Relationships: []
+      }
+      analytics_webhook_secrets: {
+        Row: {
+          secret: string
+          settings_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          secret: string
+          settings_id: number
+          updated_at?: string
+        }
+        Update: {
+          secret?: string
+          settings_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_webhook_secrets_settings_id_fkey"
+            columns: ["settings_id"]
+            isOneToOne: true
+            referencedRelation: "analytics_settings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
@@ -204,6 +497,31 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      analytics_dashboard: {
+        Args: {
+          _end: string
+          _previous_end: string
+          _previous_start: string
+          _start: string
+        }
+        Returns: Json
+      }
+      analytics_event_page: {
+        Args: {
+          _before_at: string
+          _before_id: string
+          _end: string
+          _event_name: string
+          _limit: number
+          _start: string
+        }
+        Returns: Json
+      }
+      analytics_realtime: { Args: Record<PropertyKey, never>; Returns: Json }
+      analytics_summary: {
+        Args: { _end: string; _start: string }
+        Returns: Json
+      }
       authorize_security_site: {
         Args: { site_token: string }
         Returns: boolean
@@ -215,6 +533,11 @@ export type Database = {
       clear_sign_in_attempts: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      collect_analytics_event: { Args: { _event: Json }; Returns: undefined }
+      consume_analytics_collection_slot: {
+        Args: { _ip_hash: string }
+        Returns: boolean
       }
       has_role: {
         Args: {
@@ -241,6 +564,10 @@ export type Database = {
         Returns: undefined
       }
       register_sign_in_attempt: { Args: { _email: string }; Returns: number }
+      resolve_analytics_api_key: {
+        Args: { _key_hash: string }
+        Returns: string[]
+      }
       snapshot_security_day: {
         Args: { review_day: string; review_environment: string }
         Returns: undefined

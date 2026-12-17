@@ -71,6 +71,27 @@
       "when": 1797549018064,
       "tag": "0009_sign_in_attempt_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797549716172,
+      "tag": "0010_private_web_analytics",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797549756027,
+      "tag": "0011_analytics_collection_burst_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797550023731,
+      "tag": "0012_analytics_event_pagination",
+      "breakpoints": true
     }
   ]
 }
