@@ -160,3 +160,14 @@
 - [x] Owner deployed the Free-plan Cloudflare /auth request limit: saved settings and dev-only burst verified; ordinary /auth and homepage requests returned 200 on dev, QA and production. No production or QA burst test performed. This limits page requests, not backend password checks.
 - [ ] Owner to decide: QA site (qa-env.hertones.com) is not covered by the two dev-only blocking rules; extending them to QA is an edit to each rule expression.
 - [x] Sign-in attempt limit: 5 wrong passwords per email in 15 minutes, then a 15-minute pause. Verified in the preview and on the deployed dev site (six wrong passwords: five refused, sixth paused with the wait message). Owner signed in successfully with a real team account, which cleared the count. QA and production get it with their next deploys.
+
+## Later: Hertones web analytics
+
+Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Do not change the existing storefront or portal appearance while adding it.
+
+- [ ] Add an admin-only Analytics card and /portal/analytics page, with server-side access enforcement for employees and manufacturers.
+- [ ] Add invisible first-party storefront tracking for the listed commerce and engagement events, excluding portal/auth, team traffic, bots, Do Not Track and Global Privacy Control visitors; never store raw IPs, names or emails.
+- [ ] Build the analytics dashboard: date ranges and comparisons, overview, 15-second live view, reports, product/tone/cut funnel and engagement, and CSV exports.
+- [ ] Add the collection endpoint, versioned read APIs, admin-managed hashed read-only API keys, documentation, and the optional signed purchase/signup webhook.
+- [ ] Add private analytics events/sessions/visitors storage with admin-only reads, collection-only inserts, query indexes, and a default 25-month retention setting; never expose Launch list data.
+- [ ] Run the saved acceptance checks: unchanged storefront, live event visibility, non-admin denial, Do Not Track compliance, and matching API/dashboard totals.
