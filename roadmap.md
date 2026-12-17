@@ -150,3 +150,4 @@
 - [x] Portal access is hard-gated: a signed-in shopper who opens /portal, /admin/security or /admin/subscribers is sent back to the storefront; a signed-out visitor still goes to the sign-in page.
 - [x] Account creation restricted to approved team emails only: the sign-in page refuses an unapproved email, and the database refuses it too. Approved emails still create accounts.
 - [x] Owner decision on the portal address: keep it at hertones.com/portal on the existing Cloudflare hosting; no separate portal subdomain or DNS change.
+- [x] Protect browser delivery: verified encrypted HTTPS, no published source maps, and server-only private keys; added baseline browser security headers. Browser code cannot be encrypted or fully hidden, and right-click blocking is not security. Preview and 65 tests pass; live header update waits on publishing.
