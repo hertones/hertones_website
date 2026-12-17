@@ -1,4 +1,4 @@
-import { createHash, createHmac, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { getRequestIP } from "@tanstack/react-start/server";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { ANALYTICS_EVENT_NAMES, type AnalyticsEventName, type AnalyticsScope } from "./analytics";
@@ -69,9 +69,35 @@ export function hertonesOriginAllowed(origin: string) {
   }
 }
 
-export function analyticsIpHash(request: Request) {
+function protectionSecret() {
   const secret = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-  if (!secret) throw new Error("Analytics request protection is unavailable");
+  if (!secret) throw new Error("Request protection is unavailable");
+  return secret;
+}
+
+const SIGNUP_RECEIPT_TTL_MS = 10 * 60_000;
+
+/** Proof, handed out only by a completed email signup, that an email_signup event is real. */
+export function issueSignupReceipt(now = Date.now(), secret = protectionSecret()) {
+  return `${now}.${createHmac("sha256", secret).update(`email_signup.${now}`).digest("hex")}`;
+}
+
+export function signupReceiptValid(receipt: string | undefined, now = Date.now(), secret = protectionSecret()) {
+  const [issued, signature, extra] = (receipt ?? "").split(".");
+  if (!issued || !signature || extra !== undefined || !/^\d{13}$/.test(issued) || !/^[0-9a-f]{64}$/.test(signature)) return false;
+  const age = now - Number(issued);
+  if (age < 0 || age > SIGNUP_RECEIPT_TTL_MS) return false;
+  const expected = createHmac("sha256", secret).update(`email_signup.${issued}`).digest("hex");
+  return timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(expected, "hex"));
+}
+
+/** Keyed hash of the caller's network address, shared by the collection limit and the sign-in attempt limit. */
+export function requestNetworkHash(request: Request) {
+  return analyticsIpHash(request);
+}
+
+export function analyticsIpHash(request: Request) {
+  const secret = protectionSecret();
   const ip = request.headers.get("cf-connecting-ip") ?? getRequestIP() ?? "unknown";
   // The raw address exists only for this calculation and is never returned,
   // logged, written to analytics tables, or included in a webhook.

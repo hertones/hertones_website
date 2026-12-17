@@ -135,3 +135,11 @@ export function validAnalyticsWebhookUrl(value: string) {
     return false;
   }
 }
+
+/**
+ * A purchase is only recorded from a confirmed order, never from a browser
+ * report, so the public collection address refuses it.
+ */
+export function isBrowserReportableEvent(eventName: AnalyticsEventName) {
+  return eventName !== "purchase";
+}

@@ -246,6 +246,33 @@ export type Database = {
         }
         Relationships: []
       }
+      analytics_visitor_keys: {
+        Row: {
+          created_at: string
+          key_hash: string
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          key_hash: string
+          visitor_id: string
+        }
+        Update: {
+          created_at?: string
+          key_hash?: string
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_visitor_keys_visitor_id_fkey"
+            columns: ["visitor_id"]
+            isOneToOne: true
+            referencedRelation: "analytics_visitors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       analytics_visitors: {
         Row: {
           browser: string
@@ -406,6 +433,7 @@ export type Database = {
       }
       sign_in_attempts: {
         Row: {
+          account_hash: string | null
           attempts: number
           email_hash: string
           locked_until: string | null
@@ -413,12 +441,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          account_hash?: string | null
           attempts?: number
           email_hash: string
           locked_until?: string | null
           window_started_at?: string
         }
         Update: {
+          account_hash?: string | null
           attempts?: number
           email_hash?: string
           locked_until?: string | null
@@ -538,6 +568,10 @@ export type Database = {
       consume_analytics_collection_slot: {
         Args: { _ip_hash: string }
         Returns: boolean
+      }
+      count_sign_in_attempt: {
+        Args: { _email: string; _network_hash: string }
+        Returns: number
       }
       has_role: {
         Args: {

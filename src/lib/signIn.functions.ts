@@ -1,8 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
-import { setResponseHeader } from "@tanstack/react-start/server";
+import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
+import { requestNetworkHash } from "./analyticsApi.server";
 import { attemptPasswordSignIn, type SignInDeps } from "./signInAttempts.server";
 
 function serverSupabase(accessToken?: string) {
@@ -23,12 +24,23 @@ function serverSupabase(accessToken?: string) {
 
 const deps: SignInDeps = {
   async registerAttempt(email) {
-    const { data, error } = await serverSupabase().rpc("register_sign_in_attempt", { _email: email });
-    if (error || typeof data !== "number") {
-      console.error(`[sign-in] attempt count failed [${error?.code ?? "no data"}]`);
+    // Counted per email and network, by the server only, so a stranger on
+    // another network cannot pause someone else's sign-in.
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data, error } = await supabaseAdmin.rpc("count_sign_in_attempt", {
+        _email: email,
+        _network_hash: requestNetworkHash(getRequest()),
+      });
+      if (error || typeof data !== "number") {
+        console.error(`[sign-in] attempt count failed [${error?.code ?? "no data"}]`);
+        return null;
+      }
+      return data;
+    } catch {
+      console.error("[sign-in] attempt count unavailable");
       return null;
     }
-    return data;
   },
   async verifyPassword(email, password) {
     const { data, error } = await serverSupabase().auth.signInWithPassword({ email, password });
@@ -44,7 +56,7 @@ const deps: SignInDeps = {
   },
 };
 
-/** Password sign-in routed through the server so repeated guesses for one email are paused. */
+/** Password sign-in routed through the server so repeated guesses for one email from one network are paused. */
 export const signInWithPassword = createServerFn({ method: "POST" })
   .inputValidator(z.object({ email: z.string().trim().max(255).email(), password: z.string().min(1).max(256) }))
   .handler(async ({ data }) => {

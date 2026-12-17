@@ -28,13 +28,18 @@ export const subscribeEmail = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { upsertBrevoContact, brevoContactExists } = await import("./brevo.server");
+    const { issueSignupReceipt } = await import("./analyticsApi.server");
+    // Lets the visitor's browser report this signup to analytics; never fails the signup.
+    const receipt = () => {
+      try { return issueSignupReceipt(); } catch { return ""; }
+    };
 
     // Brevo's contact list is the single source of truth for duplicates.
     // This runs before any Brevo write or welcome email.
     const existsInBrevo = await brevoContactExists(data.email);
     // An email that is already on the list gets the same answer as a new one,
     // so the form cannot be used to look up who is subscribed.
-    if (existsInBrevo === true) return { ok: true as const };
+    if (existsInBrevo === true) return { ok: true as const, analyticsReceipt: receipt() };
     if (existsInBrevo === null) {
       // Could not reach Brevo — fail safe rather than risk a duplicate welcome email.
       return { ok: false as const };
@@ -59,7 +64,7 @@ export const subscribeEmail = createServerFn({ method: "POST" })
     // Welcome email is sent by Brevo automation workflow #4 ("Welcome message"),
     // triggered by the contact being added to the list above. No direct send here.
 
-    return { ok: true as const };
+    return { ok: true as const, analyticsReceipt: receipt() };
   });
 
 // Optional text-message signup is paused until the visitor's email ownership

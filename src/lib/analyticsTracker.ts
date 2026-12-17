@@ -2,6 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { analyticsPrivacyOptedOut, isAnalyticsExcludedPath, isKnownBot, shouldStartAnalyticsSession, type AnalyticsEventName } from "./analytics";
 
 const VISITOR_KEY = "hertones_analytics_visitor";
+const VISITOR_SECRET_KEY = "hertones_analytics_visitor_key";
 const SESSION_KEY = "hertones_analytics_session";
 
 type AnalyticsProperties = { tone?: string; cut?: string; product?: string; target?: string };
@@ -47,6 +48,15 @@ function visitorId() {
   return id;
 }
 
+/** Private to this browser; the server only continues a visitor for the browser holding it. */
+function visitorSecret() {
+  const existing = localStorage.getItem(VISITOR_SECRET_KEY);
+  if (existing && /^[0-9a-f-]{36}$/i.test(existing)) return existing;
+  const secret = crypto.randomUUID();
+  localStorage.setItem(VISITOR_SECRET_KEY, secret);
+  return secret;
+}
+
 function currentSession() {
   const now = Date.now();
   try {
@@ -64,11 +74,13 @@ function currentSession() {
   return { ...session, isNew: true };
 }
 
-async function emit(eventName: AnalyticsEventName, properties: AnalyticsProperties, visitor: string, session: StoredSession) {
+async function emit(eventName: AnalyticsEventName, properties: AnalyticsProperties, visitor: string, session: StoredSession, receipt?: string) {
   const params = new URLSearchParams(window.location.search);
   const payload = {
     eventName,
     visitorId: visitor,
+    visitorKey: visitorSecret(),
+    ...(receipt ? { receipt } : {}),
     sessionId: session.id,
     pagePath: window.location.pathname.slice(0, 500),
     referrer: safeReferrer(),
@@ -90,7 +102,7 @@ async function emit(eventName: AnalyticsEventName, properties: AnalyticsProperti
   }
 }
 
-async function track(eventName: AnalyticsEventName, properties: AnalyticsProperties) {
+async function track(eventName: AnalyticsEventName, properties: AnalyticsProperties, receipt?: string) {
   if (isAnalyticsExcludedPath(window.location.pathname) || !(await allowedToTrack())) return;
   try {
     const visitor = visitorId();
@@ -98,15 +110,15 @@ async function track(eventName: AnalyticsEventName, properties: AnalyticsPropert
     // Start both writes before awaiting either one. A visitor who navigates
     // quickly must not lose the current event behind an earlier network read.
     const sessionWrite = session.isNew ? emit("session_start", {}, visitor, session) : Promise.resolve();
-    const eventWrite = emit(eventName, properties, visitor, session);
+    const eventWrite = emit(eventName, properties, visitor, session, receipt);
     await Promise.all([sessionWrite, eventWrite]);
   } catch {
     // Storage can be unavailable in private browsing; tracking stays optional.
   }
 }
 
-export function trackAnalytics(eventName: AnalyticsEventName, properties: AnalyticsProperties = {}) {
-  return track(eventName, properties).catch(() => {});
+export function trackAnalytics(eventName: AnalyticsEventName, properties: AnalyticsProperties = {}, receipt?: string) {
+  return track(eventName, properties, receipt).catch(() => {});
 }
 
 export function trackAnalyticsPageView() {

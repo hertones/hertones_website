@@ -105,6 +105,7 @@ const EmailSignupModal = () => {
       return;
     }
     setSubmitting(true);
+    let analyticsReceipt = "";
     try {
       const res = await submitEmail({
         data: { email: trimmed.toLowerCase(), preference, firstName: firstName.trim() },
@@ -114,6 +115,7 @@ const EmailSignupModal = () => {
         setEmailError("Something went wrong. Please try again.");
         return;
       }
+      analyticsReceipt = res.analyticsReceipt;
     } catch {
       setSubmitting(false);
       setEmailError("Something went wrong. Please try again.");
@@ -122,7 +124,7 @@ const EmailSignupModal = () => {
     setSubmitting(false);
     remember(SUBMIT_SUPPRESS_MS);
     rememberSubmission();
-    void trackAnalytics("email_signup");
+    void trackAnalytics("email_signup", {}, analyticsReceipt);
     setStep(1);
   };
 

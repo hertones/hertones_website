@@ -160,6 +160,8 @@
 - [x] Owner deployed the Free-plan Cloudflare /auth request limit: saved settings and dev-only burst verified; ordinary /auth and homepage requests returned 200 on dev, QA and production. No production or QA burst test performed. This limits page requests, not backend password checks.
 - [x] Sign-in attempt limit: 5 wrong passwords per email in 15 minutes, then a 15-minute pause. Verified in the preview and on the deployed dev site (six wrong passwords: five refused, sixth paused with the wait message). Owner signed in successfully with a real team account, which cleared the count.
 
+- [x] Selected security scan fixes: wrong passwords are counted per email and network by the server only, so a stranger cannot pause someone else's sign-in; a visitor or visit in Analytics can only be continued by the browser that started it; browsers cannot report purchases; a signup is counted only with proof from a completed signup. Needs a deploy to reach dev, QA and production; until dev is redeployed its sign-in has no attempt limit and its visits are not recorded.
+
 ## Later deployment and QA protection
 
 - [ ] Deploy the existing sign-in attempt limit to QA and production; the owner asked to leave this for later.

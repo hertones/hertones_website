@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { ANALYTICS_EVENT_NAMES, describeUserAgent, isAnalyticsExcludedPath, isKnownBot } from "@/lib/analytics";
-import { analyticsIpHash, analyticsJson, analyticsLocation, deliverAnalyticsWebhook, hertonesOriginAllowed } from "@/lib/analyticsApi.server";
+import { ANALYTICS_EVENT_NAMES, describeUserAgent, isAnalyticsExcludedPath, isBrowserReportableEvent, isKnownBot } from "@/lib/analytics";
+import { analyticsIpHash, analyticsJson, analyticsLocation, deliverAnalyticsWebhook, hertonesOriginAllowed, signupReceiptValid } from "@/lib/analyticsApi.server";
 
 const collectionSchema = z.object({
   eventName: z.enum(ANALYTICS_EVENT_NAMES),
   visitorId: z.string().uuid(),
+  visitorKey: z.string().min(32).max(100).regex(/^[A-Za-z0-9-]+$/),
+  receipt: z.string().max(100).optional(),
   sessionId: z.string().uuid(),
   pagePath: z.string().max(500).regex(/^\//),
   referrer: z.string().max(1000),
@@ -50,6 +52,12 @@ export const Route = createFileRoute("/api/collect")({
         return analyticsJson({ error: "Invalid analytics event" }, 400);
       }
       if (isAnalyticsExcludedPath(input.pagePath)) return analyticsJson({ error: "This page is excluded" }, 400);
+      if (!isBrowserReportableEvent(input.eventName)) return analyticsJson({ error: "Invalid analytics event" }, 400);
+      // A signup is only counted, and only notifies the webhook, with the
+      // receipt a completed signup hands out.
+      if (input.eventName === "email_signup" && !signupReceiptValid(input.receipt)) {
+        return analyticsJson({ error: "Invalid analytics event" }, 400);
+      }
 
       const { data: allowed, error: limitError } = await supabaseAdmin.rpc("consume_analytics_collection_slot", {
         _ip_hash: analyticsIpHash(request),
@@ -62,14 +70,15 @@ export const Route = createFileRoute("/api/collect")({
 
       const location = analyticsLocation(request);
       const agent = describeUserAgent(userAgent);
-      const event = { ...input, ...location, ...agent };
+      const { receipt: _receipt, ...accepted } = input;
+      const event = { ...accepted, ...location, ...agent };
       const { error } = await supabaseAdmin.rpc("collect_analytics_event", { _event: event });
       if (error) {
         console.error(`[analytics] event write failed [${error.code}]`);
         return analyticsJson({ error: error.code === "P0001" ? "Invalid analytics event" : "Collection unavailable" }, error.code === "P0001" ? 400 : 503);
       }
 
-      if (input.eventName === "purchase" || input.eventName === "email_signup") {
+      if (input.eventName === "email_signup") {
         await deliverAnalyticsWebhook(input.eventName, input);
       }
       return analyticsJson({ ok: true }, 202);

@@ -18,7 +18,7 @@ const EmailSignup = () => {
     try {
       const result = await subscribe({ data: { email, source: "homepage_footer" } });
       if (result.ok) {
-        void trackAnalytics("email_signup");
+        void trackAnalytics("email_signup", {}, result.analyticsReceipt);
         toast.success("Welcome to hertones", { description: "You'll hear from us soon." });
         setEmail("");
       } else {

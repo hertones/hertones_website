@@ -92,6 +92,13 @@
       "when": 1797550023731,
       "tag": "0012_analytics_event_pagination",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797551786156,
+      "tag": "0013_harden_sign_in_limit_and_analytics_collection",
+      "breakpoints": true
     }
   ]
 }
