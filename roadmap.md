@@ -157,3 +157,5 @@
 - [x] Account creation restricted to approved team emails only: the sign-in page refuses an unapproved email, and the database refuses it too. Approved emails still create accounts.
 - [x] Owner decision on the portal address: keep it at hertones.com/portal on the existing Cloudflare hosting; no separate portal subdomain or DNS change.
 - [x] Protect browser delivery: verified encrypted HTTPS, no published source maps, and server-only private keys; added baseline browser security headers. Browser code cannot be encrypted or fully hidden, and right-click blocking is not security. Preview and 65 tests pass; live header update waits on publishing.
+- [ ] Waiting on owner: add the one Free-plan Cloudflare request limit in the dashboard (path /auth, 30 requests per 10 seconds per IP, block 10 seconds). It covers dev-env, qa-env and hertones.com alike; none exists yet and the connected token is read-only. Re-test all three sites once added.
+- [ ] Owner to decide: QA site (qa-env.hertones.com) is not covered by the two dev-only blocking rules; extending them to QA is an edit to each rule expression.
