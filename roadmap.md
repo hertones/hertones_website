@@ -132,3 +132,4 @@
 - [x] Pre-Order adds packs, Slip Dress and Chocolate/Almond/Nude shades to the bag without a store listing
 - [ ] Waiting on owner (later): a store with listings for packs, Slip Dress and Chocolate/Almond/Nude before checkout can open for them
 - [x] Shop by Cut and Shop All list every cut in all six colors (Chocolate added)
+- [ ] Security check: quick scan, deep scan, package updates, checks from the owner's three Instagram reels
