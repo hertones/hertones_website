@@ -49,7 +49,7 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       .insert({ email: data.email, preference: data.preference, source: data.source });
 
     if (error && error.code !== "23505") {
-      console.error("[newsletter] insert failed", error);
+      console.error(`[newsletter] insert failed [${error.code}]`);
     }
 
     await upsertBrevoContact({
@@ -64,36 +64,5 @@ export const subscribeEmail = createServerFn({ method: "POST" })
     return { ok: true as const };
   });
 
-export const subscribePhone = createServerFn({ method: "POST" })
-  .inputValidator((input: { email: string; phone: string }) => {
-    const email = String(input?.email ?? "").trim().toLowerCase();
-    if (!EMAIL_RE.test(email) || email.length > 255) throw new Error("Invalid email address");
-    const phone = String(input?.phone ?? "").replace(/\D/g, "");
-    if (phone.length < 10 || phone.length > 15) throw new Error("Invalid phone number");
-    return { email, phone };
-  })
-  .handler(async ({ data }) => {
-    const { brevoContactState, upsertBrevoContact } = await import("./brevo.server");
-    const { decidePhoneWrite, phoneStepSucceeded } = await import("./phoneSignupGuard");
-
-    // A number may only be added by someone who already signed up with this
-    // email, and an existing number is never replaced.
-    const decision = decidePhoneWrite(await brevoContactState(data.email));
-    if (decision !== "write") {
-      // Nothing is written; the answer does not reveal whether the email is subscribed.
-      return { ok: phoneStepSucceeded(decision) };
-    }
-
-    const { error } = await publicSupabase()
-      .from("sms_subscribers")
-      .insert({ email: data.email, phone: data.phone, source: "homepage_popup" });
-
-    if (error && error.code !== "23505") {
-      console.error("[newsletter] sms insert failed", error);
-      return { ok: false };
-    }
-
-    await upsertBrevoContact({ email: data.email, phone: data.phone, source: "homepage_popup" });
-
-    return { ok: true };
-  });
+// Optional text-message signup is paused until the visitor's email ownership
+// can be verified. A public email-and-phone form must never update a contact.

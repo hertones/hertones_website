@@ -1,5 +1,3 @@
-import type { BrevoContactState } from "./phoneSignupGuard";
-
 const BREVO_BASE = "https://api.brevo.com/v3";
 
 
@@ -23,17 +21,9 @@ async function brevoFetch(path: string, init: RequestInit): Promise<BrevoResult>
     },
   });
   const body = await res.text();
-  if (!res.ok) console.error(`[brevo] ${path} failed [${res.status}]: ${body}`);
+  // Paths and response bodies can contain the submitted contact details.
+  if (!res.ok) console.error(`[brevo] request failed [${res.status}]`);
   return { ok: res.ok, status: res.status, body };
-}
-
-/** Brevo needs SMS numbers in E.164; assume US/Canada for 10-digit input. */
-function toE164(raw: string): string {
-  if (raw.startsWith("+")) return raw;
-  const digits = raw.replace(/\D/g, "");
-  if (digits.length === 10) return `+1${digits}`;
-  if (digits.length === 11 && digits.startsWith("1")) return `+${digits}`;
-  return `+${digits}`;
 }
 
 /** True when the email already exists as a Brevo contact. Null when the check could not run. */
@@ -43,23 +33,8 @@ export async function brevoContactExists(email: string): Promise<boolean | null>
     if (res.ok) return true;
     if (res.status === 404) return false;
     return null;
-  } catch (error) {
-    console.error("[brevo] contact lookup threw", error);
-    return null;
-  }
-}
-
-/** Whether a Brevo contact exists and already has an SMS number. Null when the check could not run. */
-export async function brevoContactState(email: string): Promise<BrevoContactState | null> {
-  try {
-    const res = await brevoFetch(`/contacts/${encodeURIComponent(email)}`, { method: "GET" });
-    if (res.status === 404) return { exists: false, hasPhone: false };
-    if (!res.ok) return null;
-    const parsed = JSON.parse(res.body) as { attributes?: Record<string, unknown> };
-    const sms = parsed.attributes?.["SMS"];
-    return { exists: true, hasPhone: typeof sms === "string" && sms.trim().length > 0 };
-  } catch (error) {
-    console.error("[brevo] contact state threw", error);
+  } catch {
+    console.error("[brevo] contact lookup failed");
     return null;
   }
 }
@@ -69,7 +44,6 @@ export async function brevoContactState(email: string): Promise<BrevoContactStat
 export async function upsertBrevoContact(input: {
   email: string;
   preference?: string | null;
-  phone?: string | null;
   source?: string;
   firstName?: string | null;
 }): Promise<void> {
@@ -78,7 +52,6 @@ export async function upsertBrevoContact(input: {
     if (input.firstName) attributes["FIRSTNAME"] = input.firstName;
     if (input.preference) attributes["PREFERENCE"] = input.preference;
     if (input.source) attributes["SOURCE"] = input.source;
-    if (input.phone) attributes["SMS"] = toE164(input.phone);
 
     await brevoFetch("/contacts", {
       method: "POST",
@@ -89,8 +62,8 @@ export async function upsertBrevoContact(input: {
         listIds: [BREVO_LIST_ID],
       }),
     });
-  } catch (error) {
-    console.error("[brevo] contact upsert threw", error);
+  } catch {
+    console.error("[brevo] contact upsert failed");
   }
 }
 

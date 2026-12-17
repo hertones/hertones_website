@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { X, Loader2, Check } from "lucide-react";
-import { toast } from "sonner";
-import { subscribeEmail, subscribePhone } from "@/lib/newsletter.functions";
+import { subscribeEmail } from "@/lib/newsletter.functions";
 const popupImage = { url: "/images/popup/signup-popup.webp" };
 const STORAGE_KEY = "hertones_signup_popup_v2";
 const SUBMITTED_KEY = "hertones_popup_submitted_at";
@@ -59,13 +58,10 @@ const EmailSignupModal = () => {
   const [step, setStep] = useState(0);
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
-  const [submittedEmail, setSubmittedEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [preference, setPreference] = useState("everything");
   const [submitting, setSubmitting] = useState(false);
   const [emailError, setEmailError] = useState("");
   const submitEmail = useServerFn(subscribeEmail);
-  const submitPhone = useServerFn(subscribePhone);
 
 
   useEffect(() => {
@@ -123,31 +119,9 @@ const EmailSignupModal = () => {
       return;
     }
     setSubmitting(false);
-    setSubmittedEmail(trimmed.toLowerCase());
     remember(SUBMIT_SUPPRESS_MS);
     rememberSubmission();
     setStep(1);
-  };
-
-  const handlePhoneSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10 || digits.length > 15) {
-      toast.error("Please enter a valid mobile number.");
-      return;
-    }
-    setSubmitting(true);
-    try {
-      const res = await submitPhone({ data: { email: submittedEmail, phone: digits } });
-      if (!res.ok) throw new Error("failed");
-    } catch {
-      setSubmitting(false);
-      toast.error("Something went wrong. Please try again.");
-      return;
-    }
-    setSubmitting(false);
-    setStep(2);
-
   };
 
   if (!open) return null;
@@ -188,11 +162,11 @@ const EmailSignupModal = () => {
           {/* Sliding steps track */}
           <div className="h-full overflow-hidden bg-background">
             <div
-              className="flex h-full w-[300%] transition-transform duration-500 ease-in-out"
-              style={{ transform: `translateX(-${step * (100 / 3)}%)` }}
+              className="flex h-full w-[200%] transition-transform duration-500 ease-in-out"
+              style={{ transform: `translateX(-${step * 50}%)` }}
             >
               {/* Step 1 — Email */}
-              <div className="h-full w-1/3 overflow-y-auto px-4 pb-4 pt-3 md:px-9 md:pb-8 md:pt-5">
+              <div className="h-full w-1/2 overflow-y-auto px-4 pb-4 pt-3 md:px-9 md:pb-8 md:pt-5">
                 <span className="font-display text-base md:text-xl font-semibold tracking-tight text-espresso">
                   hertones
                 </span>
@@ -295,76 +269,10 @@ const EmailSignupModal = () => {
                 </form>
               </div>
 
-              {/* Step 2 — Phone */}
-              <div className="h-full w-1/3 overflow-y-auto px-4 pb-4 pt-3 md:px-9 md:pb-8 md:pt-5">
+              {/* Step 2 — Confirmation */}
+              <div className="flex h-full w-1/2 flex-col items-center justify-center overflow-y-auto px-4 pb-4 pt-3 text-center md:px-9 md:pb-8 md:pt-5">
                 <span className="inline-block rounded-full border border-espresso/20 px-2.5 py-1 font-body text-[9px] md:text-[10px] uppercase tracking-[0.14em] text-espresso/70">
-                  Sign Up via Text for Offers
-                </span>
-
-                <div className="mt-2.5 md:mt-3">
-                  <span className="font-display text-base md:text-xl font-semibold tracking-tight text-espresso">
-                    hertones
-                  </span>
-                </div>
-
-                <h2 className="mt-1.5 font-display text-xl md:text-[2rem] leading-tight font-medium text-espresso">
-                  Get Texts. Get Offers.
-                </h2>
-                <p className="mt-1 font-body text-xs md:text-sm leading-relaxed text-muted-foreground">
-                  Be the first to know about new drops.
-                </p>
-
-                <p className="mt-2 font-body text-[10px] md:text-[11px] leading-relaxed text-muted-foreground">
-                  By providing your number you agree to receive recurring automated marketing texts from hertones.
-                  Message &amp; data rates may apply. Reply STOP to opt out at any time. See our{" "}
-                  <Link to="/terms-of-service" onClick={close} className="underline hover:text-espresso">
-                    Terms
-                  </Link>{" "}
-                  and{" "}
-                  <Link to="/privacy-policy" onClick={close} className="underline hover:text-espresso">
-                    Privacy Policy
-                  </Link>
-                  .
-                </p>
-
-                <form onSubmit={handlePhoneSubmit} className="mt-3 md:mt-4">
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Mobile Number"
-                    maxLength={20}
-                    className="h-9 md:h-11 w-full rounded-sm border border-border bg-background px-3 md:px-4 font-body text-xs md:text-sm text-espresso placeholder:text-espresso/40 focus:border-espresso focus:outline-none transition-colors"
-                  />
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="mt-2 flex w-full flex-col items-center justify-center gap-0.5 rounded-sm bg-espresso px-3 py-2 md:py-2.5 font-body text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
-                  >
-                    <span className="flex items-center gap-2 text-xs md:text-sm font-semibold tracking-wide">
-                      {submitting && <Loader2 size={15} className="animate-spin" />}
-                      Notify Me
-                    </span>
-                    <span className="text-[9px] md:text-[10px] font-normal opacity-80">
-                      when you sign up for email and texts
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setStep(2)}
-                    className="mt-1.5 h-8 w-full font-body text-[11px] md:text-xs tracking-wide text-espresso/50 underline underline-offset-4 hover:text-espresso transition-colors"
-                  >
-                    Skip
-                  </button>
-                </form>
-              </div>
-
-              {/* Step 3 — Confirmation */}
-              <div className="flex h-full w-1/3 flex-col items-center justify-center overflow-y-auto px-4 pb-4 pt-3 text-center md:px-9 md:pb-8 md:pt-5">
-                <span className="inline-block rounded-full border border-espresso/20 px-2.5 py-1 font-body text-[9px] md:text-[10px] uppercase tracking-[0.14em] text-espresso/70">
-                  Sign Up via Text for Offers
+                  Email Signup Complete
                 </span>
 
                 <div className="mt-4 flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-espresso/10">
