@@ -16,6 +16,7 @@ import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as LandingRouteImport } from './routes/landing'
 import { Route as PacksRouteImport } from './routes/packs'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
 import { Route as ShopByShapesRouteImport } from './routes/shop-by-shapes'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
@@ -59,6 +60,11 @@ const PacksRoute = PacksRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShippingReturnsRoute = ShippingReturnsRouteImport.update({
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/landing': typeof LandingRoute
   '/packs': typeof PacksRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
@@ -139,6 +146,7 @@ export interface FileRoutesByTo {
   '/landing': typeof LandingRoute
   '/packs': typeof PacksRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/landing': typeof LandingRoute
   '/packs': typeof PacksRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop-by-shapes': typeof ShopByShapesRoute
   '/terms-of-service': typeof TermsOfServiceRoute
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
     | '/landing'
     | '/packs'
     | '/privacy-policy'
+    | '/reset-password'
     | '/shipping-returns'
     | '/shop-by-shapes'
     | '/terms-of-service'
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/landing'
     | '/packs'
     | '/privacy-policy'
+    | '/reset-password'
     | '/shipping-returns'
     | '/shop-by-shapes'
     | '/terms-of-service'
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/landing'
     | '/packs'
     | '/privacy-policy'
+    | '/reset-password'
     | '/shipping-returns'
     | '/shop-by-shapes'
     | '/terms-of-service'
@@ -236,6 +248,7 @@ export interface RootRouteChildren {
   LandingRoute: typeof LandingRoute
   PacksRoute: typeof PacksRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ShippingReturnsRoute: typeof ShippingReturnsRoute
   ShopByShapesRoute: typeof ShopByShapesRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
@@ -294,6 +307,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shipping-returns': {
@@ -392,6 +412,7 @@ const rootRouteChildren: RootRouteChildren = {
   LandingRoute: LandingRoute,
   PacksRoute: PacksRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ShippingReturnsRoute: ShippingReturnsRoute,
   ShopByShapesRoute: ShopByShapesRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,

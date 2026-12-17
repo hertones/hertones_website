@@ -101,6 +101,12 @@
 
 :root {
   --radius: 0.5rem;
+  --portal-background: oklch(0.980077 0.005945 78.2934);
+  --portal-foreground: oklch(0.346366 0.034311 54.9802);
+  --portal-primary: oklch(0.611855 0.108927 61.3762);
+  --portal-muted: oklch(0.737234 0.047539 72.5524);
+  --portal-border: oklch(0.898472 0.015292 73.0873);
+  --portal-gradient: linear-gradient(165deg, var(--copper) 0%, var(--almond) 45%, var(--ivory) 100%);
 
   --background: hsl(36 33% 96%);
   --foreground: hsl(24 28% 22%);
@@ -149,6 +155,34 @@
   --sidebar-accent-foreground: hsl(24 28% 22%);
   --sidebar-border: hsl(33 20% 85%);
   --sidebar-ring: hsl(29 52% 46%);
+}
+
+.team-login {
+  --background: var(--portal-background);
+  --foreground: var(--portal-foreground);
+  --primary: var(--portal-primary);
+  --muted-foreground: var(--portal-muted);
+  --border: var(--portal-border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.team-login-banner {
+  background: var(--portal-gradient);
+  min-height: 38vh;
+}
+
+.team-login-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: radial-gradient(circle at 30% 40%, var(--espresso) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.team-login-panel {
+  box-shadow: 0 -4px 24px color-mix(in oklab, var(--foreground) 6%, transparent);
 }
 
 @layer base {

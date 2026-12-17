@@ -1,10 +1,13 @@
 # Roadmap
 
 - [x] Fresh security review requested December 17: fixed the deep scan's oversized signup-input warning; bounded email validation and worker classification tests pass (62 tests total).
-- [ ] Build a private cybersecurity worker for Hertones: daily reviews and event alerts confirmed. Owner says there is no site admin; choose email delivery or a private control page before setting up access and recurring monitoring.
+- [x] Build private cybersecurity worker: real event counts, private alerts, daily report storage, and tested read-only AI explanation. Daily schedule is created but paused until the new portal is published.
+- [ ] Activate and verify the daily security schedule after publishing the new portal; waits on owner publishing.
 - [ ] Add defensive firewall protection for this site: verify hosting/provider capabilities and agree on bounded defensive rules before enabling visitor blocking.
-- [ ] Add the private Hertones portal: login and roles only; manufacturer has portal-only access; first administrator is ashia@hertones.com. Build approved-email access, roles, and security page.
-- [ ] Reuse accessible code from the old operations portal: public screen structure recovered; private records/server code unavailable. Confirm operations scope; new portal must use this site's own authenticated connections.
+- [x] Private Hertones portal: login/roles only, approved-email team access, administrator security/subscriber pages, and manufacturer-only welcome page. Verified real admin approval, report writes, AI, and manufacturer denial using a temporary test account.
+- [ ] Owner's first account and recovery email delivery: create the approved administrator account and confirm the email; waits on owner action.
+- [x] Reuse old operations portal's accessible login design; keep security/team first as chosen and connect to this site's real authenticated services. Old records/server code are not imported; store tools deferred by owner.
+- [x] Match the screenshot's login aesthetic with lowercase hertones: warm gradient, dot texture, ivory panel, caramel controls, proportions; checked desktop and phone and password controls.
 
 - [x] Restyle the Packs listing with image-first cards and tone previews, following the Shop page; keep “6 PACK ALL COLORS” and highlight its limited-time offer. Verified desktop and phone previews and product links.
 

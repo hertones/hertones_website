@@ -9,9 +9,9 @@ import { canViewTeamSecurity, type TeamRole } from "@/lib/teamAccess";
 export const Route = createFileRoute("/_authenticated/portal")({
   component: TeamPortal,
   head: () => ({ meta: [
-    { title: "Private Portal | hertones" }, { name: "description", content: "Private access for the Hertones team and manufacturer." },
+    { title: "Private Portal | hertones" }, { name: "description", content: "Private access for the hertones team and manufacturer." },
     { name: "robots", content: "noindex, nofollow" }, { property: "og:title", content: "Private Portal | hertones" },
-    { property: "og:description", content: "Private Hertones team access." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+    { property: "og:description", content: "Private hertones team access." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
 });
 
@@ -24,17 +24,17 @@ function TeamPortal() {
   return <main className="min-h-screen bg-background px-6 py-16">
     <div className="mx-auto max-w-4xl">
       <div className="flex flex-wrap justify-between gap-4 border-b border-border pb-8">
-        <div><p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">hertones · private workspace</p><h1 className="font-serif text-4xl">Team portal</h1></div>
+        <div><p className="text-xs tracking-[0.2em] text-muted-foreground mb-3">hertones · private workspace</p><h1 className="font-serif text-4xl">Team portal</h1></div>
         <button className="text-sm underline" onClick={async () => { await client.cancelQueries(); client.clear(); await supabase.auth.signOut(); await navigate({ to: "/auth", replace: true }); }}>Sign out</button>
       </div>
-      {isPending ? <p className="py-10">Checking your access…</p> : error ? <p role="alert" className="py-10">We couldn’t verify your access. Please try signing in again.</p> : !data?.roles.length ? <div className="py-10"><h2 className="font-serif text-2xl mb-3">Access awaiting approval</h2><p className="text-muted-foreground">Your account is signed in, but this email has not been approved for the Hertones team. No private team information is available.</p></div> : <>
+      {isPending ? <p className="py-10">Checking your access…</p> : error ? <p role="alert" className="py-10">We couldn’t verify your access. Please try signing in again.</p> : !data?.roles.length ? <div className="py-10"><h2 className="font-serif text-2xl mb-3">Access awaiting approval</h2><p className="text-muted-foreground">Your account is signed in, but this email has not been approved for the hertones team. No private team information is available.</p></div> : <>
         <p className="my-8 text-sm text-muted-foreground">Your access: {data.roles.join(", ")}. {admin ? "You can review security and approve team access." : "Your portal access does not include customer, subscriber, or security information."}</p>
         {admin ? <>
           <div className="grid gap-4 sm:grid-cols-2 mb-10">
             <Link to="/admin/security" className="border border-border p-6"><h2 className="font-serif text-2xl mb-2">Security worker</h2><p className="text-sm text-muted-foreground">Recorded alerts, daily reviews, and read-only AI explanations.</p></Link>
             <Link to="/admin/subscribers" className="border border-border p-6"><h2 className="font-serif text-2xl mb-2">Launch list</h2><p className="text-sm text-muted-foreground">Your private subscriber list and exports.</p></Link>
           </div><ApprovedTeam />
-        </> : <section className="border border-border p-8"><h2 className="font-serif text-2xl mb-3">Welcome to Hertones</h2><p className="text-sm text-muted-foreground">Your private login is ready. No production documents or employee tools have been added yet.</p></section>}
+        </> : <section className="border border-border p-8"><h2 className="font-serif text-2xl mb-3">Welcome to hertones</h2><p className="text-sm text-muted-foreground">Your private login is ready. No production documents or employee tools have been added yet.</p></section>}
       </>}
       <Link to="/" className="inline-block mt-10 text-sm underline text-muted-foreground">Return to the storefront</Link>
     </div>

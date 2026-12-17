@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { Eye, EyeOff } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Team Sign In | hertones" },
-      { name: "description", content: "Private sign-in for approved Hertones admins, employees, and the manufacturer." },
+      { name: "description", content: "Private sign-in for approved hertones admins, employees, and the manufacturer." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Team Sign In | hertones" },
       { property: "og:description", content: "Private sign-in for the hertones team." },
@@ -33,6 +34,15 @@ function AuthPage() {
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [confirmation, setConfirmation] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const resetPassword = async () => {
+    if (!email.trim()) { toast.error("Enter your email first."); return; }
+    setBusy(true);
+    await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
+    setBusy(false);
+    toast.success("If this account can receive a reset email, check your inbox.");
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,50 +70,62 @@ function AuthPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background px-6">
-      <div className="w-full max-w-sm">
-        <h1 className="font-serif text-3xl mb-2">{mode === "signin" ? "Team sign in" : "Create account"}</h1>
-        <p className="text-sm text-muted-foreground mb-8">Private portal for approved Hertones admins, employees, and the manufacturer. Creating an account does not grant team access.</p>
+    <main className="team-login min-h-screen flex flex-col bg-background">
+      <header className="team-login-banner relative flex flex-col items-center justify-end pb-10 pt-20 overflow-hidden text-primary-foreground">
+        <p className="relative font-serif font-bold text-4xl tracking-tight">hertones</p>
+        <p className="relative text-sm font-medium tracking-widest uppercase mt-1 opacity-80">Operations Hub</p>
+      </header>
+      <section className="team-login-panel relative z-10 flex-1 -mt-6 rounded-t-3xl bg-background px-6 pt-8 pb-8">
+      <div className="w-full max-w-sm mx-auto">
+        <h1 className="font-serif text-xl font-semibold mb-1">{mode === "signin" ? "Welcome back" : "Create account"}</h1>
+        <p className="text-sm text-muted-foreground mb-6">{mode === "signin" ? "Sign in to your operations account." : "Confirm your email to continue. Team access requires approval."}</p>
         {confirmation && <p role="status" className="border border-border p-4 text-sm mb-6">Check your inbox to confirm your email, then sign in. Team access is available only for approved email addresses.</p>}
         <form onSubmit={submit} className="space-y-4">
+          <div className="space-y-2"><label className="block text-sm font-medium" htmlFor="team-email">Email</label>
           <input
+            id="team-email"
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email"
+            placeholder="you@hertones.com"
             aria-label="Email"
             autoComplete="email"
             maxLength={255}
-            className="w-full border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-foreground"
-          />
-          <input
-            type="password"
+            className="w-full h-12 rounded-xl border border-border bg-transparent px-3 text-base outline-none focus:border-primary placeholder:text-muted-foreground"
+          /></div>
+          <div className="space-y-2"><label className="block text-sm font-medium" htmlFor="team-password">Password</label>
+          <div className="relative"><input
+            id="team-password"
+            type={showPassword ? "text" : "password"}
             required
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Password"
+            placeholder="••••••••"
             aria-label="Password"
             autoComplete={mode === "signin" ? "current-password" : "new-password"}
-            className="w-full border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-foreground"
-          />
+            className="w-full h-12 rounded-xl border border-border bg-transparent pl-3 pr-12 text-base outline-none focus:border-primary placeholder:text-muted-foreground"
+          /><button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)} className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-muted-foreground">{showPassword ? <EyeOff className="w-5 h-5" aria-hidden="true" /> : <Eye className="w-5 h-5" aria-hidden="true" />}</button></div></div>
           <button
             type="submit"
             disabled={busy}
-            className="w-full bg-foreground text-background py-3 text-sm tracking-wide disabled:opacity-60"
+            className="w-full h-12 bg-primary text-primary-foreground text-base font-semibold disabled:opacity-60 rounded-xl"
           >
-            {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
+            {busy ? "Please wait…" : mode === "signin" ? "Sign In" : "Create Account"}
           </button>
+          {mode === "signin" && <button type="button" disabled={busy} onClick={resetPassword} className="w-full text-sm text-muted-foreground pt-1">Forgot password?</button>}
           <button
             type="button"
             onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="w-full text-xs underline text-muted-foreground"
+            className="w-full text-sm text-muted-foreground pt-2"
           >
-            {mode === "signin" ? "Create an account" : "I already have an account"}
+            {mode === "signin" ? "Don't have an account? Create one" : "Already have an account? Sign in"}
           </button>
         </form>
+        <p className="text-center text-[11px] text-muted-foreground opacity-60 pt-8">hertones · Internal Use Only</p>
       </div>
+      </section>
     </main>
   );
 

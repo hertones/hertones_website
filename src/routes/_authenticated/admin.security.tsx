@@ -6,7 +6,7 @@ import { getSecurityDashboard, runDailySecurityReview, explainSecurityReview } f
 
 export const Route = createFileRoute("/_authenticated/admin/security")({
   component: SecurityPage,
-  head: () => ({ meta: [ { title: "Security Worker | hertones" }, { name: "description", content: "Private Hertones security monitoring and daily reviews." }, { name: "robots", content: "noindex, nofollow" }, { property: "og:title", content: "Security Worker | hertones" }, { property: "og:description", content: "Private security monitoring." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
+  head: () => ({ meta: [ { title: "Security Worker | hertones" }, { name: "description", content: "Private hertones security monitoring and daily reviews." }, { name: "robots", content: "noindex, nofollow" }, { property: "og:title", content: "Security Worker | hertones" }, { property: "og:description", content: "Private security monitoring." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
 });
 
 function SecurityPage() {
@@ -21,7 +21,7 @@ function SecurityPage() {
   const explanation = useMutation({ mutationFn: explainReview, onSettled: refresh });
   return <main className="min-h-screen bg-background px-6 py-16"><div className="max-w-4xl mx-auto">
     <Link to="/portal" className="text-sm underline text-muted-foreground">Back to team portal</Link>
-    <p className="mt-10 mb-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">hertones · administrator only</p>
+    <p className="mt-10 mb-3 text-xs tracking-[0.2em] text-muted-foreground">hertones · administrator only</p>
     <h1 className="font-serif text-4xl mb-4">Cybersecurity worker</h1>
     <p className="text-sm text-muted-foreground max-w-2xl mb-8">Records selected warning signs and prepares a daily review. It is not a firewall, a full vulnerability scanner, or a guarantee against attacks. AI can explain recorded counts but cannot change your site.</p>
     <div className="flex flex-wrap gap-3 mb-8">

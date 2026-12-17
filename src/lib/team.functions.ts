@@ -7,6 +7,7 @@ export const requireTeamAdmin = createMiddleware({ type: "function" })
   .middleware([requireSupabaseAuth])
   .server(async ({ context, next }) => {
     const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (error) console.error(`[team] role check failed [${error.code}]`);
     if (error || data !== true) throw new Error("Administrator access required");
     return next();
   });
@@ -23,7 +24,7 @@ export const getTeamAccess = createServerFn({ method: "GET" })
   .middleware([requireTeamAdmin])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase.from("team_access").select("email, role, created_at").order("created_at", { ascending: false }).limit(100);
-    if (error) throw new Error("Could not load approved team access");
+    if (error) { console.error(`[team] access read failed [${error.code}]`); throw new Error("Could not load approved team access"); }
     return data ?? [];
   });
 
