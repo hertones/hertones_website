@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, mock } from "bun:test";
 import { attemptPasswordSignIn, type SignInDeps } from "../src/lib/signInAttempts.server";
 import { signInPauseMessage } from "../src/lib/signInPause";
 
@@ -7,16 +7,16 @@ const creds = { email: "team@hertones.com", password: "secret" };
 
 function deps(over: Partial<SignInDeps>): SignInDeps {
   return {
-    registerAttempt: vi.fn(async () => 0),
-    verifyPassword: vi.fn(async () => session),
-    clearAttempts: vi.fn(async () => {}),
+    registerAttempt: mock(async () => 0),
+    verifyPassword: mock(async () => session),
+    clearAttempts: mock(async () => {}),
     ...over,
   };
 }
 
 describe("password sign-in attempt limit", () => {
   it("never checks the password while the email is paused", async () => {
-    const d = deps({ registerAttempt: vi.fn(async () => 900) });
+    const d = deps({ registerAttempt: mock(async () => 900) });
     expect(await attemptPasswordSignIn(d, creds)).toEqual({ status: "paused", retryAfterSeconds: 900 });
     expect(d.verifyPassword).not.toHaveBeenCalled();
   });
@@ -28,13 +28,13 @@ describe("password sign-in attempt limit", () => {
   });
 
   it("keeps the count after a wrong password", async () => {
-    const d = deps({ verifyPassword: vi.fn(async () => "invalid" as const) });
+    const d = deps({ verifyPassword: mock(async () => "invalid" as const) });
     expect(await attemptPasswordSignIn(d, creds)).toEqual({ status: "invalid" });
     expect(d.clearAttempts).not.toHaveBeenCalled();
   });
 
   it("refuses sign-in when attempts cannot be counted", async () => {
-    const d = deps({ registerAttempt: vi.fn(async () => null) });
+    const d = deps({ registerAttempt: mock(async () => null) });
     expect(await attemptPasswordSignIn(d, creds)).toEqual({ status: "unavailable" });
     expect(d.verifyPassword).not.toHaveBeenCalled();
   });
