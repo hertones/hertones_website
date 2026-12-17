@@ -135,3 +135,5 @@
 - [ ] Security check: quick scan, deep scan, package updates, checks from the owner's three Instagram reels
 - [x] Host the site fonts on our own server instead of Google, so visitor data is not sent to Google on every page load; verified no Google requests on home, packs, product and shop pages.
 - [x] Fix the deep security scan findings: subscriber exports cannot carry spreadsheet formulas, a phone number can only be added by an email that already signed up and never replaces an existing one, and the signup form gives everyone the same thank-you.
+- [x] Pre-publish check: every page, link, photo and video on desktop and phone, plus menu, bag and signup click-through
+- [ ] Full in-depth security re-scan (quick scan, deep scan, packages, database checks) and fix what it finds

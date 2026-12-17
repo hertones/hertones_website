@@ -80,7 +80,7 @@ const HeroSection = () => {
               loading="eager"
               decoding={i === 0 ? "sync" : "async"}
               onLoad={() => setLoadedSlides((loaded) => new Set(loaded).add(i))}
-              {...(i === 0 ? { fetchpriority: "high" as const } : {})}
+              {...(i === 0 ? { fetchPriority: "high" as const } : {})}
             />
           )}
           <div className="absolute inset-0 bg-espresso/40" />
