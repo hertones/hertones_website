@@ -113,6 +113,13 @@
       "when": 1797553713139,
       "tag": "0015_analytics_keys_follow_team_access",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797554503023,
+      "tag": "0016_sign_in_limit_without_service_role",
+      "breakpoints": true
     }
   ]
 }

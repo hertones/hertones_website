@@ -3,12 +3,11 @@ import { getCookie, getRequest, setCookie, setResponseHeader } from "@tanstack/r
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
-import { protectionSecret, requestNetworkHash } from "./analyticsApi.server";
-import { attemptBucket, attemptPasswordSignIn, issueKnownDeviceToken, type SignInDeps } from "./signInAttempts.server";
+import { attemptPasswordSignIn, type SignInDeps } from "./signInAttempts.server";
 
 const KNOWN_DEVICE_COOKIE = "ht_known_device";
 
-function serverSupabase(accessToken?: string) {
+function serverSupabase(accessToken?: string, forwarded?: Record<string, string>) {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
   return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -18,23 +17,33 @@ function serverSupabase(accessToken?: string) {
         if (accessToken) h.set("Authorization", `Bearer ${accessToken}`);
         else if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
         h.set("apikey", key);
+        for (const [name, value] of Object.entries(forwarded ?? {})) h.set(name, value);
         return fetch(input, { ...init, headers: h });
       },
     },
   });
 }
 
+/**
+ * The caller's own network address, handed to the database so it can key the
+ * attempt to it. The address is never stored — the database only ever keeps a
+ * keyed hash of it.
+ */
+function callerForwarding(): Record<string, string> {
+  const ip = getRequest().headers.get("cf-connecting-ip");
+  return ip ? { "cf-connecting-ip": ip } : {};
+}
+
 const deps: SignInDeps = {
   async registerAttempt(email) {
-    // Counted by the server only. A browser that has signed in to this account
-    // before is counted on its own; every other browser is counted per network.
-    // So neither a stranger elsewhere nor someone sharing the network can pause
-    // a team member on a browser they already use.
+    // Counted by the database, which works out the caller's own network share
+    // from the address of the request. A stranger somewhere else can only ever
+    // fill their own share, so nobody can pause a team member's sign-in from
+    // elsewhere, and no private service key is needed on the site.
     try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data, error } = await supabaseAdmin.rpc("count_sign_in_attempt", {
+      const { data, error } = await serverSupabase(undefined, callerForwarding()).rpc("record_sign_in_attempt", {
         _email: email,
-        _network_hash: attemptBucket(getCookie(KNOWN_DEVICE_COOKIE), email, requestNetworkHash(getRequest()), protectionSecret()),
+        _device_token: getCookie(KNOWN_DEVICE_COOKIE) ?? undefined,
       });
       if (error || typeof data !== "number") {
         console.error(`[sign-in] attempt count failed [${error?.code ?? "no data"}]`);
@@ -59,8 +68,15 @@ const deps: SignInDeps = {
     if (error) console.error(`[sign-in] attempt reset failed [${error.code}]`);
   },
   async rememberDevice(email) {
+    // The marker is signed by the database, so a browser cannot make one up to
+    // escape the shared network count.
     try {
-      setCookie(KNOWN_DEVICE_COOKIE, issueKnownDeviceToken(email, protectionSecret(), getCookie(KNOWN_DEVICE_COOKIE)), {
+      const { data, error } = await serverSupabase().rpc("issue_known_device_token", { _email: email });
+      if (error || typeof data !== "string") {
+        console.error(`[sign-in] device marker could not be issued [${error?.code ?? "no data"}]`);
+        return;
+      }
+      setCookie(KNOWN_DEVICE_COOKIE, data, {
         httpOnly: true,
         secure: true,
         sameSite: "none", // the preview iframe drops Lax cookies

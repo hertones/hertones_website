@@ -359,6 +359,19 @@ export type Database = {
         }
         Relationships: []
       }
+      protection_secrets: {
+        Row: {
+          key: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+        }
+        Update: {
+          key?: string
+        }
+        Relationships: []
+      }
       security_counters: {
         Row: {
           count: number
@@ -612,6 +625,7 @@ export type Database = {
         Returns: boolean
       }
       is_team_email_approved: { Args: { _email: string }; Returns: boolean }
+      issue_known_device_token: { Args: { _email: string }; Returns: string }
       prepare_security_review: {
         Args: { review_environment: string }
         Returns: undefined
@@ -619,6 +633,10 @@ export type Database = {
       record_security_signal: {
         Args: { signal_environment: string; signal_kind: string }
         Returns: undefined
+      }
+      record_sign_in_attempt: {
+        Args: { _device_token?: string; _email: string }
+        Returns: number
       }
       record_site_security_signal: {
         Args: {

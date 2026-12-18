@@ -205,3 +205,7 @@ Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Existing sto
 - [x] Sign-in pause can no longer be triggered against a team member's usual browser by someone sharing their network: a browser that has signed in before is counted on its own. Rule covered by tests; wrong-password pause re-verified in the preview. The recognised-browser path was not exercised with a real sign-in. Needs a deploy to reach dev, QA and production.
 - [x] Public visit collection finding left as is and marked not applicable: visit tracking has to accept anonymous browsers, and the existing protections stay.
 - [x] Regression tests run for the selected findings: 20 targeted checks and all 102 project tests pass, including familiar-browser sign-in separation and a real temporary Analytics key losing access when its creator has no admin role. A separate live role-removal check confirmed automatic key revocation and rolled back every temporary change; no test keys or admin-access changes remain.
+
+## Hertones tab icon
+
+- [x] Owner only wanted the uploaded "her" wordmark with five skin-tone dots as the browser tab icon. Site-wide logo placement was not wanted and has been reverted.
