@@ -2,7 +2,7 @@ import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { getSecurityDashboard, runDailySecurityReview, explainSecurityReview } from "@/lib/security.functions";
+import { getSecurityDashboard, runDailySecurityReview, explainSecurityReview, getSecurityTests, runSecurityTestsNow } from "@/lib/security.functions";
 import { accessRedirectFor } from "@/lib/teamAccess";
 
 export const Route = createFileRoute("/_authenticated/admin/security")({
@@ -29,6 +29,10 @@ function SecurityPage() {
   const query = useQuery({ queryKey: ["security-dashboard", environment], queryFn: () => fetchDashboard({ data: { environment } }), retry: false });
   const review = useMutation({ mutationFn: runReview, onSuccess: refresh });
   const explanation = useMutation({ mutationFn: explainReview, onSettled: refresh });
+  const fetchTests = useServerFn(getSecurityTests);
+  const runTests = useServerFn(runSecurityTestsNow);
+  const tests = useQuery({ queryKey: ["security-tests"], queryFn: () => fetchTests(), retry: false });
+  const testRun = useMutation({ mutationFn: () => runTests(), onSettled: () => client.invalidateQueries({ queryKey: ["security-tests"] }) });
   return <main className="min-h-screen bg-background px-6 py-16"><div className="max-w-4xl mx-auto">
     <Link to="/portal" className="text-sm underline text-muted-foreground">Back to team portal</Link>
     <p className="mt-10 mb-3 text-xs tracking-[0.2em] text-muted-foreground">hertones · administrator only</p>
@@ -48,6 +52,21 @@ function SecurityPage() {
         {row.ai_text ? <p className="whitespace-pre-wrap text-sm leading-relaxed">{row.ai_text}</p> : <button disabled={explanation.isPending || row.ai_state !== "not_requested"} onClick={() => explanation.mutate({ data: { environment, day: row.day } })} className="underline text-sm disabled:opacity-50">{row.ai_state === "running" ? "AI explanation in progress" : "Explain this review with AI"}</button>}
       </section>)}
     </>}
+    <section aria-labelledby="attack-tests" className="mt-12">
+      <h2 id="attack-tests" className="font-serif text-2xl mb-2">Daily attack tests</h2>
+      <p className="text-sm text-muted-foreground max-w-2xl mb-5">Once a day the worker makes a fixed set of harmless attack attempts and records whether each one was refused. A pass means that one attempt failed to get in. It is not a full penetration test by a security professional.</p>
+      <button disabled={testRun.isPending} onClick={() => testRun.mutate()} className="bg-foreground text-background px-4 py-3 text-sm disabled:opacity-50 mb-6">{testRun.isPending ? "Running tests…" : "Run tests now"}</button>
+      {testRun.error && <p role="alert" className="mb-4 text-sm">{testRun.error.message}</p>}
+      {tests.isPending ? <p className="text-sm">Loading test results…</p> : tests.error ? <p role="alert" className="border border-border p-6 text-sm">Test results could not be loaded. This is not an all-clear.</p> : !tests.data.length ? <p className="border border-border p-6 text-sm text-muted-foreground">No tests have run yet.</p> : tests.data.map(run => <section key={run.id} className="border border-border p-6 mb-4">
+        <h3 className="font-serif text-xl mb-1">{run.target}</h3>
+        <p className="text-sm text-muted-foreground mb-4">{run.failed > 0 ? `${run.failed} failed` : "None failed"} · {run.passed} passed · {run.unclear} unclear · {new Date(run.ranAt).toLocaleString()}</p>
+        <ul className="space-y-3">{run.results.map(result => <li key={result.id} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-3 text-sm">
+          <span className={result.outcome === "fail" ? "font-semibold text-destructive" : result.outcome === "unclear" ? "font-semibold" : "text-muted-foreground"}>{result.outcome === "pass" ? "Passed" : result.outcome === "fail" ? "Failed" : "Unclear"}</span>
+          <span className="min-w-0"><span className="block">{result.title}</span><span className="block text-xs text-muted-foreground break-words">{result.detail}</span></span>
+        </li>)}</ul>
+      </section>)}
+      <p className="text-xs text-muted-foreground">Not tested: guessing passwords, signing in as someone else, flooding the site, and anything that would change or delete real records. Unclear means the site gave no clear answer, so the check proves nothing either way.</p>
+    </section>
     {(review.error || explanation.error) && <p role="alert" className="my-4 text-sm">{review.error?.message ?? explanation.error?.message}</p>}
     {explanation.isPending && <p role="status" className="my-4 text-sm">AI is explaining the counts. No site settings are being changed.</p>}
     <section className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground space-y-3"><p>Daily reviews cover the previous UTC day. AI explanations are requested here, once per report, to avoid automatic AI charges on every event.</p><p>Coverage: sensitive-path probes, denied server requests, and server failures reaching this application. Requests blocked before reaching the app, direct sign-in-provider activity, browser-only errors, and account compromises are not covered.</p><p>Only category counts are stored or sent to AI. No visitor addresses, passwords, subscriber details, or request contents are included. Alerts stay on this private page; no alert emails are configured.</p><p>Blocking decision: Cloudflare managed protection and bounded request limits should enforce blocks. This AI worker never blocks visitors or changes firewall rules.</p></section>

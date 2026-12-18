@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { classifySecuritySignal, securityCounts, securityReview } from "../src/lib/securityWorker";
 import { securityEnvironment, securityExplanationMode, securityRecorder } from "../src/lib/security-worker.server";
 
@@ -48,4 +48,51 @@ test("only Lovable runs AI directly; Cloudflare uses the bounded review route", 
   expect(securityExplanationMode(remote)).toBe("remote");
   expect(securityExplanationMode({ SECURITY_WORKER_TOKEN: "site" })).toBe("unavailable");
   expect(securityExplanationMode({ SECURITY_REVIEW_SERVICE_URL: remote.SECURITY_REVIEW_SERVICE_URL })).toBe("unavailable");
+});
+
+import { isAllowedTestTarget, refusalOutcome, secretFileOutcome, worstOutcome, summarizeTests, SECURITY_TEST_TARGETS } from "../src/lib/securityTests";
+import { isOwnSecurityTest, signSecurityTest } from "../src/lib/security-tests.server";
+
+describe("daily attack tests", () => {
+  test("only the owner's own hertones.com sites can be attacked", () => {
+    expect(SECURITY_TEST_TARGETS.every(isAllowedTestTarget)).toBe(true);
+    expect(isAllowedTestTarget("https://dev-env.hertones.com")).toBe(true);
+    expect(isAllowedTestTarget("https://hertones.com.evil.example")).toBe(false);
+    expect(isAllowedTestTarget("http://hertones.com")).toBe(false);
+    expect(isAllowedTestTarget("https://example.com")).toBe(false);
+  });
+
+  test("an attack that gets in fails, and no clear answer is never a pass", () => {
+    expect(refusalOutcome(200)).toBe("fail");
+    expect(refusalOutcome(202)).toBe("fail");
+    expect(refusalOutcome(401)).toBe("pass");
+    expect(refusalOutcome(403)).toBe("pass");
+    expect(refusalOutcome(null)).toBe("unclear");
+    expect(refusalOutcome(500)).toBe("unclear");
+    expect(refusalOutcome(429)).toBe("unclear");
+  });
+
+  test("a downloadable private file fails, an ordinary page does not", () => {
+    expect(secretFileOutcome(200, "text/plain")).toBe("fail");
+    expect(secretFileOutcome(200, "text/html; charset=utf-8")).toBe("pass");
+    expect(secretFileOutcome(404, "text/html")).toBe("pass");
+  });
+
+  test("one failed attempt fails the whole check", () => {
+    expect(worstOutcome(["pass", "unclear", "fail"])).toBe("fail");
+    expect(worstOutcome(["pass", "unclear"])).toBe("unclear");
+    expect(worstOutcome(["pass", "pass"])).toBe("pass");
+    expect(summarizeTests([{ id: "a", title: "a", outcome: "fail", detail: "" }, { id: "b", title: "b", outcome: "pass", detail: "" }])).toEqual({ passed: 1, failed: 1, unclear: 0 });
+  });
+
+  test("only the worker's own signed tests are left out of the warning counts", () => {
+    const now = 1_800_000_000_000;
+    const marker = signSecurityTest("site-key", now);
+    expect(isOwnSecurityTest(marker, "site-key", now + 1000)).toBe(true);
+    expect(isOwnSecurityTest(marker, "other-key", now)).toBe(false);
+    expect(isOwnSecurityTest(marker, undefined, now)).toBe(false);
+    expect(isOwnSecurityTest(marker, "site-key", now + 6 * 60_000)).toBe(false);
+    expect(isOwnSecurityTest("1", "site-key", now)).toBe(false);
+    expect(isOwnSecurityTest(null, "site-key", now)).toBe(false);
+  });
 });

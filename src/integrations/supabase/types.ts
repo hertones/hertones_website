@@ -431,6 +431,37 @@ export type Database = {
         }
         Relationships: []
       }
+      security_test_runs: {
+        Row: {
+          failed: number
+          id: string
+          passed: number
+          ran_at: string
+          results: NonNullable<Json>
+          target: string
+          unclear: number
+        }
+        ComputedFields: never
+        Insert: {
+          failed?: number
+          id?: string
+          passed?: number
+          ran_at?: string
+          results?: NonNullable<Json>
+          target: string
+          unclear?: number
+        }
+        Update: {
+          failed?: number
+          id?: string
+          passed?: number
+          ran_at?: string
+          results?: NonNullable<Json>
+          target?: string
+          unclear?: number
+        }
+        Relationships: []
+      }
       sign_in_attempts: {
         Row: {
           account_hash: string | null

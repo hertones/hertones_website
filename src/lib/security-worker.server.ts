@@ -30,7 +30,7 @@ export function securityExplanationMode(env: Record<string, string | undefined>)
 export async function recordSecurityRequest(url: string, status: number) {
   const parsed = new URL(url);
   const kind = classifySecuritySignal(parsed.pathname, status);
-  if (!kind || parsed.pathname === "/api/public/security/daily") return;
+  if (!kind || parsed.pathname === "/api/public/security/daily" || parsed.pathname === "/api/public/security/tests") return;
   const environment = securityEnvironment(parsed.hostname);
   try {
     const route = securityRecorder(process.env);

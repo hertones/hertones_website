@@ -178,3 +178,9 @@ Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Existing sto
 - [x] Private events/sessions/visitors storage with admin-only reads, collection-only writes, query indexes and event-driven 25-month retention. API and dashboard use the same aggregate functions; burst test accepted 120 events and refused the 121st. All 87 project tests pass.
 - [ ] Production acceptance: deploy through the existing Cloudflare pipeline, visit hertones.com and confirm events appear in Live within seconds; also exercise employee/manufacturer route denial with a non-admin account. Preview admin, signed-out, privacy, API, dashboard and CSV checks passed.
 - [ ] Automatic purchase capture needs a real order-confirmation source from the external checkout provider. Purchase events, funnel reporting and signed outgoing webhooks are ready, but no completed-order callback currently exists.
+
+## Daily penetration testing by the security worker
+
+- [x] Daily attack tests built (owner chose the dev site only): eleven harmless attack attempts against dev-env.hertones.com and the database's public access, results on the Security page with a Run tests now button. First run: nothing got in; 9 passed, 2 unclear.
+- [ ] Publish the Lovable-hosted app so the 02:48 UTC daily schedule can reach the new tests; until then they only run from the Run tests now button in the preview.
+- [ ] Owner to decide: on the dev site, a made-up analytics key and an unsigned call to the daily review both crash with a server error instead of a clean refusal (nothing is exposed).

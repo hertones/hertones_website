@@ -32,6 +32,7 @@ import { Route as AuthenticatedPortalAnalyticsRouteImport } from './routes/_auth
 import { Route as ApiV1EventsRouteImport } from './routes/api/v1/events'
 import { Route as ApiPublicSecurityDailyRouteImport } from './routes/api/public/security/daily'
 import { Route as ApiPublicSecurityExplainRouteImport } from './routes/api/public/security/explain'
+import { Route as ApiPublicSecurityTestsRouteImport } from './routes/api/public/security/tests'
 import { Route as ApiV1MetricsRealtimeRouteImport } from './routes/api/v1/metrics/realtime'
 import { Route as ApiV1MetricsSummaryRouteImport } from './routes/api/v1/metrics/summary'
 import { Route as ApiV1ReportsReportRouteImport } from './routes/api/v1/reports/$report'
@@ -155,6 +156,11 @@ const ApiPublicSecurityExplainRoute =
     path: '/api/public/security/explain',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSecurityTestsRoute = ApiPublicSecurityTestsRouteImport.update({
+  id: '/api/public/security/tests',
+  path: '/api/public/security/tests',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1MetricsRealtimeRoute = ApiV1MetricsRealtimeRouteImport.update({
   id: '/api/v1/metrics/realtime',
   path: '/api/v1/metrics/realtime',
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/portal/': typeof AuthenticatedPortalIndexRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
   '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
+  '/api/public/security/tests': typeof ApiPublicSecurityTestsRoute
   '/api/v1/metrics/realtime': typeof ApiV1MetricsRealtimeRoute
   '/api/v1/metrics/summary': typeof ApiV1MetricsSummaryRoute
   '/api/v1/reports/$report': typeof ApiV1ReportsReportRoute
@@ -220,6 +227,7 @@ export interface FileRoutesByTo {
   '/portal': typeof AuthenticatedPortalIndexRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
   '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
+  '/api/public/security/tests': typeof ApiPublicSecurityTestsRoute
   '/api/v1/metrics/realtime': typeof ApiV1MetricsRealtimeRoute
   '/api/v1/metrics/summary': typeof ApiV1MetricsSummaryRoute
   '/api/v1/reports/$report': typeof ApiV1ReportsReportRoute
@@ -249,6 +257,7 @@ export interface FileRoutesById {
   '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
   '/api/public/security/daily': typeof ApiPublicSecurityDailyRoute
   '/api/public/security/explain': typeof ApiPublicSecurityExplainRoute
+  '/api/public/security/tests': typeof ApiPublicSecurityTestsRoute
   '/api/v1/metrics/realtime': typeof ApiV1MetricsRealtimeRoute
   '/api/v1/metrics/summary': typeof ApiV1MetricsSummaryRoute
   '/api/v1/reports/$report': typeof ApiV1ReportsReportRoute
@@ -278,6 +287,7 @@ export interface FileRouteTypes {
     | '/portal/'
     | '/api/public/security/daily'
     | '/api/public/security/explain'
+    | '/api/public/security/tests'
     | '/api/v1/metrics/realtime'
     | '/api/v1/metrics/summary'
     | '/api/v1/reports/$report'
@@ -304,6 +314,7 @@ export interface FileRouteTypes {
     | '/portal'
     | '/api/public/security/daily'
     | '/api/public/security/explain'
+    | '/api/public/security/tests'
     | '/api/v1/metrics/realtime'
     | '/api/v1/metrics/summary'
     | '/api/v1/reports/$report'
@@ -332,6 +343,7 @@ export interface FileRouteTypes {
     | '/_authenticated/portal/'
     | '/api/public/security/daily'
     | '/api/public/security/explain'
+    | '/api/public/security/tests'
     | '/api/v1/metrics/realtime'
     | '/api/v1/metrics/summary'
     | '/api/v1/reports/$report'
@@ -356,6 +368,7 @@ export interface RootRouteChildren {
   ApiV1EventsRoute: typeof ApiV1EventsRoute
   ApiPublicSecurityDailyRoute: typeof ApiPublicSecurityDailyRoute
   ApiPublicSecurityExplainRoute: typeof ApiPublicSecurityExplainRoute
+  ApiPublicSecurityTestsRoute: typeof ApiPublicSecurityTestsRoute
   ApiV1MetricsRealtimeRoute: typeof ApiV1MetricsRealtimeRoute
   ApiV1MetricsSummaryRoute: typeof ApiV1MetricsSummaryRoute
   ApiV1ReportsReportRoute: typeof ApiV1ReportsReportRoute
@@ -524,6 +537,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSecurityExplainRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/security/tests': {
+      id: '/api/public/security/tests'
+      path: '/api/public/security/tests'
+      fullPath: '/api/public/security/tests'
+      preLoaderRoute: typeof ApiPublicSecurityTestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/metrics/realtime': {
       id: '/api/v1/metrics/realtime'
       path: '/api/v1/metrics/realtime'
@@ -595,6 +615,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1EventsRoute: ApiV1EventsRoute,
   ApiPublicSecurityDailyRoute: ApiPublicSecurityDailyRoute,
   ApiPublicSecurityExplainRoute: ApiPublicSecurityExplainRoute,
+  ApiPublicSecurityTestsRoute: ApiPublicSecurityTestsRoute,
   ApiV1MetricsRealtimeRoute: ApiV1MetricsRealtimeRoute,
   ApiV1MetricsSummaryRoute: ApiV1MetricsSummaryRoute,
   ApiV1ReportsReportRoute: ApiV1ReportsReportRoute,
