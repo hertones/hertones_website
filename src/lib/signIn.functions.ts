@@ -1,10 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
+import { getCookie, getRequest, setCookie, setResponseHeader } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
-import { requestNetworkHash } from "./analyticsApi.server";
-import { attemptPasswordSignIn, type SignInDeps } from "./signInAttempts.server";
+import { protectionSecret, requestNetworkHash } from "./analyticsApi.server";
+import { attemptBucket, attemptPasswordSignIn, issueKnownDeviceToken, type SignInDeps } from "./signInAttempts.server";
+
+const KNOWN_DEVICE_COOKIE = "ht_known_device";
 
 function serverSupabase(accessToken?: string) {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
@@ -24,13 +26,15 @@ function serverSupabase(accessToken?: string) {
 
 const deps: SignInDeps = {
   async registerAttempt(email) {
-    // Counted per email and network, by the server only, so a stranger on
-    // another network cannot pause someone else's sign-in.
+    // Counted by the server only. A browser that has signed in to this account
+    // before is counted on its own; every other browser is counted per network.
+    // So neither a stranger elsewhere nor someone sharing the network can pause
+    // a team member on a browser they already use.
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data, error } = await supabaseAdmin.rpc("count_sign_in_attempt", {
         _email: email,
-        _network_hash: requestNetworkHash(getRequest()),
+        _network_hash: attemptBucket(getCookie(KNOWN_DEVICE_COOKIE), email, requestNetworkHash(getRequest()), protectionSecret()),
       });
       if (error || typeof data !== "number") {
         console.error(`[sign-in] attempt count failed [${error?.code ?? "no data"}]`);
@@ -53,6 +57,19 @@ const deps: SignInDeps = {
   async clearAttempts(accessToken) {
     const { error } = await serverSupabase(accessToken).rpc("clear_sign_in_attempts");
     if (error) console.error(`[sign-in] attempt reset failed [${error.code}]`);
+  },
+  async rememberDevice(email) {
+    try {
+      setCookie(KNOWN_DEVICE_COOKIE, issueKnownDeviceToken(email, protectionSecret(), getCookie(KNOWN_DEVICE_COOKIE)), {
+        httpOnly: true,
+        secure: true,
+        sameSite: "none", // the preview iframe drops Lax cookies
+        maxAge: 60 * 60 * 24 * 180,
+        path: "/",
+      });
+    } catch {
+      console.error("[sign-in] device could not be remembered");
+    }
   },
 };
 

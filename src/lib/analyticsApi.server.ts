@@ -85,7 +85,7 @@ export function hertonesOriginAllowed(origin: string) {
   }
 }
 
-function protectionSecret() {
+export function protectionSecret() {
   const secret = process.env["SUPABASE_SERVICE_ROLE_KEY"];
   if (!secret) throw new Error("Request protection is unavailable");
   return secret;

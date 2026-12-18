@@ -198,3 +198,9 @@ Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Existing sto
 ## Later: in-app notifications
 
 - [ ] Add in-app notifications for important Security worker and Launch list updates. Deferred at the owner's request; do not start until requested.
+
+## Second round of selected security scan fixes
+
+- [x] Analytics keys stop working the moment their creator loses admin access, and removing an admin switches off the keys they created. Database rule confirmed in place; no keys exist yet, so no live key was exercised.
+- [x] Sign-in pause can no longer be triggered against a team member's usual browser by someone sharing their network: a browser that has signed in before is counted on its own. Rule covered by tests; wrong-password pause re-verified in the preview. The recognised-browser path was not exercised with a real sign-in. Needs a deploy to reach dev, QA and production.
+- [x] Public visit collection finding left as is and marked not applicable: visit tracking has to accept anonymous browsers, and the existing protections stay.
