@@ -9,8 +9,8 @@ import { canViewTeamSecurity, type TeamRole } from "@/lib/teamAccess";
 export const Route = createFileRoute("/_authenticated/portal/")({
   component: TeamPortal,
   head: () => ({ meta: [
-    { title: "Private Portal | hertones" }, { name: "description", content: "Private access for the hertones team and manufacturer." },
-    { name: "robots", content: "noindex, nofollow" }, { property: "og:title", content: "Private Portal | hertones" },
+    { title: "hertones Ops" }, { name: "description", content: "Private access for the hertones team and manufacturer." },
+    { name: "robots", content: "noindex, nofollow" }, { property: "og:title", content: "hertones Ops" },
     { property: "og:description", content: "Private hertones team access." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
 });
