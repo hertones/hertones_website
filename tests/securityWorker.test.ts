@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { classifySecuritySignal, securityCounts, securityReview } from "../src/lib/securityWorker";
-import { securityEnvironment, securityExplanationMode, securityRecorder } from "../src/lib/security-worker.server";
+import { cronDoorResponse, securityEnvironment, securityExplanationMode, securityRecorder } from "../src/lib/security-worker.server";
 
 test("selected probe paths become fixed categories, never attacker-controlled report text", () => {
   expect(classifySecuritySignal("/.env?email=private@example.com", 404)).toBe("sensitive_path_probe");
@@ -48,6 +48,11 @@ test("only Lovable runs AI directly; Cloudflare uses the bounded review route", 
   expect(securityExplanationMode(remote)).toBe("remote");
   expect(securityExplanationMode({ SECURITY_WORKER_TOKEN: "site" })).toBe("unavailable");
   expect(securityExplanationMode({ SECURITY_REVIEW_SERVICE_URL: remote.SECURITY_REVIEW_SERVICE_URL })).toBe("unavailable");
+});
+
+test("a site with no schedule key refuses its own doors instead of answering with a server error", () => {
+  expect(cronDoorResponse({})?.status).toBe(401);
+  expect(cronDoorResponse({ LOVABLE_CRON_SECRET: "schedule" })).toBeNull();
 });
 
 import { isAllowedTestTarget, refusalOutcome, secretFileOutcome, worstOutcome, summarizeTests, SECURITY_TEST_TARGETS } from "../src/lib/securityTests";

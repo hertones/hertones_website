@@ -22,17 +22,33 @@ export function analyticsJson(data: unknown, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-export async function analyticsApiScopes(request: Request): Promise<AnalyticsScope[] | null> {
-  const authorization = request.headers.get("authorization") ?? "";
-  const key = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : "";
-  if (!key || key.length > 200) return null;
-  const { data, error } = await supabaseAdmin.rpc("resolve_analytics_api_key", { _key_hash: hashAnalyticsApiKey(key) });
+async function scopesForKeyHash(keyHash: string): Promise<AnalyticsScope[] | null> {
+  const { data, error } = await supabaseAdmin.rpc("resolve_analytics_api_key", { _key_hash: keyHash });
   if (error) {
     console.error(`[analytics] API key check failed [${error.code}]`);
     return null;
   }
   if (!data || data.length === 0) return null;
   return data as AnalyticsScope[];
+}
+
+/**
+ * A key is accepted only when the database confirms it. A deployment that cannot
+ * reach the database at all refuses every key instead of answering with a crash.
+ */
+export async function analyticsApiScopes(
+  request: Request,
+  lookup: (keyHash: string) => Promise<AnalyticsScope[] | null> = scopesForKeyHash,
+): Promise<AnalyticsScope[] | null> {
+  const authorization = request.headers.get("authorization") ?? "";
+  const key = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : "";
+  if (!key || key.length > 200) return null;
+  try {
+    return await lookup(hashAnalyticsApiKey(key));
+  } catch {
+    console.error("[analytics] API key check unavailable");
+    return null;
+  }
 }
 
 function apiDate(raw: string | null, fallback: number, endOfDay = false) {

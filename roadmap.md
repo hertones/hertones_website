@@ -183,4 +183,5 @@ Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Existing sto
 
 - [x] Daily attack tests built (owner chose the dev site only): eleven harmless attack attempts against dev-env.hertones.com and the database's public access, results on the Security page with a Run tests now button. First run: nothing got in; 9 passed, 2 unclear.
 - [ ] Publish the Lovable-hosted app so the 02:48 UTC daily schedule can reach the new tests; until then they only run from the Run tests now button in the preview.
-- [ ] Owner to decide: on the dev site, a made-up analytics key and an unsigned call to the daily review both crash with a server error instead of a clean refusal (nothing is exposed).
+- [x] Fixed the two unclear results: a made-up analytics key is now refused with a clean "valid API key required" answer instead of a server error, and the security worker's own doors answer "unauthorized" on a site that has no schedule key configured instead of a server error. Verified by tests; the dev site's own answers change only after its next deploy.
+- [ ] Owner to decide: the dev site rejected a visit record that the preview accepted, so the analytics code running there is behind the current code. Re-check the collection endpoint and the two fixed doors after the next dev deploy.

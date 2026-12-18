@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { analyticsApiRange, analyticsEventName, hertonesOriginAllowed, issueSignupReceipt, signupReceiptValid } from "../src/lib/analyticsApi.server";
+import { analyticsApiRange, analyticsApiScopes, analyticsEventName, hashAnalyticsApiKey, hertonesOriginAllowed, issueSignupReceipt, signupReceiptValid } from "../src/lib/analyticsApi.server";
 import { isBrowserReportableEvent } from "../src/lib/analytics";
 
 describe("analytics HTTP boundaries", () => {
@@ -41,5 +41,23 @@ describe("analytics HTTP boundaries", () => {
     expect(signupReceiptValid(`${now}.${"0".repeat(64)}`, now, "server-secret")).toBe(false);
     expect(signupReceiptValid(receipt, now, "other-secret")).toBe(false);
     expect(signupReceiptValid(receipt, now + 11 * 60_000, "server-secret")).toBe(false);
+  });
+
+  test("a made-up key is refused, and the database is asked only for its hash", async () => {
+    const request = new Request("https://dev-env.hertones.com/api/v1/metrics/summary", {
+      headers: { Authorization: "Bearer hna_security_test_not_a_real_key" },
+    });
+    let asked = "";
+    const scopes = await analyticsApiScopes(request, async (hash) => { asked = hash; return null; });
+    expect(scopes).toBeNull();
+    expect(asked).toBe(hashAnalyticsApiKey("hna_security_test_not_a_real_key"));
+  });
+
+  test("a key check that cannot reach the database refuses the key instead of crashing", async () => {
+    const request = new Request("https://dev-env.hertones.com/api/v1/metrics/summary", {
+      headers: { Authorization: "Bearer hna_security_test_not_a_real_key" },
+    });
+    const unavailable = async () => { throw new Error("Missing Supabase environment variable(s): SUPABASE_SERVICE_ROLE_KEY"); };
+    expect(await analyticsApiScopes(request, unavailable)).toBeNull();
   });
 });

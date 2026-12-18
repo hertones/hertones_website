@@ -27,6 +27,11 @@ export function securityExplanationMode(env: Record<string, string | undefined>)
   return "unavailable";
 }
 
+/** A deployment with no schedule key configured cannot authorize anyone, so its doors refuse cleanly instead of crashing. */
+export function cronDoorResponse(env: Record<string, string | undefined>): Response | null {
+  return env["LOVABLE_CRON_SECRET"] ? null : new Response("Unauthorized", { status: 401 });
+}
+
 export async function recordSecurityRequest(url: string, status: number) {
   const parsed = new URL(url);
   const kind = classifySecuritySignal(parsed.pathname, status);
