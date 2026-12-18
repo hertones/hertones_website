@@ -233,6 +233,24 @@
   .analytics-footer { align-items: flex-start; flex-direction: column; gap: .5rem; }
 }
 
+.ops-tool-card { display: flex; flex-direction: column; padding: 1.75rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--analytics-surface); box-shadow: var(--analytics-shadow); transition: border-color .2s, transform .2s; }
+.ops-tool-card:hover { border-color: var(--copper); transform: translateY(-3px); }
+.ops-tool-icon { display: flex; justify-content: space-between; align-items: center; color: var(--copper); margin-bottom: 2rem; }
+.ops-tool-card p { line-height: 1.7; }
+.ops-tool-open { margin-top: auto; padding-top: 1.5rem; font-size: .75rem; color: var(--muted-foreground); }
+.ops-access-note { font-size: .75rem; line-height: 1.8; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--muted); margin: 1rem 0 2rem; }
+.ops-team input, .ops-team select, .ops-team button, .ops-page button, .ops-page select, .ops-page input { border-radius: .5rem; }
+.ops-team li > span:last-child { background: var(--muted); border-radius: 2rem; padding: .2rem .7rem; font-size: .7rem; }
+.ops-security-status { border-left: 3px solid var(--copper); }
+.ops-page section { scroll-margin-top: 2rem; }
+.ops-page li { overflow-wrap: anywhere; }
+.ops-page button { transition: background .15s; }
+.ops-page button:not(:disabled):hover { filter: brightness(.96); }
+.ops-subscriber-table { border-radius: .85rem; background: var(--analytics-surface); box-shadow: var(--analytics-shadow); }
+.ops-subscriber-table td { font-size: .8rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.ops-subscriber-table tbody tr:hover { background: var(--background); }
+@media (prefers-reduced-motion: reduce) { .ops-tool-card:hover { transform: none; } }
+
 .team-login {
   --background: var(--portal-background);
   --foreground: var(--portal-foreground);
