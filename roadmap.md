@@ -194,3 +194,7 @@ Full saved brief: [tasks/web-analytics.md](tasks/web-analytics.md). Existing sto
 
 - [x] Modernize portal home, Security worker, and Launch list to match Analytics; preserve existing sign-in and permissions.
 - [x] Check desktop and phone layouts and navigation for all three pages; team controls, monitoring selection, subscriber search, and signup tabs checked without changing real records.
+
+## Later: in-app notifications
+
+- [ ] Add in-app notifications for important Security worker and Launch list updates. Deferred at the owner's request; do not start until requested.
