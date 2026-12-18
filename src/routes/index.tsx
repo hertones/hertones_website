@@ -5,13 +5,13 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "preload", as: "image", href: "/images/hero-0.webp", fetchPriority: "high" }],
     meta: [
-      { title: "hertones — Leakproof Underwear in Your Skin Tone" },
+      { title: "hertones | Women’s Intimates and Organic Cotton Underwear" },
       {
         name: "description",
         content:
           "Period-proof, leakproof underwear designed in six skin-tone shades. Comfort that disappears into you.",
       },
-      { property: "og:title", content: "hertones — Leakproof Underwear in Your Skin Tone" },
+      { property: "og:title", content: "hertones | Women’s Intimates and Organic Cotton Underwear" },
       {
         property: "og:description",
         content:
